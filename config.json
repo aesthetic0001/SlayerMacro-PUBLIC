@@ -1,5 +1,22 @@
 {
   "slayer": "zombie",
-  "tier": 5,
-  "autoslayer": true
+  "tier": 4,
+  "autoslayer": true,
+  "slayer_configs": {
+    "zombie": {
+      "main_weapon": 1,
+      "main_weapon_click": "right",
+      "fot_slot": 2
+    },
+    "spider": {
+      "main_weapon": 1,
+      "main_weapon_click": "right",
+      "fot_slot": 2
+    },
+    "wolf": {
+      "main_weapon": 1,
+      "main_weapon_click": "left",
+      "fot_slot": 2
+    }
+  }
 }
