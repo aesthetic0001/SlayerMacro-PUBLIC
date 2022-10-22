@@ -16,7 +16,6 @@ function Matcher(bot, tier) {
                 return boss[tier - 1] === entity.attributes[`generic.maxHealth`].value
             }
         }
-        return true
     }
     this.nearest = () => {
         const target = {
