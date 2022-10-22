@@ -5,7 +5,6 @@ const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {slayer, tier, autoslayer} = config;
 
 async function main() {
-    const matcher = new Matcher(slayer, tier)
     const bot = mineflayer.createBot({
         username: "aesthetic0001",
         auth: 'microsoft',
@@ -14,9 +13,12 @@ async function main() {
         viewDistance: "short"
     })
 
+    bot.matcher = new Matcher(slayer, tier)
+    bot.config = config
+
     // todo: inject and also add entity matchers
     bot.once('inject_allowed', async () => {
-        await injector(bot, matcher, config)
+        await injector(bot)
     })
 
     bot.once('spawn', () => {
