@@ -1,5 +1,5 @@
-function Zombie(bot, tier) {
-    this.matcher = (entity) => {
+function Matcher(bot, tier) {
+    this.match = (entity) => {
         const {mobType, position, equipment, dead} = entity
         if ((dead !== undefined && dead) || !equipment[0] || !mobType || !bot.canSeeBlock(bot.blockAt(position.offset(0, 1.5, 0)))) return
         if (mobType !== "Zombie") return;
@@ -19,7 +19,7 @@ function Zombie(bot, tier) {
             entity: null
         }
         Object.values(bot.entities).forEach((entity) => {
-            if (!this.matcher(entity)) return
+            if (!this.match(entity)) return
             const {position} = entity
             const initialCost = bot.entity.position.distanceTo(position)
             const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 4 ? Math.abs(bot.entity.position.y - position.y) * 12 : 1
@@ -34,5 +34,5 @@ function Zombie(bot, tier) {
 }
 
 module.exports = {
-    Zombie
+    Matcher
 }

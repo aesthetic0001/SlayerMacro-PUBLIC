@@ -3,7 +3,7 @@ const Movements = require('mineflayer-pathfinder').Movements
 const {GoalNear} = require('mineflayer-pathfinder').goals
 const mcData = require('minecraft-data')("1.8.9")
 
-function inject(bot, resortLocations, entityMatcher) {
+function inject(bot, entityMatcher) {
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
 
