@@ -1,15 +1,16 @@
 const conv = require('mineflayer/lib/conversions')
+const PI = Math.PI
+const PI_2 = Math.PI * 2
+const randomnessYaw = 0.009;
+const randomnessPitch = 0.005;
+const intervals = {
+    pitchBD: 1.2,
+    yawBD: 1.5,
+    pitchRD: 0.2,
+    yawRD: 0.2,
+};
 
-function injectRotations(bot) {
-    const PI = Math.PI
-    const PI_2 = Math.PI * 2
-    const intervals = {
-        pitchBD: 1.2,
-        yawBD: 1.5,
-        pitchRD: 0.2,
-        yawRD: 0.2,
-    };
-
+function inject(bot) {
     function vecToRoll(point) {
         const delta = point.minus(bot.entity.position.offset(0, bot.entity.height, 0))
         const yaw = Math.atan2(-delta.x, -delta.z)
@@ -56,5 +57,5 @@ function injectRotations(bot) {
 }
 
 module.exports = {
-    injectRotations
+    inject
 }
