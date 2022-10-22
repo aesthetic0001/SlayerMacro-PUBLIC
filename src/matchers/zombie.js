@@ -2,8 +2,7 @@ const {health} = require("../constants/slayerHealth");
 
 function Matcher(bot, tier) {
     const {spawn, miniboss, boss} = health[bot.config.slayer]
-    // todo: add custom weights
-    const killState = [...miniboss, ...spawn]
+    const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
         const {mobType, position, equipment, dead} = entity
         if ((dead !== undefined && dead) || !equipment[0] || !mobType || !entity.attributes || !bot.canSeeBlock(bot.blockAt(position.offset(0, 1.5, 0)))) return
