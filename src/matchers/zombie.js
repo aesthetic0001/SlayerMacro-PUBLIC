@@ -14,7 +14,7 @@ function Matcher(bot, tier) {
                 return killState.includes(entity.attributes[`generic.maxHealth`].value)
             }
             case "boss": {
-                return boss.includes(entity.attributes[`generic.maxHealth`].value)
+                return boss[tier - 1] === entity.attributes[`generic.maxHealth`].value
             }
         }
         return true
