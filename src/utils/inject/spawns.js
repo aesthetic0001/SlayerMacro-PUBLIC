@@ -79,7 +79,7 @@ function injectSpawn(bot) {
                 bot.chat('/l')
             })
             await bot.safeSkyblock()
-            await safeIsland()
+            await bot.hub()
         })
     }
 }
