@@ -1,10 +1,9 @@
-const {Vec3} = require("vec3");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
-const {GoalNear, GoalBlock} = require('mineflayer-pathfinder').goals
+const {GoalNear} = require('mineflayer-pathfinder').goals
 const mcData = require('minecraft-data')("1.8.9")
 
-function injectPathfinding(bot, resortLocations) {
+function inject(bot, resortLocations, entityMatcher) {
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
 
@@ -38,7 +37,7 @@ function injectPathfinding(bot, resortLocations) {
         return closest.position
     }
 
-    bot.pathfinding.goToResort = (blacklist) => {
+    bot.pathfinding.goToResort = async (blacklist) => {
         if (!bot.pathfinding.pathing) return console.log(`Attempted to path when I'm already pathing!`)
         const vec = bot.pathfinding.getClosestResort(blacklist)
         if (!vec) {
@@ -46,27 +45,17 @@ function injectPathfinding(bot, resortLocations) {
         }
         const {x, y, z} = vec
         bot.pathfinding.pathing = true
-        bot.pathfinder.goto(new GoalNear(x, y, z, 3)).then(() => {
-            let hasentity = false
-            for (const entity of Object.values(bot.entities)) {
-                const {mobType, position, equipment, dead} = entity
-                if ((dead !== undefined && dead) || !equipment[0] || equipment[4] || !mobType || !bot.canSeeBlock(bot.blockAt(position.offset(0, 1.5, 0)))) {
-                    continue
-                } else {
-                    hasentity = true
-                    break;
-                }
-            }
-            if (!hasentity) {
-                console.log('No entity at pathfinded pos, going to next pos...')
-                blacklist.push(vec)
-                return pathfindToClosestResort(blacklist)
-            }
-            bot.pathfinding.pathing = false
-        })
+        await bot.pathfinder.goto(new GoalNear(x, y, z, 3))
+        for (const entity of Object.values(bot.entities)) {
+            if (entityMatcher(entity)) return
+        }
+        console.log('No entity at pathfinded pos, going to next pos...')
+        blacklist.push(vec)
+        bot.pathfinding.pathing = false
+        return bot.pathfinding.goToResort(blacklist)
     }
 }
 
 module.exports = {
-    injectPathfinding
+    inject
 }

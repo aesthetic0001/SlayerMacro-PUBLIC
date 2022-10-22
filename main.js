@@ -10,6 +10,8 @@ async function main() {
         viewDistance: "short"
     })
 
+    // todo: inject and also add entity matchers
+
     bot.once('spawn', () => {
 
     })
