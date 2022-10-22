@@ -21,7 +21,8 @@ async function main() {
     bot.addChatPattern('locraw', locraw, {parse: true})
 
     bot.slayer = {
-        state: "not_in_skyblock"
+        lobby_state: "not_in_skyblock",
+        slayer_state: "kill"
     }
 
     bot.matcher = new Matcher(slayer, tier)
@@ -36,9 +37,16 @@ async function main() {
     })
 
     bot.on('spawn', async () => {
-        bot.slayer.state = `await_locraw`
+        bot.slayer.lobby_state = `await_locraw`
         await sleep(500)
         bot.chat('/locraw')
+    })
+
+    bot.on('messagestr', (message, position, jsonMsg) => {
+        if (message.trim() === "SLAYER QUEST COMPLETE!") {
+            // todo: add maddox handling
+            bot.slayer.slayer_state = "kill"
+        }
     })
 
     bot.on('chat:locraw', async (match) => {
@@ -46,7 +54,7 @@ async function main() {
         console.log(`In ${server}`)
         switch (server) {
             case "limbo": {
-                bot.slayer.state = `limbo`
+                bot.slayer.lobby_state = `limbo`
                 console.log(`Going out of limbo`)
                 await sleep(5000)
                 bot.chat('/lobby')
@@ -61,13 +69,13 @@ async function main() {
                         const gametype = match[0][2]
                         console.log(`Warping to ${commands[slayer]}`)
                         if (gametype !== names[slayer]) {
-                            bot.slayer.state = `in_skyblock`
+                            bot.slayer.lobby_state = `in_skyblock`
                         }
                         bot.chat(commands[slayer])
                         break;
                     }
                     default: {
-                        bot.slayer.state = `not_in_skyblock`
+                        bot.slayer.lobby_state = `not_in_skyblock`
                         console.log(`Going to skyblock`)
                         await sleep(5000)
                         bot.chat('/play sb')
