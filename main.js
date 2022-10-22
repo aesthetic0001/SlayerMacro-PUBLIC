@@ -1,9 +1,14 @@
 const config = require("config.json")
 const mineflayer = require('mineflayer')
+const {commands} = require("./src/constants/islands");
+const {names} = require("./src/constants/islands");
+const {sleep} = require("./src/utils/time");
+const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
-const {slayer, tier, autoslayer} = config;
+const {slayer, tier, autoslayer, slayer_configs} = config;
 
+// todo: handle only_kill_own_boss
 async function main() {
     const bot = mineflayer.createBot({
         username: "aesthetic0001",
@@ -13,16 +18,65 @@ async function main() {
         viewDistance: "short"
     })
 
+    bot.addChatPattern('locraw', locraw, {parse: true})
+
+    bot.slayer = {
+        state: "not_in_skyblock"
+    }
+
     bot.matcher = new Matcher(slayer, tier)
-    bot.config = config
+    bot.config = {
+        slayer, tier, autoslayer, slayer_config: slayer_configs[slayer]
+    }
+
 
     // todo: inject and also add entity matchers
     bot.once('inject_allowed', async () => {
         await injector(bot)
     })
 
-    bot.once('spawn', () => {
+    bot.on('spawn', async () => {
+        bot.slayer.state = `await_locraw`
+        await sleep(500)
+        bot.chat('/locraw')
+    })
 
+    bot.on('chat:locraw', async (match) => {
+        const server = match[0][1]
+        console.log(`In ${server}`)
+        switch (server) {
+            case "limbo": {
+                bot.slayer.state = `limbo`
+                console.log(`Going out of limbo`)
+                await sleep(5000)
+                bot.chat('/lobby')
+                break;
+            }
+            // where we aren't in skyblock
+            default: {
+                const gametype = match[0][2]
+                console.log(`Currently in ${gametype} lobby`)
+                switch (gametype) {
+                    case "SKYBLOCK": {
+                        const gametype = match[0][2]
+                        console.log(`Warping to ${commands[slayer]}`)
+                        if (gametype !== names[slayer]) {
+                            bot.slayer.state = `in_skyblock`
+                        }
+                        bot.chat(commands[slayer])
+                        break;
+                    }
+                    default: {
+                        bot.slayer.state = `not_in_skyblock`
+                        console.log(`Going to skyblock`)
+                        await sleep(5000)
+                        bot.chat('/play sb')
+                        break;
+                    }
+                }
+                break;
+            }
+        }
     })
 }
 
