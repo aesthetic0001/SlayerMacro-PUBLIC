@@ -54,6 +54,12 @@ function inject(bot, resortLocations, entityMatcher) {
         bot.pathfinding.pathing = false
         return bot.pathfinding.goToResort(blacklist)
     }
+
+    bot.on('physicsTick', async () => {
+        if (bot.entity.onGround) {
+            bot.lastGroundY = bot.entity.position.y
+        }
+    })
 }
 
 module.exports = {

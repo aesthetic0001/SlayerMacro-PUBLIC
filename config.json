@@ -1,4 +1,5 @@
 {
   "slayer": "zombie",
-  "tier5": false
+  "tier": 5,
+  "autoslayer": true
 }
