@@ -2,6 +2,7 @@
   "slayer": "zombie",
   "tier": 4,
   "autoslayer": true,
+  "only_kill_own_boss": true,
   "slayer_configs": {
     "zombie": {
       "main_weapon": 1,

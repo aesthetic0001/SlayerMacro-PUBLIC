@@ -1,5 +1,3 @@
-// todo: plugin loader for everything
-
 const fs = require("fs");
 
 async function injector(object, matcher, config) {
