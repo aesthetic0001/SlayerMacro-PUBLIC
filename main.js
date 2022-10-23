@@ -30,18 +30,20 @@ async function main() {
     }
     bot.matcher = new Matcher(bot)
 
-    // todo: inject and also add entity matchers
+    bot.on('spawn', async () => {
+        console.log(`spawn`)
+        bot.slayer.lobby_state = `await_locraw`
+        await sleep(2500)
+        bot.chat('/locraw')
+    })
+
     bot.once('inject_allowed', async () => {
         await injector(bot)
     })
 
-    bot.on('spawn', async () => {
-        bot.slayer.lobby_state = `await_locraw`
-        await sleep(500)
-        bot.chat('/locraw')
+    bot.on('message', (msg) => {
+        console.log(msg.toAnsi())
     })
-
-    bot.on('messagestr', )
 
     bot.on('messagestr', (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
