@@ -6,7 +6,7 @@ const {sleep} = require("./src/utils/time");
 const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
-const {slayer, tier, autoslayer, slayer_configs} = config;
+const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot} = config;
 
 // todo: handle only_kill_own_boss
 process.on("uncaughtException", (exception) => {
@@ -30,7 +30,7 @@ async function main() {
     }
 
     bot.config = {
-        slayer, tier, autoslayer, slayer_config: slayer_configs[slayer]
+        slayer, tier, autoslayer, maddox_slot, wand_slot, slayer_config: slayer_configs[slayer]
     }
     bot.matcher = new Matcher(bot)
     bot.customVerticalVelocity = 0
@@ -51,10 +51,14 @@ async function main() {
         console.log(msg.toAnsi())
     })
 
-    bot.on('messagestr', (message) => {
+    bot.on('messagestr', async (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
-            // todo: add maddox handling
-            bot.slayer.slayer_state = "kill"
+            bot.slayer.slayer_state = "await_further_action"
+        }
+        if (message.trim() === "SLAYER QUEST FAILED!") {
+            bot.slayer.slayer_state = "await_further_action"
+            bot.slayer.lobby_state = "await_warp_back"
+            await sleep(1000)
         }
     })
 
