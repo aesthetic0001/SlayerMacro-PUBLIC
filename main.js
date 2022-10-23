@@ -28,7 +28,7 @@ async function main() {
     bot.config = {
         slayer, tier, autoslayer, slayer_config: slayer_configs[slayer]
     }
-    bot.matcher = new Matcher(slayer, tier)
+    bot.matcher = new Matcher(bot)
 
     // todo: inject and also add entity matchers
     bot.once('inject_allowed', async () => {
