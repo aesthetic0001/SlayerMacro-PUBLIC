@@ -77,15 +77,16 @@ function inject(bot) {
             bot.pathfinding.pathing = true
             return bot.pathfinding.goToResort()
         }
+        if (!bot.target && bot.slayer.slayer_state === "boss") {
+            bot.clearControlStates()
+            bot.pathfinding.pathing = false
+            bot.pathfinder.setGoal(null)
+            return
+        }
         if (!bot.target) return
         bot.pathfinding.pathing = false
         bot.pathfinder.setGoal(null)
         bot.legitLook(bot.target.position, true)
-        if (bot.entity.isCollidedHorizontally) {
-            bot.setControlState('jump', true)
-        } else {
-            bot.setControlState('jump', false)
-        }
         if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
             bot.setControlState('forward', true)
             bot.setControlState('sprint', true)
