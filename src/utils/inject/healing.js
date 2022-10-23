@@ -11,7 +11,7 @@ function inject(bot) {
         if (bot.slayer.slayer_state === "boss") {
             if (bot.config.wand_slot) {
                 if (Date.now() - bot.lastWand >= 6000) {
-                    bot.silentUse(bot.config.wand_slot)
+                    bot.silentUse(bot.config.wand_slot - 1)
                     bot.lastWand = Date.now()
                 }
             }
