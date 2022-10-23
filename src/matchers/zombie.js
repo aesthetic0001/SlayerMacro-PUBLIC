@@ -35,7 +35,7 @@ function Matcher(bot) {
                 target.entity = entity
             }
         })
-        return target
+        return target.entity
     }
 }
 
