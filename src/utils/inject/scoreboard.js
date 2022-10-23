@@ -1,12 +1,15 @@
+const {sleep} = require("../time");
+
 function inject(bot) {
     bot.handlingMaddox = false
-    bot.on('physicsTick', () => {
+    bot.on('physicsTick', async () => {
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
             if (!slayerQuestActive && !bot.handlingMaddox) {
                 bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
+                await sleep(5000)
                 bot.silentUse(bot.config.maddox_slot - 1)
             }
         }
@@ -20,7 +23,7 @@ function inject(bot) {
 
         if (scoreboard.includes("Slay the boss")) {
             bot.slayer.slayer_state = "boss"
-        } else if (scoreboard.includes("Combat XP")) {
+        } else if (scoreboard.includes("Combat")) {
             bot.slayer.slayer_state = "kill"
         } else {
             bot.slayer.slayer_state = "await_further_action"
