@@ -78,16 +78,19 @@ function inject(bot) {
     }
 
     bot.on('physicsTick', () => {
-        switch (bot.slayer.slayer_state) {
-            case "kill": {
-                if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
-                    bot.rightClick()
+        if (bot.slayer.lobby_state !== "await_start") return
+        if (bot.target) {
+            switch (bot.slayer.slayer_state) {
+                case "kill": {
+                    if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
+                        bot.rightClick()
+                    }
+                    break;
                 }
-                break;
-            }
-            case "boss": {
-                bot.attackAtCursor()
-                break;
+                case "boss": {
+                    bot.attackAtCursor()
+                    break;
+                }
             }
         }
     })
