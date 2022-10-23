@@ -6,8 +6,8 @@ function Matcher(bot) {
     const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
     const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
-        const {mobType, position, equipment, dead} = entity
-        if ((dead !== undefined && dead) || !equipment[0] || !mobType || !entity.attributes || !bot.canSeeBlock(bot.blockAt(position.offset(0, 1.5, 0)))) return
+        const {mobType, position, dead} = entity
+        if ((dead !== undefined && dead) || !mobType || !entity.attributes || !bot.canSeeBlock(bot.blockAt(position))) return
         if (mobType !== slayerMobtype) return;
         if (!entity.attributes[`generic.maxHealth`]) return
         switch (bot.slayer.slayer_state) {
@@ -29,7 +29,7 @@ function Matcher(bot) {
             const {position} = entity
             const initialCost = bot.entity.position.distanceTo(position)
             const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 12 : 1
-            const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? 12 : 1
+            const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? 8 : 1
             const cost = initialCost * yAxisAddition / minibossPriority
             if (cost < target.cost) {
                 target.cost = cost
