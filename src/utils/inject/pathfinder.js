@@ -73,7 +73,7 @@ function inject(bot) {
             bot.lastGroundY = bot.entity.position.y
         }
         bot.target = bot.matcher.nearest()
-        if (!bot.target && !bot.pathfinding.pathing) {
+        if (!bot.target && !bot.pathfinding.pathing && bot.slayer.slayer_state === "kill") {
             bot.pathfinding.pathing = true
             return bot.pathfinding.goToResort()
         }
