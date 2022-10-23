@@ -94,7 +94,7 @@ async function main() {
                         console.log(`Going to skyblock`)
                         await sleep(5000)
                         bot.chat('/play sb')
-                        bot.chat(`/p t3rn`)
+                        bot.chat(`/p t3rn holyness catgirlbmpro`)
                         break;
                     }
                 }
