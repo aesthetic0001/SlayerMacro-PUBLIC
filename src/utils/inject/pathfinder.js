@@ -26,7 +26,7 @@ function inject(bot) {
             position: null
         }
         resortLocations.forEach((position) => {
-            if (bot.entity.position.xzDistanceTo(position) <= 10) return
+            if (bot.entity.position.xzDistanceTo(position) <= 20) return
             if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
             const initialCost = bot.entity.position.distanceTo(position)
             const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 6 : 1
@@ -59,11 +59,16 @@ function inject(bot) {
 
     bot.on('physicsTick', async () => {
         if (bot.slayer.lobby_state !== "await_start") {
+            bot.clearControlStates()
             bot.pathfinding.pathing = false
             bot.pathfinder.setGoal(null)
             bot.target = null
             return
         }
+        bot.entity.effects['1'] = {}
+        bot.entity.effects['1'].amplifier = 9
+        bot.entity.effects['1'].duration = Infinity
+        bot.entity.effects['1'].id = 1
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
         }
