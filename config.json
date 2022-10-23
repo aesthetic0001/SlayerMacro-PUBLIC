@@ -3,6 +3,11 @@
   "tier": 4,
   "autoslayer": true,
   "only_kill_own_boss": true,
+  "aura": {
+    "min_range": 3.8,
+    "max_range": 4,
+    "through_block": true
+  },
   "slayer_configs": {
     "zombie": {
       "main_weapon": 1,

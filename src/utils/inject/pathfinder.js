@@ -4,7 +4,7 @@ const Movements = require('mineflayer-pathfinder').Movements
 const {GoalNear} = require('mineflayer-pathfinder').goals
 const mcData = require('minecraft-data')("1.8.9")
 
-function inject(bot, entityMatcher) {
+function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
@@ -21,13 +21,13 @@ function inject(bot, entityMatcher) {
     bot.pathfinder.setMovements(bot.defaultMove)
 
     bot.pathfinding.getClosestResort = (blacklistPos = []) => {
-        let closest = {
-            cost: 9999999,
+        const closest = {
+            cost: Infinity,
             position: null
         }
         resortLocations.forEach((position) => {
             if (bot.entity.position.xzDistanceTo(position) <= 15) return
-            if (blacklistPos.includes(position)) return console.log('in blacklisted positions')
+            if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
             const initialCost = bot.entity.position.distanceTo(position)
             const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 4 ? Math.abs(bot.entity.position.y - position.y) * 12 : 1
             const cost = initialCost * yAxisAddition
@@ -49,7 +49,7 @@ function inject(bot, entityMatcher) {
         bot.pathfinding.pathing = true
         await bot.pathfinder.goto(new GoalNear(x, y, z, 3))
         for (const entity of Object.values(bot.entities)) {
-            if (entityMatcher(entity)) return
+            if (bot.matcher(entity)) return
         }
         console.log('No entity at pathfinded pos, going to next pos...')
         blacklist.push(vec)
