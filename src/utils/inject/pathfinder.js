@@ -1,3 +1,4 @@
+const {weights} = require("../../constants/weights");
 const {locations} = require("../../constants/locations");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
@@ -6,6 +7,8 @@ const mcData = require('minecraft-data')("1.8.9")
 
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
+    const {yAxisDelta, yAxisMultiplier} = weights[bot.config.slayer]
+
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
 
@@ -29,7 +32,7 @@ function inject(bot) {
             if (bot.entity.position.xzDistanceTo(position) <= 20) return
             if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
             const initialCost = bot.entity.position.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.lastGroundY - position.y) * 8 : 1
+            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(bot.lastGroundY - position.y) * yAxisMultiplier : 1
             const cost = initialCost * yAxisAddition
             if (cost < closest.cost) {
                 closest.cost = cost
