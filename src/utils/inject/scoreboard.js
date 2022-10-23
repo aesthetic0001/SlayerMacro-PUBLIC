@@ -4,6 +4,7 @@ function inject(bot) {
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
             if (!slayerQuestActive && !bot.handlingMaddox) {
+                bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
                 bot.silentUse(bot.config.maddox_slot - 1)

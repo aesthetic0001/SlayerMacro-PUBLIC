@@ -61,7 +61,7 @@ function inject(bot) {
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
         }
-        if (bot.slayer.lobby_state !== "await_start") {
+        if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
             bot.clearControlStates()
             bot.pathfinding.pathing = false
             bot.pathfinder.setGoal(null)

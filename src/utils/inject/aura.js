@@ -78,7 +78,7 @@ function inject(bot) {
     }
 
     bot.on('physicsTick', () => {
-        if (bot.slayer.lobby_state !== "await_start") return
+        if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) return
         if (bot.target) {
             switch (bot.slayer.slayer_state) {
                 case "kill": {
