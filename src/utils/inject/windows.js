@@ -1,0 +1,76 @@
+const {windowLocations} = require("../../constants/slayerWindow");
+const Item = require('prismarine-item')("1.8.9")
+
+function inject(bot) {
+    bot.click = (slot, clickMode = "middle") => {
+        const window = bot.currentWindow || bot.inventory
+        bot.actionId++
+        // we send the packet ourselves because clickWindow awaits an update, causing a memory leak
+        switch (clickMode) {
+            case "left": {
+                bot._client.write('window_click', {
+                    windowId: window.id,
+                    slot,
+                    mouseButton: 0,
+                    action: bot.actionId,
+                    mode: 0,
+                    item: Item.toNotch(window.slots[slot])
+                })
+                break;
+            }
+            case "middle": {
+                bot._client.write('window_click', {
+                    windowId: window.id,
+                    slot,
+                    mouseButton: 2,
+                    action: bot.actionId,
+                    mode: 3,
+                    item: {
+                        blockId: -1
+                    }
+                })
+                break;
+            }
+        }
+    }
+
+    bot.on('windowClose', (window) => {
+        if (!window) return
+        const windowTitle = JSON.parse(window.title).translate
+        if (windowTitle === "Confirm") {
+            console.log(`Maddox handled`)
+            bot.handlingMaddox = false
+            bot.slayer.slayer_state = "kill"
+        }
+    })
+
+    bot.on('windowOpen', (window) => {
+        if (!window) return
+        const windowTitle = JSON.parse(window.title).translate
+        bot.actionId = 0
+        // windowLocations
+        switch (windowTitle) {
+            case "Slayer": {
+                if (window.slots[13].type === 159) {
+                    console.log("Clearing out failed slayer")
+                    bot.click(13)
+                } else {
+                    bot.click(windowLocations[bot.config.slayer])
+                }
+                break;
+            }
+            case "Confirm": {
+                bot.click(11)
+                break;
+            }
+            default: {
+                bot.click(10 + bot.config.tier)
+                break;
+            }
+        }
+    })
+}
+
+module.exports = {
+    inject
+}

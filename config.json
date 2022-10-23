@@ -1,9 +1,9 @@
 {
   "slayer": "zombie",
   "tier": 5,
-  "autoslayer": true,
   "only_kill_own_boss": true,
   "maddox_slot": 3,
+  "wand_slot": 4,
   "aura": {
     "min_range": 3.8,
     "max_range": 4,
