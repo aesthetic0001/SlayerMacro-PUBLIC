@@ -82,12 +82,15 @@ function inject(bot) {
         if (bot.target) {
             switch (bot.slayer.slayer_state) {
                 case "kill": {
+                    bot.setQuickBarSlot(bot.config.slayer_config.fot_slot - 1)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
                         bot.rightClick()
                     }
                     break;
                 }
                 case "boss": {
+                    // todo: support right click mode
+                    bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
                     bot.attackAtCursor()
                     break;
                 }
