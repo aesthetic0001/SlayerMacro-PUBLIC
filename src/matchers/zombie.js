@@ -1,7 +1,8 @@
 const {health} = require("../constants/slayerHealth");
 
 function Matcher(bot) {
-    const {spawn, miniboss, boss, tier} = health[bot.config.slayer]
+    const {slayer, tier} = bot.config
+    const {spawn, miniboss, boss} = health[slayer]
     const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
         const {mobType, position, equipment, dead} = entity
