@@ -81,10 +81,9 @@ async function main() {
                         if (mode !== names[slayer]) {
                             bot.slayer.lobby_state = `in_skyblock`
                         } else {
-                            bot.chat('/p warp')
                             console.log(`Starting macro`)
                             await sleep(5000)
-                            bot.emit("start_allowed")
+                            bot.chat('/p warp')
                             bot.slayer.lobby_state = `await_start`
                         }
                         break;
@@ -94,7 +93,11 @@ async function main() {
                         console.log(`Going to skyblock`)
                         await sleep(5000)
                         bot.chat('/play sb')
-                        bot.chat(`/p t3rn holyness catgirlbmpro`)
+                        bot.chat(`/p t3rn`)
+                        await sleep(500)
+                        bot.chat('/p holyness')
+                        await sleep(500)
+                        bot.chat('/p catgirlbmpro')
                         break;
                     }
                 }
