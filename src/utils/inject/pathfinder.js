@@ -39,11 +39,11 @@ function inject(bot) {
         return closest.position
     }
 
-    bot.pathfinding.goToResort = async (blacklist) => {
+    bot.pathfinding.goToResort = async (blacklist = []) => {
         if (!bot.pathfinding.pathing) return console.log(`Attempted to path when I'm already pathing!`)
         const vec = bot.pathfinding.getClosestResort(blacklist)
         if (!vec) {
-            return bot.pathfinding.goToResort([])
+            return bot.pathfinding.goToResort()
         }
         const {x, y, z} = vec
         bot.pathfinding.pathing = true
@@ -58,8 +58,30 @@ function inject(bot) {
     }
 
     bot.on('physicsTick', async () => {
+        if (bot.slayer.lobby_state !== "await_start") return
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
+        }
+        bot.target = bot.matcher.nearest()
+        if (!bot.target && !bot.pathfinding.pathing) {
+            bot.pathfinding.pathing = true
+            return bot.pathfinding.goToResort()
+        }
+        if (!bot.target) return
+        bot.pathfinding.pathing = false
+        bot.pathfinder.setGoal(null)
+        bot.legitLook(bot.target.position, true)
+        if (bot.entity.isCollidedHorizontally) {
+            bot.setControlState('jump', true)
+        } else {
+            bot.setControlState('jump', false)
+        }
+        if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
+            bot.setControlState('forward', true)
+            bot.setControlState('sprint', true)
+        } else {
+            bot.setControlState('sprint', false)
+            bot.setControlState('forward', false)
         }
     })
 }

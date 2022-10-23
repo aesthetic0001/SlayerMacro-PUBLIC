@@ -42,7 +42,7 @@ async function main() {
         bot.chat('/locraw')
     })
 
-    bot.on('messagestr', (message, position, jsonMsg) => {
+    bot.on('messagestr', (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
             // todo: add maddox handling
             bot.slayer.slayer_state = "kill"
@@ -68,10 +68,13 @@ async function main() {
                     case "SKYBLOCK": {
                         const gametype = match[0][2]
                         console.log(`Warping to ${commands[slayer]}`)
+                        bot.chat(commands[slayer])
                         if (gametype !== names[slayer]) {
                             bot.slayer.lobby_state = `in_skyblock`
+                        } else {
+                            await sleep(5000)
+                            bot.slayer.lobby_state = `await_start`
                         }
-                        bot.chat(commands[slayer])
                         break;
                     }
                     default: {
