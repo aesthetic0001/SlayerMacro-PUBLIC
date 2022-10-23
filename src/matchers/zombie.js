@@ -29,7 +29,7 @@ function Matcher(bot) {
             const {position} = entity
             const initialCost = bot.entity.position.distanceTo(position)
             const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 4 ? Math.abs(bot.entity.position.y - position.y) * 12 : 1
-            const minibossPriority = miniboss.includes(entity.attributes[`generic.maxHealth`]) ? 6 : 0
+            const minibossPriority = miniboss.includes(entity.attributes[`generic.maxHealth`]) ? 6 : 1
             const cost = initialCost * yAxisAddition / minibossPriority
             if (cost < target.cost) {
                 target.cost = cost
