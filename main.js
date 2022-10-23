@@ -9,6 +9,10 @@ const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {slayer, tier, autoslayer, slayer_configs} = config;
 
 // todo: handle only_kill_own_boss
+process.on("uncaughtException", (exception) => {
+    if (exception.toString().includes("GoalChanged")) return
+    console.log(exception.stack)
+})
 async function main() {
     const bot = mineflayer.createBot({
         username: "aesthetic0001",

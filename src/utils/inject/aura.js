@@ -80,9 +80,9 @@ function inject(bot) {
     bot.on('physicsTick', () => {
         if (bot.slayer.lobby_state !== "await_start") return
         if (bot.target) {
-            console.log(bot.target.position)
             switch (bot.slayer.slayer_state) {
                 case "kill": {
+                    // todo: swap to main weapon if it is miniboss
                     bot.setQuickBarSlot(bot.config.slayer_config.fot_slot - 1)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
                         bot.rightClick()
