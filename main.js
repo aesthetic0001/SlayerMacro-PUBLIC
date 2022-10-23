@@ -94,10 +94,10 @@ async function main() {
                         await sleep(5000)
                         bot.chat('/play sb')
                         bot.chat(`/p t3rn`)
-                        await sleep(500)
-                        bot.chat('/p holyness')
-                        await sleep(500)
-                        bot.chat('/p catgirlbmpro')
+                        // await sleep(500)
+                        // bot.chat('/p holyness')
+                        // await sleep(500)
+                        // bot.chat('/p catgirlbmpro')
                         break;
                     }
                 }

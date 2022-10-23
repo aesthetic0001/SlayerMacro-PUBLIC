@@ -42,7 +42,7 @@ function inject(bot) {
         // maxDistance = block?.intersect.distanceTo(bot.entity.position) ?? maxDistance
 
         const entities = Object.values(bot.entities)
-            .filter(entity => entity.type !== 'object' && entity.username !== bot.username && entity.position.distanceTo(bot.entity.position) <= maxDistance)
+            .filter(entity => entity.position.distanceTo(bot.entity.position) <= maxDistance ? bot.matcher.match(entity) : false)
 
         const dir = new Vec3(-Math.sin(bot.entity.yaw) * Math.cos(bot.entity.pitch), Math.sin(bot.entity.pitch), -Math.cos(bot.entity.yaw) * Math.cos(bot.entity.pitch))
         const iterator = new RaycastIterator(bot.entity.position.offset(0, bot.entity.height, 0), dir.normalize(), maxDistance)

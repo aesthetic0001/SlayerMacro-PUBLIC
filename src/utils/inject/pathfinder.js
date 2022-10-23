@@ -29,7 +29,7 @@ function inject(bot) {
             if (bot.entity.position.xzDistanceTo(position) <= 20) return
             if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
             const initialCost = bot.entity.position.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 6 : 1
+            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 8 : 1
             const cost = initialCost * yAxisAddition
             if (cost < closest.cost) {
                 closest.cost = cost
@@ -58,6 +58,9 @@ function inject(bot) {
     }
 
     bot.on('physicsTick', async () => {
+        if (bot.entity.onGround) {
+            bot.lastGroundY = bot.entity.position.y
+        }
         if (bot.slayer.lobby_state !== "await_start") {
             bot.clearControlStates()
             bot.pathfinding.pathing = false
@@ -69,9 +72,6 @@ function inject(bot) {
         bot.entity.effects['1'].amplifier = 9
         bot.entity.effects['1'].duration = Infinity
         bot.entity.effects['1'].id = 1
-        if (bot.entity.onGround) {
-            bot.lastGroundY = bot.entity.position.y
-        }
         bot.target = bot.matcher.nearest()
         if (!bot.target && !bot.pathfinding.pathing && bot.slayer.slayer_state === "kill") {
             bot.pathfinding.pathing = true
@@ -85,8 +85,10 @@ function inject(bot) {
         }
         if (!bot.target) return
         bot.pathfinding.pathing = false
+        // todo: add a stuck check
+        bot.setControlState("jump", bot.entity.isCollidedHorizontally)
         bot.pathfinder.setGoal(null)
-        bot.legitLook(bot.target.position, true)
+        bot.legitLook(bot.target.position, true, bot.target.height + (bot.target.type === 'player' ? 0.18 : 0))
         if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
             bot.setControlState('forward', true)
             bot.setControlState('sprint', true)
