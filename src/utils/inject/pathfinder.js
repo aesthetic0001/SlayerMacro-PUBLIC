@@ -26,10 +26,10 @@ function inject(bot) {
             position: null
         }
         resortLocations.forEach((position) => {
-            if (bot.entity.position.xzDistanceTo(position) <= 15) return
+            if (bot.entity.position.xzDistanceTo(position) <= 10) return
             if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
             const initialCost = bot.entity.position.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 4 ? Math.abs(bot.entity.position.y - position.y) * 12 : 1
+            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 6 : 1
             const cost = initialCost * yAxisAddition
             if (cost < closest.cost) {
                 closest.cost = cost
@@ -49,7 +49,7 @@ function inject(bot) {
         bot.pathfinding.pathing = true
         await bot.pathfinder.goto(new GoalNear(x, y, z, 3))
         for (const entity of Object.values(bot.entities)) {
-            if (bot.matcher(entity)) return
+            if (bot.matcher.match(entity)) return
         }
         console.log('No entity at pathfinded pos, going to next pos...')
         blacklist.push(vec)
@@ -67,22 +67,22 @@ function inject(bot) {
             bot.pathfinding.pathing = true
             return bot.pathfinding.goToResort()
         }
-        if (!bot.target) return
-        bot.pathfinding.pathing = false
-        bot.pathfinder.setGoal(null)
-        bot.legitLook(bot.target.position, true)
-        if (bot.entity.isCollidedHorizontally) {
-            bot.setControlState('jump', true)
-        } else {
-            bot.setControlState('jump', false)
-        }
-        if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
-            bot.setControlState('forward', true)
-            bot.setControlState('sprint', true)
-        } else {
-            bot.setControlState('sprint', false)
-            bot.setControlState('forward', false)
-        }
+        // if (!bot.target) return
+        // bot.pathfinding.pathing = false
+        // bot.pathfinder.setGoal(null)
+        // bot.legitLook(bot.target.position, true)
+        // if (bot.entity.isCollidedHorizontally) {
+        //     bot.setControlState('jump', true)
+        // } else {
+        //     bot.setControlState('jump', false)
+        // }
+        // if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
+        //     bot.setControlState('forward', true)
+        //     bot.setControlState('sprint', true)
+        // } else {
+        //     bot.setControlState('sprint', false)
+        //     bot.setControlState('forward', false)
+        // }
     })
 }
 

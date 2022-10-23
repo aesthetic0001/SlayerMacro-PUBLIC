@@ -80,6 +80,7 @@ function inject(bot) {
     bot.on('physicsTick', () => {
         if (bot.slayer.lobby_state !== "await_start") return
         if (bot.target) {
+            console.log(bot.target.position)
             switch (bot.slayer.slayer_state) {
                 case "kill": {
                     bot.setQuickBarSlot(bot.config.slayer_config.fot_slot - 1)

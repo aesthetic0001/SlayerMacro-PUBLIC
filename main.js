@@ -29,6 +29,8 @@ async function main() {
         slayer, tier, autoslayer, slayer_config: slayer_configs[slayer]
     }
     bot.matcher = new Matcher(bot)
+    bot.customVerticalVelocity = 0
+    bot.customHorizontalVelocity = 0
 
     bot.on('spawn', async () => {
         bot.slayer.lobby_state = `await_locraw`
