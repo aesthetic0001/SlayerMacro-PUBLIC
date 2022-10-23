@@ -2,7 +2,7 @@
   "name": "SlayerMacro",
   "version": "1.0.0",
   "dependencies": {
-    "minecraft-data": "^3.16.0",
+    "minecraft-data": "^2.115.2",
     "mineflayer": "github:aesthetic0001/mineflayer#master",
     "mineflayer-pathfinder": "^2.4.0",
     "prismarine-item": "^1.12.1",
