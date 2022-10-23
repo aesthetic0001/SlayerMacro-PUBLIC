@@ -10,6 +10,7 @@ function inject(bot) {
     bot.pathfinding.pathing = false
 
     bot.loadPlugin(pathfinder)
+    console.log(mcData)
     bot.defaultMove = new Movements(bot, mcData)
     bot.defaultMove.canDig = false
     bot.defaultMove.parkour = false
