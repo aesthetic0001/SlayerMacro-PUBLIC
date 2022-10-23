@@ -3,12 +3,13 @@ const {health} = require("../constants/slayerHealth");
 function Matcher(bot) {
     const {slayer, tier} = bot.config
     const {spawn, miniboss, boss} = health[slayer]
+    const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
     const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
         const {mobType, position, equipment, dead} = entity
         if ((dead !== undefined && dead) || !equipment[0] || !mobType || !entity.attributes || !bot.canSeeBlock(bot.blockAt(position.offset(0, 1.5, 0)))) return
-        if (mobType !== "Zombie") return;
-        if (entity.attributes[`generic.maxHealth`]) return
+        if (mobType !== slayerMobtype) return;
+        if (!entity.attributes[`generic.maxHealth`]) return
         switch (bot.slayer.slayer_state) {
             case "kill": {
                 return killState.includes(entity.attributes[`generic.maxHealth`].value)
