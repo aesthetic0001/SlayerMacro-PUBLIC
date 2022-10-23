@@ -1,3 +1,4 @@
+const {sleep} = require("../time");
 const {windowLocations} = require("../../constants/slayerWindow");
 const Item = require('prismarine-item')("1.8.9")
 
@@ -34,11 +35,12 @@ function inject(bot) {
         }
     }
 
-    bot.on('windowClose', (window) => {
+    bot.on('windowClose', async (window) => {
         if (!window) return
         const windowTitle = JSON.parse(window.title).translate
         if (windowTitle === "Confirm") {
             console.log(`Maddox handled`)
+            await sleep(5000)
             bot.handlingMaddox = false
             bot.slayer.slayer_state = "kill"
         }
@@ -47,6 +49,7 @@ function inject(bot) {
     bot.on('windowOpen', (window) => {
         if (!window) return
         const windowTitle = JSON.parse(window.title).translate
+        console.log(`> Window opened: ${windowTitle}`)
         bot.actionId = 0
         // windowLocations
         switch (windowTitle) {

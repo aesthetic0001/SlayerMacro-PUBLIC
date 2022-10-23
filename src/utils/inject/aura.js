@@ -17,23 +17,27 @@ function inject(bot) {
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
     }
 
-    bot.rightClick = () => {
+    bot.fotAttack = () => {
         if (fotAvailable) {
             fotAvailable = false
             setTimeout(() => {
                 fotAvailable = true
             }, 2000)
-            bot._client.write('block_place', {
-                location: new Vec3(-1, -1, -1),
-                direction: -1,
-                heldItem: Item.toNotch(bot.heldItem),
-                cursorX: 0,
-                cursorY: 0,
-                cursorZ: 0
-            })
+            bot.silentUse(bot.config.slayer_config.fot_slot - 1)
         } else {
             bot.attackAtCursor()
         }
+    }
+
+    bot.rightClick = () => {
+        bot._client.write('block_place', {
+            location: new Vec3(-1, -1, -1),
+            direction: -1,
+            heldItem: Item.toNotch(bot.heldItem),
+            cursorX: 0,
+            cursorY: 0,
+            cursorZ: 0
+        })
     }
 
     bot.entityAtCursor = (maxDistance = 3.8) => {
@@ -82,10 +86,9 @@ function inject(bot) {
         if (bot.target) {
             switch (bot.slayer.slayer_state) {
                 case "kill": {
-                    // todo: swap to main weapon if it is miniboss
-                    bot.setQuickBarSlot(bot.config.slayer_config.fot_slot - 1)
+                    bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
-                        bot.rightClick()
+                        bot.fotAttack()
                     }
                     break;
                 }

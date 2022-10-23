@@ -48,6 +48,10 @@ async function main() {
 
     bot.on('message', (msg, position) => {
         if (position === "game_info") return
+        if (msg.toString().startsWith("✆") && msg.toString().endsWith("[OPEN MENU]")) {
+            console.log(`Detected Maddox callback: ${msg.extra[msg.extra.length - 1].clickEvent.value}`)
+            bot.chat(msg.extra[msg.extra.length - 1].clickEvent.value)
+        }
         console.log(msg.toAnsi())
     })
 
@@ -57,8 +61,17 @@ async function main() {
         }
         if (message.trim() === "SLAYER QUEST FAILED!") {
             bot.slayer.slayer_state = "await_further_action"
+            await sleep(15000)
             bot.slayer.lobby_state = "await_warp_back"
-            await sleep(1000)
+        }
+    })
+
+    bot.on('physicsTick', async () => {
+        if (bot.slayer.lobby_state === "await_warp_back") {
+            bot.slayer.lobby_state = "warping_back"
+            bot.chat(commands[slayer])
+            await sleep(5000)
+            bot.slayer.lobby_state = `await_start`
         }
     })
 
