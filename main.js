@@ -93,6 +93,7 @@ async function main() {
                 switch (gametype) {
                     case "SKYBLOCK": {
                         const mode = match[0][4]
+                        console.log(`In mode ${mode}`)
                         console.log(`Warping to ${commands[slayer]}`)
                         bot.chat(commands[slayer])
                         if (mode !== names[slayer]) {
