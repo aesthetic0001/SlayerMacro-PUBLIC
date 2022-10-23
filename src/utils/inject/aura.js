@@ -1,10 +1,11 @@
+const {heights} = require("../../constants/lookHeights");
 const Item = require('prismarine-item')("1.8.9")
 const {RaycastIterator} = require('prismarine-world').iterators
 const {Vec3} = require("vec3");
 let fotAvailable = true
 
 function inject(bot) {
-    function trueDistance(bot, startPos = bot.entity.position, targetPos, height = 1.8, width = 0.3) {
+    function trueDistance(bot, startPos = bot.entity.position, targetPos, height, width = 0.3) {
         const {x, y, z} = startPos.offset(0, 1.62, 0)
         const aabb = bot.getEntityAABB({
             position: targetPos,
@@ -58,13 +59,13 @@ function inject(bot) {
             const entity = entities[i]
             const w = entity.width / 2
 
-            const shapes = [[-w, 0, -w, w, entity.height + (entity.type === 'player' ? 0.18 : 0), w]]
+            const shapes = [[-w, 0, -w, w, heights[bot.config.slayer], w]]
             const intersect = iterator.intersect(shapes, entity.position)
             if (intersect) {
                 const entityDir = entity.position.minus(bot.entity.position) // Can be combined into 1 line
                 const sign = Math.sign(entityDir.dot(dir))
                 if (sign !== -1) {
-                    const dist = trueDistance(bot, bot.entity.position, entity.position, entity.height + (entity.type === 'player' ? 0.18 : 0), w)
+                    const dist = trueDistance(bot, bot.entity.position, entity.position, heights[bot.config.slayer], w)
                     if (dist < targetDist) {
                         targetEntity = entity
                         targetDist = dist

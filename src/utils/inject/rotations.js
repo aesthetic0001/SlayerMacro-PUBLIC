@@ -1,8 +1,8 @@
 const conv = require('mineflayer/lib/conversions')
 const PI = Math.PI
 const PI_2 = Math.PI * 2
-const randomnessYaw = 0.009;
-const randomnessPitch = 0.005;
+const randomnessYaw = 0.0009;
+const randomnessPitch = 0.00005;
 const intervals = {
     pitchBD: 1.2,
     yawBD: 1.5,
@@ -34,26 +34,26 @@ function inject(bot) {
     }
 
 
-    bot.legitLook = async (position, force = true, height) => {
-        if (!position) return;
-        const {pitchBD, yawBD, pitchRD, yawRD} = intervals;
-        const rollToCenter = vecToRoll(position.offset(0, bot.entity.onGround ? height * 0.8 : height * 0.7, 0), bot);
-        const dPitch = rollToCenter.pitch - bot.entity.pitch;
-        const changeNeeded = deltaYaw(bot.entity.yaw, bot.entity.yaw + rollToCenter.yaw);
-        const pitchChange =
-            position.y - bot.entity.position.y >= 1.3
-                ? dPitch / ((pitchBD + Math.random() * pitchRD) * 5) + Math.random() * randomnessPitch
-                : dPitch / (pitchBD + Math.random() * pitchRD) + Math.random() * randomnessPitch;
-        const yawChange =
-            position.y - bot.entity.position.y >= 1.3
-                ? -changeNeeded / ((yawBD + Math.random() * yawRD) * 5) + Math.random() * randomnessYaw
-                : -changeNeeded / (yawBD + Math.random() * yawRD) + Math.random() * randomnessYaw;
-        await bot.look(
-            bot.entity.yaw + (yawChange >= 1 ? Math.random() * 0.3 + 0.7 : yawChange),
-            bot.entity.pitch + (pitchChange >= 0.3 ? Math.random() * 0.15 + 0.15 : pitchChange),
-            force
-        );
-    };
+    // bot.legitLook = async (position, force = true, height) => {
+    //     if (!position) return;
+    //     const {pitchBD, yawBD, pitchRD, yawRD} = intervals;
+    //     const rollToCenter = vecToRoll(position.offset(0, bot.entity.onGround ? height * 0.1 : height * 0.05, 0));
+    //     const dPitch = rollToCenter.pitch - bot.entity.pitch;
+    //     const changeNeeded = deltaYaw(bot.entity.yaw, bot.entity.yaw + rollToCenter.yaw);
+    //     const pitchChange =
+    //         position.y - bot.entity.position.y >= 1.3
+    //             ? dPitch / ((pitchBD + Math.random() * pitchRD) * 5) + Math.random() * randomnessPitch
+    //             : dPitch / (pitchBD + Math.random() * pitchRD) + Math.random() * randomnessPitch;
+    //     const yawChange =
+    //         position.y - bot.entity.position.y >= 1.3
+    //             ? -changeNeeded / ((yawBD + Math.random() * yawRD) * 5) + Math.random() * randomnessYaw
+    //             : -changeNeeded / (yawBD + Math.random() * yawRD) + Math.random() * randomnessYaw;
+    //     await bot.look(
+    //         bot.entity.yaw + (yawChange >= 1 ? Math.random() * 0.3 + 0.7 : yawChange),
+    //         bot.entity.pitch + (pitchChange >= 0.3 ? Math.random() * 0.15 + 0.15 : pitchChange),
+    //         force
+    //     );
+    // };
 }
 
 module.exports = {

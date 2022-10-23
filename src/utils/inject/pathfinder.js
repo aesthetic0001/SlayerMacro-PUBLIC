@@ -1,3 +1,4 @@
+const {heights} = require("../../constants/lookHeights");
 const {weights} = require("../../constants/weights");
 const {locations} = require("../../constants/locations");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
@@ -91,8 +92,8 @@ function inject(bot) {
         // todo: add a stuck check
         bot.setControlState("jump", bot.entity.isCollidedHorizontally)
         bot.pathfinder.setGoal(null)
-        bot.legitLook(bot.target.position, true, bot.target.height + (bot.target.type === 'player' ? 0.18 : 0))
-        if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
+        bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+        if (bot.entity.position.distanceTo(bot.target.position) >= 3) {
             bot.setControlState('forward', true)
             bot.setControlState('sprint', true)
         } else {
