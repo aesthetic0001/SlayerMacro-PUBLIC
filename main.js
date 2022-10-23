@@ -41,6 +41,8 @@ async function main() {
         bot.chat('/locraw')
     })
 
+    bot.on('messagestr', )
+
     bot.on('messagestr', (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
             // todo: add maddox handling
