@@ -34,13 +34,13 @@ function inject(bot) {
     }
 
 
-    bot.legitLook = async (position, force = true) => {
+    bot.legitLook = async (position, force = true, height) => {
         if (!position) return;
-        const { pitchBD, yawBD, pitchRD, yawRD } = intervals;
-        const rollToCenter = vecToRoll(position.offset(0, bot.entity.onGround ? 1.5 : 1.4, 0), bot);
+        const {pitchBD, yawBD, pitchRD, yawRD} = intervals;
+        const rollToCenter = vecToRoll(position.offset(0, bot.entity.onGround ? height * 0.8 : height * 0.7, 0), bot);
         const dPitch = rollToCenter.pitch - bot.entity.pitch;
         const changeNeeded = deltaYaw(bot.entity.yaw, bot.entity.yaw + rollToCenter.yaw);
-        const pitchChange    =
+        const pitchChange =
             position.y - bot.entity.position.y >= 1.3
                 ? dPitch / ((pitchBD + Math.random() * pitchRD) * 5) + Math.random() * randomnessPitch
                 : dPitch / (pitchBD + Math.random() * pitchRD) + Math.random() * randomnessPitch;
