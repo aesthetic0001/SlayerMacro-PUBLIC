@@ -53,8 +53,9 @@ async function main() {
     })
 
     bot.on('chat:locraw', async (match) => {
-        const server = match[0][1]
-        console.log(`In ${server}`)
+        const server = match[0][0]
+        console.log(match)
+        console.log(`In server ${server}`)
         switch (server) {
             case "limbo": {
                 bot.slayer.lobby_state = `limbo`
@@ -69,10 +70,10 @@ async function main() {
                 console.log(`Currently in ${gametype} lobby`)
                 switch (gametype) {
                     case "SKYBLOCK": {
-                        const gametype = match[0][2]
+                        const mode = match[0][4]
                         console.log(`Warping to ${commands[slayer]}`)
                         bot.chat(commands[slayer])
-                        if (gametype !== names[slayer]) {
+                        if (mode !== names[slayer]) {
                             bot.slayer.lobby_state = `in_skyblock`
                         } else {
                             bot.chat('/p warp')
