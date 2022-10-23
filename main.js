@@ -31,17 +31,17 @@ async function main() {
     bot.matcher = new Matcher(bot)
 
     bot.on('spawn', async () => {
-        console.log(`spawn`)
         bot.slayer.lobby_state = `await_locraw`
         await sleep(2500)
         bot.chat('/locraw')
     })
 
-    bot.once('inject_allowed', async () => {
+    bot.once('login', async () => {
         await injector(bot)
     })
 
-    bot.on('message', (msg) => {
+    bot.on('message', (msg, position) => {
+        if (position === "game_info") return
         console.log(msg.toAnsi())
     })
 
@@ -54,7 +54,6 @@ async function main() {
 
     bot.on('chat:locraw', async (match) => {
         const server = match[0][0]
-        console.log(match)
         console.log(`In server ${server}`)
         switch (server) {
             case "limbo": {
