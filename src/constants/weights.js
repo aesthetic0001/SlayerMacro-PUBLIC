@@ -7,8 +7,8 @@ const weights = {
         yAxisMultiplier: 8
     },
     wolf: {
-        yAxisDelta: 5,
-        yAxisMultiplier: 2
+        yAxisDelta: 2,
+        yAxisMultiplier: 1.5
     }
 }
 
