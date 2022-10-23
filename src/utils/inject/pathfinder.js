@@ -29,7 +29,7 @@ function inject(bot) {
             if (bot.entity.position.xzDistanceTo(position) <= 20) return
             if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
             const initialCost = bot.entity.position.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 8 : 1
+            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.lastGroundY - position.y) * 8 : 1
             const cost = initialCost * yAxisAddition
             if (cost < closest.cost) {
                 closest.cost = cost
