@@ -1,4 +1,4 @@
-const config = require("config.json")
+const config = require("./config.json")
 const mineflayer = require('mineflayer')
 const {commands} = require("./src/constants/islands");
 const {names} = require("./src/constants/islands");
@@ -25,11 +25,10 @@ async function main() {
         slayer_state: "kill"
     }
 
-    bot.matcher = new Matcher(slayer, tier)
     bot.config = {
         slayer, tier, autoslayer, slayer_config: slayer_configs[slayer]
     }
-
+    bot.matcher = new Matcher(slayer, tier)
 
     // todo: inject and also add entity matchers
     bot.once('inject_allowed', async () => {
@@ -75,6 +74,7 @@ async function main() {
                             bot.chat('/p warp')
                             console.log(`Starting macro`)
                             await sleep(5000)
+                            bot.emit("start_allowed")
                             bot.slayer.lobby_state = `await_start`
                         }
                         break;
