@@ -1,8 +1,11 @@
+const {weights} = require("../constants/weights");
 const {health} = require("../constants/slayerHealth");
 
 function Matcher(bot) {
     const {slayer, tier} = bot.config
     const {spawn, miniboss, boss} = health[slayer]
+    const {yAxisDelta, yAxisMultiplier} = weights[slayer]
+    const {minibossMultiplier} = weights.global
     const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
     const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
@@ -28,8 +31,8 @@ function Matcher(bot) {
             if (!this.match(entity)) return
             const {position} = entity
             const initialCost = bot.entity.position.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > 5 ? Math.abs(bot.entity.position.y - position.y) * 12 : 1
-            const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? 8 : 1
+            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(bot.entity.position.y - position.y) * yAxisMultiplier : 1
+            const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
             const cost = initialCost * yAxisAddition / minibossPriority
             if (cost < target.cost) {
                 target.cost = cost
