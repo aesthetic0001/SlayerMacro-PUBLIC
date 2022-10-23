@@ -72,6 +72,8 @@ async function main() {
                         if (gametype !== names[slayer]) {
                             bot.slayer.lobby_state = `in_skyblock`
                         } else {
+                            bot.chat('/p warp')
+                            console.log(`Starting macro`)
                             await sleep(5000)
                             bot.slayer.lobby_state = `await_start`
                         }
@@ -82,6 +84,7 @@ async function main() {
                         console.log(`Going to skyblock`)
                         await sleep(5000)
                         bot.chat('/play sb')
+                        bot.chat(`/p t3rn`)
                         break;
                     }
                 }
