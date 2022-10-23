@@ -58,7 +58,12 @@ function inject(bot) {
     }
 
     bot.on('physicsTick', async () => {
-        if (bot.slayer.lobby_state !== "await_start") return
+        if (bot.slayer.lobby_state !== "await_start") {
+            bot.pathfinding.pathing = false
+            bot.pathfinder.setGoal(null)
+            bot.target = null
+            return
+        }
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
         }

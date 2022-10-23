@@ -11,7 +11,7 @@
   "slayer_configs": {
     "zombie": {
       "main_weapon": 1,
-      "main_weapon_click": "right",
+      "main_weapon_click": "left",
       "fot_slot": 2
     },
     "spider": {
