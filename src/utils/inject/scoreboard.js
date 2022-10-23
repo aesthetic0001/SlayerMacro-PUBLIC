@@ -6,7 +6,7 @@ function inject(bot) {
             if (!slayerQuestActive && !bot.handlingMaddox) {
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
-                bot.silentUse(bot.config.maddox_slot)
+                bot.silentUse(bot.config.maddox_slot - 1)
             }
         }
     })
