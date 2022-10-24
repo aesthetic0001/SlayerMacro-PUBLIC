@@ -59,7 +59,7 @@ async function main() {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
             bot.slayer.slayer_state = "await_further_action"
         }
-        if (message.trim() === "SLAYER QUEST FAILED!") {
+        if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
             bot.slayer.slayer_state = "await_further_action"
             await sleep(15000)
             bot.slayer.lobby_state = "await_warp_back"
