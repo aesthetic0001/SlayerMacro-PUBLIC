@@ -19,7 +19,7 @@ async function main() {
         auth: 'microsoft',
         version: "1.8.9",
         host: 'mc.hypixel.net',
-        viewDistance: "short"
+        viewDistance: "far"
     })
 
     bot.addChatPattern('locraw', locraw, {parse: true})

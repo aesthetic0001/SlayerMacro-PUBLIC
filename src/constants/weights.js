@@ -1,6 +1,7 @@
 const weights = {
     global: {
-        minibossMultiplier: 12
+        minibossMultiplier: 12,
+        targetNotInViewMultiplier: 4
     },
     zombie: {
         yAxisDelta: 5,
