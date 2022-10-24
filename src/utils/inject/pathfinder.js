@@ -1,10 +1,14 @@
 const {heights} = require("../../constants/lookHeights");
 const {weights} = require("../../constants/weights");
 const {locations} = require("../../constants/locations");
-const pathfinder = require('mineflayer-pathfinder').pathfinder
-const Movements = require('mineflayer-pathfinder').Movements
-const {GoalNear} = require('mineflayer-pathfinder').goals
-const mcData = require('minecraft-data')("1.8.9")
+const {once} = require('events')
+const movement = require("mineflayer-movement")
+const {
+    ProximityHeuristic,
+    ConformityHeuristic,
+    DistanceHeuristic,
+    DangerHeuristic
+} = movement.heuristics
 
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
@@ -13,16 +17,25 @@ function inject(bot) {
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
 
-    bot.loadPlugin(pathfinder)
-    bot.defaultMove = new Movements(bot, mcData)
-    bot.defaultMove.canDig = false
-    bot.defaultMove.parkour = true
-    bot.defaultMove.allowParkour = true
-    bot.defaultMove.scafoldingBlocks = []
-    bot.defaultMove.allowFreeMotion = true
-    bot.pathfinder.thinkTimeout = 5000
-    bot.pathfinder.tickTimeout = 40
-    bot.pathfinder.setMovements(bot.defaultMove)
+    // bot.loadPlugin(pathfinder)
+    // bot.defaultMove = new Movements(bot, mcData)
+    // bot.defaultMove.canDig = false
+    // bot.defaultMove.parkour = true
+    // bot.defaultMove.allowParkour = true
+    // bot.defaultMove.scafoldingBlocks = []
+    // bot.defaultMove.allowFreeMotion = true
+    // bot.pathfinder.thinkTimeout = 5000
+    // bot.pathfinder.tickTimeout = 40
+    // bot.pathfinder.setMovements(bot.defaultMove)
+
+    const plugin = movement.getPlugin(
+        new ProximityHeuristic(1),
+        new ConformityHeuristic(0.5),
+        new DistanceHeuristic(1, 5, 5),
+        new DangerHeuristic(1, 2, 5, 0.25)
+    )
+
+    bot.loadPlugin(plugin)
 
     bot.pathfinding.getClosestResort = (blacklistPos = []) => {
         const closest = {
@@ -49,9 +62,10 @@ function inject(bot) {
         if (!vec) {
             return bot.pathfinding.goToResort()
         }
-        const {x, y, z} = vec
-        bot.pathfinding.pathing = true
-        await bot.pathfinder.goto(new GoalNear(x, y, z, 3))
+        // const {x, y, z} = vec
+        bot.pathfinding.pathing = vec
+        // await bot.pathfinder.goto(new GoalNear(x, y, z, 3))
+        await once(bot, "arrive")
         for (const entity of Object.values(bot.entities)) {
             if (bot.matcher.match(entity)) return
         }
@@ -68,7 +82,7 @@ function inject(bot) {
         if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
             bot.clearControlStates()
             bot.pathfinding.pathing = false
-            bot.pathfinder.setGoal(null)
+            // bot.pathfinder.setGoal(null)
             bot.target = null
             return
         }
@@ -77,23 +91,20 @@ function inject(bot) {
         bot.entity.effects['1'].duration = Infinity
         bot.entity.effects['1'].id = 1
         bot.target = bot.matcher.nearest()
-        if (!bot.target && !bot.pathfinding.pathing && bot.slayer.slayer_state === "kill") {
-            bot.pathfinding.pathing = true
-            return bot.pathfinding.goToResort()
-        }
         if (!bot.target && bot.slayer.slayer_state === "boss") {
             bot.clearControlStates()
             bot.pathfinding.pathing = false
-            bot.pathfinder.setGoal(null)
-            return
         }
-        if (!bot.target) return
-        bot.pathfinding.pathing = false
-        // todo: add a stuck check
+        if (!bot.target) {
+            return console.log(`No target.`)
+        }
+        if (!bot.target.isVisible) {
+            bot.movement.steer(bot.target.position, 16, false)
+        } else {
+            bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+        }
         bot.setControlState("jump", bot.entity.isCollidedHorizontally)
-        bot.pathfinder.setGoal(null)
-        bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
-        if (bot.entity.position.distanceTo(bot.target.position) >= 3) {
+        if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
             bot.setControlState('forward', true)
             bot.setControlState('sprint', true)
         } else {
