@@ -31,8 +31,8 @@ function inject(bot) {
     const plugin = movement.getPlugin(
         new ProximityHeuristic(1),
         new ConformityHeuristic(0.5),
-        new DistanceHeuristic(1, 5, 5),
-        new DangerHeuristic(1, 2, 5, 0.25)
+        new DistanceHeuristic(3, 3, 5),
+        new DangerHeuristic(1, 3, 10, 0.3)
     )
 
     bot.loadPlugin(plugin)
