@@ -96,7 +96,7 @@ function inject(bot) {
             bot.pathfinding.pathing = false
         }
         if (!bot.target) {
-            return console.log(`No target.`)
+            return bot.movement.steer(bot.pathfinding.getClosestResort(), 16, false)
         }
         if (!bot.target.isVisible) {
             bot.movement.steer(bot.target.position, 16, false)
