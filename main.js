@@ -1,5 +1,6 @@
 const config = require("./config.json")
 const mineflayer = require('mineflayer')
+const {initRPC} = require("./src/utils/rpc");
 const {commands} = require("./src/constants/islands");
 const {names} = require("./src/constants/islands");
 const {sleep} = require("./src/utils/time");
@@ -14,6 +15,7 @@ process.on("uncaughtException", (exception) => {
     console.log(exception.stack)
 })
 async function main() {
+    initRPC()
     const bot = mineflayer.createBot({
         username: "aesthetic0001",
         auth: 'microsoft',
