@@ -7,6 +7,7 @@ function Matcher(bot) {
     const {yAxisDelta, yAxisMultiplier, targetNotInViewMultiplier} = weights[slayer]
     const {minibossMultiplier} = weights.global
     const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
+    if (!bot.config.only_kill_own_boss) miniboss[tier - 1].push(boss[tier - 1])
     const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
         const {mobType, dead} = entity

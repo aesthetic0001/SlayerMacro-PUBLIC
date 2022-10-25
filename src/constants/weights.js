@@ -9,8 +9,8 @@ const weights = {
     },
     wolf: {
         yAxisDelta: 3,
-        yAxisMultiplier: 4,
-        targetNotInViewMultiplier: 18
+        yAxisMultiplier: 6,
+        targetNotInViewMultiplier: 20
     }
 }
 
