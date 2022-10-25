@@ -2,6 +2,7 @@
   "name": "SlayerMacro",
   "version": "1.0.0",
   "dependencies": {
+    "discord-rpc": "^4.0.1",
     "minecraft-data": "^2.115.2",
     "mineflayer": "github:aesthetic0001/mineflayer#master",
     "mineflayer-movement": "^0.2.1",
