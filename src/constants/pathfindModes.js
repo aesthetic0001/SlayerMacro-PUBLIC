@@ -1,6 +1,6 @@
 const modes = {
     "zombie": "mf-p",
-    "wolf": "mf-m"
+    "wolf": "mf-p"
 }
 
 module.exports = {

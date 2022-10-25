@@ -1,7 +1,7 @@
 {
   "slayer": "wolf",
   "tier": 4,
-  "only_kill_own_boss": true,
+  "only_kill_own_boss": false,
   "maddox_slot": 3,
   "wand_slot": 4,
   "aura": {
