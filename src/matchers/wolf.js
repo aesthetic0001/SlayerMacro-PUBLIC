@@ -4,8 +4,8 @@ const {health} = require("../constants/slayerHealth");
 function Matcher(bot) {
     const {slayer, tier} = bot.config
     const {spawn, miniboss, boss} = health[slayer]
-    const {yAxisDelta, yAxisMultiplier} = weights[slayer]
-    const {minibossMultiplier, targetNotInViewMultiplier} = weights.global
+    const {yAxisDelta, yAxisMultiplier, targetNotInViewMultiplier} = weights[slayer]
+    const {minibossMultiplier} = weights.global
     const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
     const killState = [...miniboss[tier - 1], ...spawn]
     this.match = (entity) => {
