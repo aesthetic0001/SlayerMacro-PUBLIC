@@ -11,6 +11,11 @@ const weights = {
         yAxisDelta: 3,
         yAxisMultiplier: 6,
         targetNotInViewMultiplier: 10
+    },
+    spider: {
+        yAxisDelta: 3,
+        yAxisMultiplier: 6,
+        targetNotInViewMultiplier: 10
     }
 }
 
