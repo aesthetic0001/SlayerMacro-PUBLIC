@@ -8,6 +8,7 @@ const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss} = config;
+const {GoalNear} = require('mineflayer-pathfinder').goals
 
 process.on("uncaughtException", (exception) => {
     if (exception.toString().includes("GoalChanged")) return
@@ -72,6 +73,9 @@ async function main() {
             bot.slayer.lobby_state = "warping_back"
             bot.chat(commands[slayer])
             await sleep(5000)
+            if (slayer === "spider") {
+                await bot.pathfinder.goto(new GoalNear(-323, 78, -238, 3))
+            }
             bot.slayer.lobby_state = `await_start`
         }
     })
@@ -103,6 +107,9 @@ async function main() {
                             console.log(`Starting macro`)
                             await sleep(5000)
                             bot.chat('/p warp')
+                            if (slayer === "spider") {
+                                await bot.pathfinder.goto(new GoalNear(-323, 78, -238, 3))
+                            }
                             bot.slayer.lobby_state = `await_start`
                         }
                         break;
