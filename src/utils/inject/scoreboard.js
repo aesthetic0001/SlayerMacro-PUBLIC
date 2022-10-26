@@ -24,7 +24,9 @@ function inject(bot) {
         if (scoreboard.includes("Slay the boss")) {
             bot.slayer.slayer_state = "boss"
         } else if (scoreboard.includes("Combat")) {
-            bot.slayer.slayer_state = "kill"
+            setTimeout(() => {
+                bot.slayer.slayer_state = "kill"
+            }, 5000)
         } else {
             bot.slayer.slayer_state = "await_further_action"
         }

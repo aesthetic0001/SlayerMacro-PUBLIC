@@ -32,8 +32,8 @@ function inject(bot) {
             bot.loadPlugin(pathfinder)
             bot.defaultMove = new Movements(bot, mcData)
             bot.defaultMove.canDig = false
-            bot.defaultMove.parkour = true
-            bot.defaultMove.allowParkour = true
+            bot.defaultMove.parkour = false
+            bot.defaultMove.allowParkour = false
             bot.defaultMove.scafoldingBlocks = []
             bot.defaultMove.allowFreeMotion = true
             bot.pathfinder.thinkTimeout = 5000
@@ -60,9 +60,9 @@ function inject(bot) {
             position: null
         }
         resortLocations.forEach((position) => {
-            if (bot.entity.position.xzDistanceTo(position) <= 15) return
+            if (bot.entity.position.xzDistanceTo(position) <= 20) return
             if (blacklistPos.includes(position)) return console.log('In blacklisted positions')
-            const initialCost = bot.entity.position.distanceTo(position)
+            const initialCost = bot.entity.position.xzDistanceTo(position)
             const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(bot.lastGroundY - position.y) * yAxisMultiplier : 1
             const cost = initialCost * yAxisAddition
             if (cost < closest.cost) {
