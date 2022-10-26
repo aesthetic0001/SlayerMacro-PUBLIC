@@ -101,20 +101,20 @@ function inject(bot) {
             bot.target = null
             return
         }
-        bot.entity.effects['1'] = {}
-        bot.entity.effects['1'].amplifier = 9
-        bot.entity.effects['1'].duration = Infinity
-        bot.entity.effects['1'].id = 1
         bot.target = bot.matcher.nearest()
         if (!bot.target && bot.slayer.slayer_state === "boss") {
             bot.clearControlStates()
-            bot.pathfinding.pathing = false
+            if (mode === "mf-p") bot.pathfinder.setGoal(null)
+            return bot.pathfinding.pathing = false
         }
 
         if (!bot.target) {
             const closestResort = bot.pathfinding.getClosestResort()
             switch (mode) {
                 case "mf-p": {
+                    if (!closestResort) {
+                        return
+                    }
                     const {x, y, z} = closestResort
                     return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
                 }

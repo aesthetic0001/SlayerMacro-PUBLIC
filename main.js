@@ -69,6 +69,10 @@ async function main() {
     })
 
     bot.on('physicsTick', async () => {
+        bot.entity.effects['1'] = {}
+        bot.entity.effects['1'].amplifier = 9
+        bot.entity.effects['1'].duration = Infinity
+        bot.entity.effects['1'].id = 1
         if (bot.slayer.lobby_state === "await_warp_back") {
             bot.slayer.lobby_state = "warping_back"
             bot.chat(commands[slayer])
