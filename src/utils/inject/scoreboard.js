@@ -3,9 +3,14 @@ const {sleep} = require("../time");
 function inject(bot) {
     bot.handlingMaddox = false
     bot.on('physicsTick', async () => {
+        if (((Date.now() - bot.slayer.last_slayer_complete) / 1000) >= 360) {
+            console.log(`It has been quite a while since the last slayer boss was spawned and killed! Restarting.`)
+            bot.slayer.last_slayer_complete = Date.now()
+            bot.slayer.slayer_state = "await_further_action"
+        }
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
-            if (!slayerQuestActive && !bot.handlingMaddox) {
+            if (!slayerQuestActive && !bot.handlingMaddox && bot.slayer.lobby_state === "await_start") {
                 bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
