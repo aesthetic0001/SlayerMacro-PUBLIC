@@ -10,6 +10,7 @@ const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss, speed_multiplier} = config;
 const {GoalNear} = require('mineflayer-pathfinder').goals
 const axios = require('axios')
+const crypto = require('crypto')
 let funnyInterval = null
 
 process.on("uncaughtException", (exception) => {
