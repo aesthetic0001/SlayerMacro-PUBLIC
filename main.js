@@ -9,6 +9,7 @@ const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss, speed_multiplier} = config;
 const {GoalNear} = require('mineflayer-pathfinder').goals
+const axios = require('axios')
 let funnyInterval = null
 
 process.on("uncaughtException", (exception) => {
@@ -31,14 +32,15 @@ x8YIykDT/X5IMYffIwIDAQAB
         version: "1.8.9",
         host: 'mc.hypixel.net',
         viewDistance: "far",
-        profilesFolder: "./"
+        profilesFolder: "./cache"
     })
 
     bot.addChatPattern('locraw', locraw, {parse: true})
 
     bot.slayer = {
         lobby_state: "not_in_skyblock",
-        slayer_state: "kill"
+        slayer_state: "kill",
+        last_slayer_complete: Date.now()
     }
 
     bot.config = {
@@ -101,11 +103,15 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.on('messagestr', async (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
+            console.log(`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}s to complete this boss`)
+            bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
         }
         if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
+            bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
             await sleep(15000)
+            bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.lobby_state = "await_warp_back"
         }
     })
