@@ -7,8 +7,9 @@ const {sleep} = require("./src/utils/time");
 const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
-const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss} = config;
+const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss, speed_multiplier} = config;
 const {GoalNear} = require('mineflayer-pathfinder').goals
+let funnyInterval = null
 
 process.on("uncaughtException", (exception) => {
     if (exception.toString().includes("GoalChanged")) return
@@ -16,12 +17,21 @@ process.on("uncaughtException", (exception) => {
 })
 async function main() {
     initRPC()
+    const key = config.auth_key
+    const public_key = `-----BEGIN PUBLIC KEY-----
+MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCzf9AtTOSQmXq9Tj4L2wAYBKAr
+Wr7JhM0CZzqaV5sAv0TpInWQIwkXMf4xyz3oXT0wnogpRrWzODsEToaAYNOmkm+r
+8GfwR+N2noCZhv7fmL4cT6cM6jY8oN0jLuK0RGH434X4QYyZB6gccIEFlNxc/Txg
+x8YIykDT/X5IMYffIwIDAQAB
+-----END PUBLIC KEY-----`
+
     const bot = mineflayer.createBot({
         username: "aesthetic0001",
         auth: 'microsoft',
         version: "1.8.9",
         host: 'mc.hypixel.net',
-        viewDistance: "far"
+        viewDistance: "far",
+        profilesFolder: "./"
     })
 
     bot.addChatPattern('locraw', locraw, {parse: true})
@@ -45,6 +55,38 @@ async function main() {
     })
 
     bot.once('login', async () => {
+        const {accessToken} = bot._client.session
+        const selectedProfile = bot._client.session.selectedProfile.id
+
+        const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {key, service: `slayer`, accessToken, selectedProfile, username: bot._client.username.toLowerCase()}).catch((e) => {
+            console.log(`auth failed`)
+            console.log(e.response.data)
+            process.exit(0)
+        })
+        const {success, assertion} = authReq.data
+        if (!success) return console.log(`failed to auth - servers off or ratelimit`)
+        const verifier = crypto.createVerify('sha256');
+        verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
+        verifier.end();
+        if (!verifier.verify(public_key, Buffer.from(assertion, 'hex'))) {
+            console.log(`Auth unsuccessful`)
+            return process.exit(0)
+        }
+        if (!funnyInterval) {
+            funnyInterval = setInterval(async () => {
+                const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {key, service: `slayer`, accessToken, selectedProfile, username:bot._client.username.toLowerCase()}).catch((e) => {
+                    console.log(`auth failed`)
+                    console.log(e.response.data)
+                    process.exit(0)
+                })
+                const {success, assertion} = authReq.data
+                if (!success) return console.log(`failed to auth - servers off or ratelimit`)
+                const verifier = crypto.createVerify('sha256');
+                verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
+                verifier.end();
+                return verifier.verify(public_key, Buffer.from(assertion, 'hex'));
+            }, 300000)
+        }
         await injector(bot)
     })
 
@@ -70,7 +112,7 @@ async function main() {
 
     bot.on('physicsTick', async () => {
         bot.entity.effects['1'] = {}
-        bot.entity.effects['1'].amplifier = 9
+        bot.entity.effects['1'].amplifier = speed_multiplier
         bot.entity.effects['1'].duration = Infinity
         bot.entity.effects['1'].id = 1
         if (bot.slayer.lobby_state === "await_warp_back") {
