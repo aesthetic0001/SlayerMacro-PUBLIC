@@ -18,12 +18,13 @@ function inject(bot) {
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
     }
 
+
     bot.fotAttack = () => {
         if (fotAvailable) {
             fotAvailable = false
             setTimeout(() => {
                 fotAvailable = true
-            }, 2000)
+            }, bot.config.slayer_config.fot_delay)
             bot.silentUse(bot.config.slayer_config.fot_slot - 1)
         } else {
             bot.attackAtCursor()
@@ -76,10 +77,18 @@ function inject(bot) {
         return targetEntity
     }
 
-    bot.attackAtCursor = () => {
+    bot.attackAtCursor = (main_weapon_click) => {
         const entityAtCursor = bot.entityAtCursor()
-        if (entityAtCursor) bot.attack(entityAtCursor)
-        else bot.swingArm('left')
+        if (!entityAtCursor) return bot.swingArm('left')
+        switch (main_weapon_click) {
+            case "left": {
+                bot.attack(entityAtCursor)
+                break;
+            }
+            case "right": {
+                bot.rightClick()
+            }
+        }
     }
 
     bot.on('physicsTick', () => {
@@ -96,7 +105,7 @@ function inject(bot) {
                 case "boss": {
                     // todo: support right click mode
                     bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
-                    bot.attackAtCursor()
+                    bot.attackAtCursor(bot.config.slayer_config.main_weapon_click)
                     break;
                 }
             }
