@@ -7,7 +7,7 @@ const {sleep} = require("./src/utils/time");
 const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
-const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss, speed_multiplier} = config;
+const {slayer, tier, autoslayer, slayer_configs, wand_slot, maddox_slot, only_kill_own_boss, speed_multiplier, chat_monitor} = config;
 const {GoalNear} = require('mineflayer-pathfinder').goals
 const axios = require('axios')
 const crypto = require('crypto')
@@ -45,7 +45,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     }
 
     bot.config = {
-        slayer, tier, autoslayer, maddox_slot, wand_slot, only_kill_own_boss, slayer_config: slayer_configs[slayer]
+        slayer, tier, autoslayer, maddox_slot, wand_slot, only_kill_own_boss, chat_monitor, slayer_config: slayer_configs[slayer]
     }
     bot.matcher = new Matcher(bot)
     bot.customVerticalVelocity = 0
