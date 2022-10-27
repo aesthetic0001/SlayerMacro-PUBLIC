@@ -31,7 +31,7 @@ function inject(bot) {
         } else if (scoreboard.includes("Combat")) {
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
-            }, 5000)
+            }, 1000)
         } else {
             bot.slayer.slayer_state = "await_further_action"
         }
