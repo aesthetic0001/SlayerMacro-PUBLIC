@@ -86,7 +86,9 @@ function inject(bot) {
                 break;
             }
             case "right": {
+                bot.lookAt(bot.entity.position.offset(0, -1, 0))
                 bot.rightClick()
+                break;
             }
         }
     }
