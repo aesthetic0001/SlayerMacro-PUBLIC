@@ -20,14 +20,13 @@ function inject(bot) {
 
 
     bot.fotAttack = () => {
+        bot.attackAtCursor("left")
         if (fotAvailable) {
             fotAvailable = false
             setTimeout(() => {
                 fotAvailable = true
             }, bot.config.slayer_config.fot_delay)
             bot.silentUse(bot.config.slayer_config.fot_slot - 1)
-        } else {
-            bot.attackAtCursor()
         }
     }
 
@@ -79,7 +78,7 @@ function inject(bot) {
 
     bot.attackAtCursor = (main_weapon_click) => {
         const entityAtCursor = bot.entityAtCursor()
-        if (!entityAtCursor) return bot.swingArm('left')
+        if (!entityAtCursor && main_weapon_click === "left") return bot.swingArm('left')
         switch (main_weapon_click) {
             case "left": {
                 bot.attack(entityAtCursor)
