@@ -21,17 +21,20 @@
     "zombie": {
       "main_weapon": 1,
       "main_weapon_click": "left",
-      "fot_slot": 2
+      "fot_slot": 2,
+      "fot_delay": 2000
     },
     "spider": {
       "main_weapon": 1,
       "main_weapon_click": "right",
-      "fot_slot": 2
+      "fot_slot": 2,
+      "fot_delay": 2000
     },
     "wolf": {
       "main_weapon": 1,
       "main_weapon_click": "left",
-      "fot_slot": 2
+      "fot_slot": 2,
+      "fot_delay": 2000
     }
   },
   "auth_key": "575109908169752577.cheater.gFiE.mZ5Lbw81mQ/cytS3U_dWXlOLe"

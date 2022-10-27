@@ -2,6 +2,7 @@ const {weights} = require("../constants/weights");
 const {health} = require("../constants/slayerHealth");
 
 function Matcher(bot) {
+    // console.log(bot.config)
     const {slayer, tier} = bot.config
     const {spawn, miniboss, boss} = health[slayer]
     const {yAxisDelta, yAxisMultiplier, targetNotInViewMultiplier} = weights[slayer]

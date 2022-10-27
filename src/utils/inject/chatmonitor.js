@@ -1,7 +1,7 @@
 const {sleep} = require("../time");
-const {detectionMessages} = require("../../../detectionMessages.json");
+const {chat_monitor} = require("../../../detectionMessages.json");
 const regex = /^(?:\[.*?] )?([^:]{1,16}): (.*)/
-const pool = detectionMessages.chat_monitor
+const pool = chat_monitor
 
 function inject(bot) {
     const {
