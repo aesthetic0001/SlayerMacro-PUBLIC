@@ -104,7 +104,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
                 verifier.end();
                 return verifier.verify(public_key, Buffer.from(assertion, 'hex'));
-            }, 300000)
+            }, 600000)
         }
         await injector(bot)
     })

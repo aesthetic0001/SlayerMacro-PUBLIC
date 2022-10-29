@@ -26,5 +26,17 @@
     "copy": "node .github/workflows/copyConfig.js",
     "obf": "javascript-obfuscator ./src --output ./obf/src && node .github/workflows/obfuscateHelper.js && javascript-obfuscator main.js --output ./obf",
     "start": "node main.js"
+  },
+  "pkg": {
+    "scripts": "obf/**/*",
+    "assets": [
+      "config.json",
+      "detectionMessages.json"
+    ],
+    "targets": [
+      "node16-win-x64",
+      "node16-linux-x64"
+    ],
+    "outputPath": "dist"
   }
 }
