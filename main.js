@@ -17,6 +17,13 @@ process.on("uncaughtException", (exception) => {
     if (exception.toString().includes("GoalChanged")) return
     console.log(exception.stack)
 })
+
+if (!process.pkg?.entrypoint) {
+    require('dotenv').config()
+    const {AUTH_KEY} = process.env
+    config.auth_key = AUTH_KEY
+}
+
 async function main() {
     initRPC()
     const key = config.auth_key
