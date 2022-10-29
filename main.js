@@ -77,7 +77,13 @@ x8YIykDT/X5IMYffIwIDAQAB
         const {accessToken} = bot._client.session
         const selectedProfile = bot._client.session.selectedProfile.id
 
-        const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {key, service: `slayer`, accessToken, selectedProfile, username: bot._client.username.toLowerCase()}).catch((e) => {
+        const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {
+            key,
+            service: `slayer`,
+            accessToken,
+            selectedProfile,
+            username: bot._client.username.toLowerCase()
+        }).catch((e) => {
             console.log(`auth failed`)
             console.log(e.response.data)
             process.exit(0)
@@ -93,7 +99,13 @@ x8YIykDT/X5IMYffIwIDAQAB
         }
         if (!funnyInterval) {
             funnyInterval = setInterval(async () => {
-                const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {key, service: `slayer`, accessToken, selectedProfile, username:bot._client.username.toLowerCase()}).catch((e) => {
+                const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {
+                    key,
+                    service: `slayer`,
+                    accessToken,
+                    selectedProfile,
+                    username: bot._client.username.toLowerCase()
+                }).catch((e) => {
                     console.log(`auth failed`)
                     console.log(e.response.data)
                     process.exit(0)
@@ -175,7 +187,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                         } else {
                             console.log(`Starting macro`)
                             await sleep(5000)
-                            bot.chat('/p warp')
+                            if (!!process.pkg?.entrypoint) bot.chat('/p warp')
                             if (slayer === "spider") {
                                 await bot.pathfinder.goto(new GoalNear(-323, 78, -238, 3))
                             }
@@ -188,11 +200,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                         console.log(`Going to skyblock`)
                         await sleep(5000)
                         bot.chat('/play sb')
-                        bot.chat(`/p t3rn`)
-                        // await sleep(500)
-                        // bot.chat('/p holyness')
-                        // await sleep(500)
-                        // bot.chat('/p catgirlbmpro')
+                        if (!process.pkg?.entrypoint) bot.chat('/p t3rn')
                         break;
                     }
                 }
