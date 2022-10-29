@@ -1,4 +1,7 @@
-const config = require("./config.json")
+const {readJSON} = require("./src/utils/readJSON");
+const config = readJSON(`config.json`)
+const detectionMessages = readJSON(`detectionMessages.json`)
+
 const mineflayer = require('mineflayer')
 const {initRPC} = require("./src/utils/rpc");
 const {commands} = require("./src/constants/islands");
@@ -12,6 +15,7 @@ const {speed_multiplier, slayer} = config
 const axios = require('axios')
 const crypto = require('crypto')
 let funnyInterval = null
+
 
 process.on("uncaughtException", (exception) => {
     if (exception.toString().includes("GoalChanged")) return
@@ -42,6 +46,8 @@ x8YIykDT/X5IMYffIwIDAQAB
         viewDistance: "far",
         profilesFolder: "./cache"
     })
+
+    bot.detectionMessages = detectionMessages
 
     bot.addChatPattern('locraw', locraw, {parse: true})
 
