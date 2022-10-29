@@ -1,5 +1,5 @@
 {
-  "slayer": "spider",
+  "slayer": "wolf",
   "tier": 4,
   "only_kill_own_boss": false,
   "maddox_slot": 3,
@@ -34,8 +34,8 @@
       "main_weapon": 1,
       "main_weapon_click": "left",
       "fot_slot": 2,
-      "fot_delay": 0
+      "fot_delay": 500
     }
   },
-  "auth_key": "575109908169752577.cheater.gFiE.mZ5Lbw81mQ/cytS3U_dWXlOLe"
+  "auth_key": ""
 }
