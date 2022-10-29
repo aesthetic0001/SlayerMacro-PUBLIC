@@ -30,10 +30,10 @@ async function upload(file) {
 
 async function main() {
     const description = process.argv[2]
-    const linux = await upload(`./ghost-macro-linux.zip`)
-    const win = await upload(`./ghost-macro-win.exe.zip`)
-    const hook = new Webhook(testRelease ? "https://discord.com/api/webhooks/1004441247450152990/9Kv0v8nr-Dyfv3R7dF5f6G90SHQAx5ruDcyC9fpscroHPwvKMGrQEWSckTkclJQUaeZ-": "https://discord.com/api/webhooks/1004786140504653825/ebX6DKaPt4C0GYKXfNpEZj_B18yJn_JFLVIACv9lD6W8pqZLOQWMHVRJBTweni2laXgm");
-    hook.setUsername(`Ghost Macro Releases`);
+    const linux = await upload(`./slayer-macro-linux.zip`)
+    const win = await upload(`./slayer-macro-win.exe.zip`)
+    const hook = new Webhook(testRelease ? "https://discord.com/api/webhooks/1004441247450152990/9Kv0v8nr-Dyfv3R7dF5f6G90SHQAx5ruDcyC9fpscroHPwvKMGrQEWSckTkclJQUaeZ-": "https://discord.com/api/webhooks/1036009267351801856/qfzsgY7kzsBcurx-h6XUbU6BHTSy6H6triUYFlsONRanwhZdrx4LUqxM62Y_hxKlpki9");
+    hook.setUsername(`Slayer Macro Releases`);
     hook.setAvatar(`https://cdn.discordapp.com/attachments/859974401562378301/969413497031127181/download_2.png`);
     hook.sendEmbedded = async (title = `Release ${version.version}!`, color = `#49ffff`,) => {
         const embed = new MessageBuilder()
@@ -48,7 +48,7 @@ async function main() {
     if (testRelease) {
         await hook.send(`this is a test release. nothing has changed, just use the previous release`)
     } else {
-        await hook.send(`<@&1004441713068224683> new release!`)
+        await hook.send(`<@&1036008930880536749> new release!`)
     }
 
     await hook.sendEmbedded()
