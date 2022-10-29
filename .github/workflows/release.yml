@@ -1,0 +1,62 @@
+name: Compile Releases
+on:
+  release:
+    types: [ published ]
+
+jobs:
+  Release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+        with:
+            fetch-depth: 0
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v1.4.4
+        with:
+          node-version: 16.x
+      - name: Get the version
+        id: get_version
+        run: echo ::set-output name=VERSION::$(echo $GITHUB_REF | cut -d / -f 3)
+      - name: Set version
+        id: set_version
+        run: node .github/workflows/setVersion.js ${{ steps.get_version.outputs.VERSION }}
+      - name: Commit version
+        run: |
+          git config --global user.name 'Github Actions'
+          git config --global user.email 'aesthetic0001@users.noreply.github.com'
+          git commit -am "Bump version -> ${{ steps.get_version.outputs.VERSION }}"
+          git push origin HEAD:main
+      - name: Install deps
+        run: npm i pkg -g && npm i archiver && npm i javascript-obfuscator
+      - name: Build
+        run: npm run build
+#      - name: Create release
+#        id: create_release
+#        uses: actions/create-release@v1
+#        env:
+#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#        with:
+#          tag_name: ${{ steps.get_version.outputs.VERSION }}_BUILD
+#          release_name: ${{ steps.get_version.outputs.VERSION }} Build
+#          body: BinMaster release ${{ steps.get_version.outputs.VERSION }}
+      - name: Run webhook release
+        id: webhook_upload
+        run: node .github/workflows/announceRelease.js "${{ github.event.release.body }}"
+#      - name: Upload Windows build
+#        uses: actions/upload-release-asset@v1
+#        env:
+#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#        with:
+#          upload_url: ${{ steps.create_release.outputs.upload_url }}
+#          asset_path: binmaster-bot-win.exe.zip
+#          asset_name: BinMaster-${{ steps.get_version.outputs.VERSION }}-win64.zip
+#          asset_content_type: application/zip
+#      - name: Upload Linux build
+#        uses: actions/upload-release-asset@v1
+#        env:
+#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#        with:
+#          upload_url: ${{ steps.create_release.outputs.upload_url }}
+#          asset_path: binmaster-bot-linux.zip
+#          asset_name: BinMaster-${{ steps.get_version.outputs.VERSION }}-linux64.zip
+#          asset_content_type: application/zip
