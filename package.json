@@ -24,7 +24,7 @@
     "build": "npm run obf && npm run pkg && npm run copy",
     "pkg": "pkg package.json",
     "copy": "node .github/workflows/copyConfig.js",
-    "obf": "javascript-obfuscator ./src --output ./obf/src && node .github/workflows/obfuscateHelper.js && javascript-obfuscator main.js --output ./obf",
+    "obf": "javascript-obfuscator ./src --output ./obf/src --options-preset medium-obufscation && node .github/workflows/obfuscateHelper.js && javascript-obfuscator main.js --output ./obf --options-preset high-obufscation",
     "start": "node main.js"
   },
   "pkg": {
