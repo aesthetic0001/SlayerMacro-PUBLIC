@@ -157,7 +157,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         })
     })
 
-    bot.on('login', async () => {
+    bot.once('login', async () => {
         await injector(bot)
     })
 
@@ -249,9 +249,11 @@ x8YIykDT/X5IMYffIwIDAQAB
         }
     })
 
-    bot.once('restart', () => {
+    bot.once('restart', async () => {
         bot.end()
         bot.removeAllListeners()
+        bot._client.removeAllListeners()
+        await sleep(5000)
         main()
     })
 }
