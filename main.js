@@ -112,8 +112,9 @@ x8YIykDT/X5IMYffIwIDAQAB
         const verifier = crypto.createVerify('sha256');
         verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
         verifier.end();
-        bot.authSuccessful = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
-        if (!verifier.verify(public_key, Buffer.from(assertion, 'hex'))) {
+        const verified = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
+        bot.authSuccessful = verified
+        if (!verified) {
             console.log(`Auth unsuccessful`)
             return process.exit(0)
         }
@@ -135,14 +136,15 @@ x8YIykDT/X5IMYffIwIDAQAB
                 const verifier = crypto.createVerify('sha256');
                 verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
                 verifier.end();
-                bot.authSuccessful = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
-                if (!verifier.verify(public_key, Buffer.from(assertion, 'hex'))) {
+                const verified = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
+                bot.authSuccessful = verified
+                if (!verified) {
                     console.log(`Auth unsuccessful`)
                     return process.exit(0)
                 }
             }, 600000)
         }
-        await injector(bot, verifier.verify(public_key, Buffer.from(assertion, 'hex')))
+        await injector(bot, verified)
         bot.on("physicsTick", () => {
             if (!bot.authSuccessful) {
                 console.log("auth unsuccessful")

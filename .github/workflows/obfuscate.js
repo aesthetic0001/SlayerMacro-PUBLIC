@@ -82,7 +82,6 @@ function obfuscateDirectory(path) {
             console.log(`Using strong obfuscation for ${path}/${file}`)
         }
         fs.writeFileSync(`./obf${path.replace(".", "")}/${file}`, obf)
-
     })
 }
 
