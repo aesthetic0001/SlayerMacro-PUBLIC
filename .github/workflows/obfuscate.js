@@ -2,7 +2,8 @@ const JavaScriptObfuscator = require('javascript-obfuscator');
 const fs = require("fs");
 
 const obfuscationSettings = {
-    optionsPreset: 'high-obfuscation'
+    optionsPreset: 'high-obfuscation',
+    target: "node"
 }
 
 function obfuscateDirectory(path) {
