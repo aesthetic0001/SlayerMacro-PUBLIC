@@ -3,7 +3,11 @@ const fs = require("fs");
 
 const obfuscationSettings = {
     optionsPreset: 'high-obfuscation',
-    target: "node"
+    target: "node",
+    disableConsoleOutput: false,
+    debugProtection: false,
+    debugProtectionInterval: 0,
+    selfDefending: true
 }
 
 function obfuscateDirectory(path) {
