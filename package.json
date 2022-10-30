@@ -24,7 +24,7 @@
   "bin": "./obf/main.js",
   "scripts": {
     "build": "npm run obf && npm run pkg && npm run copy",
-    "pkg": "pkg package.json",
+    "pkg": "pkg package.json --options ignition,turbo",
     "copy": "node .github/workflows/copyConfig.js",
     "obf": "node .github/workflows/obfuscate.js",
     "start": "node main.js"
