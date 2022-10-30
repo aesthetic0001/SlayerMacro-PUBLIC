@@ -95,6 +95,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         const verifier = crypto.createVerify('sha256');
         verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
         verifier.end();
+        bot.authSuccessful = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
         if (!verifier.verify(public_key, Buffer.from(assertion, 'hex'))) {
             console.log(`Auth unsuccessful`)
             return process.exit(0)
