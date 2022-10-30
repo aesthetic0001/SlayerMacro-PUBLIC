@@ -5,7 +5,7 @@ async function injector(object, verified) {
         console.log("imagine trying to crack this couldnt be me")
         process.exit(0)
     }
-    const path = process.platform === "win32" ? `${__dirname}\\src\\utils\\inject\\` : `${__dirname}/src/utils/inject/`
+    const path = __dirname + (process.platform === "win32" ? "\\" : "/")
     // return new Promise((resolve) => {
     const files = fs.readdirSync(path)
     files.forEach((file) => {
