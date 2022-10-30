@@ -3,7 +3,7 @@ const version = require('../../version.json')
 const axios = require('axios')
 const FormData = require('form-data');
 const fs = require("fs");
-const testRelease = false
+const testRelease = true
 async function upload(file) {
     const formData = new FormData();
     formData.append(`file`, fs.createReadStream(file));
