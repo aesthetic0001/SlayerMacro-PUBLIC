@@ -38,6 +38,8 @@ Wr7JhM0CZzqaV5sAv0TpInWQIwkXMf4xyz3oXT0wnogpRrWzODsEToaAYNOmkm+r
 x8YIykDT/X5IMYffIwIDAQAB
 -----END PUBLIC KEY-----`
 
+    console.log(`Checking if you have an ign set...`)
+
     const hwidReq = await axios.post('https://aesthetic-apis.herokuapp.com/hwid/', {
         key,
         service: `slayer`
@@ -54,6 +56,8 @@ x8YIykDT/X5IMYffIwIDAQAB
             process.exit(0)
         })
     }
+
+    console.log(`Logging into minecraft...`)
 
     const bot = mineflayer.createBot({
         username: "aesthetic0001",
@@ -93,6 +97,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.once('login', async () => {
+        console.log(`Logged in!`)
         const {accessToken} = bot._client.session
         const selectedProfile = bot._client.session.selectedProfile.id
 

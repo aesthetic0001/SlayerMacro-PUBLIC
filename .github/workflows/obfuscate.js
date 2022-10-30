@@ -14,7 +14,7 @@ const strongObf = {
     log: false,
     numbersToExpressions: false,
     renameGlobals: false,
-    selfDefending: true,
+    selfDefending: false,
     simplify: true,
     splitStrings: false,
     stringArray: true,
@@ -38,10 +38,10 @@ function obfuscateDirectory(path) {
     fs.mkdirSync("./obf/src", {recursive: true})
     const maindotjs = fs.readFileSync(`./main.js`).toString()
     fs.writeFileSync(`./obf/main.js`, JavaScriptObfuscator.obfuscate(maindotjs, strongObf).getObfuscatedCode())
-    strongObf.controlFlowFlatteningThreshold = 0.25
-    strongObf.deadCodeInjectionThreshold = 0.5
-    strongObf.transformObjectKeys = false
-    strongObf.stringArrayWrappersCount = 2
+    // strongObf.controlFlowFlatteningThreshold = 0.25
+    // strongObf.deadCodeInjectionThreshold = 0.5
+    // strongObf.transformObjectKeys = false
+    // strongObf.stringArrayWrappersCount = 2
     files.forEach((file) => {
             if (!file.includes(".")) {
                 fs.mkdirSync(`./obf${path.replace(".", "")}/${file}`)

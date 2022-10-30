@@ -20,7 +20,7 @@
     "readline-sync": "^1.4.10",
     "vec3": "^0.1.7"
   },
-  "main": "./obf/main.js",
+  "main": "obf/main.js",
   "bin": "./obf/main.js",
   "scripts": {
     "build": "npm run obf && npm run pkg && npm run copy",
