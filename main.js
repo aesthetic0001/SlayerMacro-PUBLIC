@@ -57,6 +57,8 @@ x8YIykDT/X5IMYffIwIDAQAB
         last_slayer_complete: Date.now()
     }
 
+    bot.authSuccessful = false
+
     const configClone = Object.assign({}, config)
     delete configClone.slayer_configs
     bot.config = {
@@ -115,10 +117,20 @@ x8YIykDT/X5IMYffIwIDAQAB
                 const verifier = crypto.createVerify('sha256');
                 verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
                 verifier.end();
-                return verifier.verify(public_key, Buffer.from(assertion, 'hex'));
+                bot.authSuccessful = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
+                if (!verifier.verify(public_key, Buffer.from(assertion, 'hex'))) {
+                    console.log(`Auth unsuccessful`)
+                    return process.exit(0)
+                }
             }, 600000)
         }
         await injector(bot, verifier.verify(public_key, Buffer.from(assertion, 'hex')))
+        bot.on("physicsTick", () => {
+            if (!bot.authSuccessful) {
+                console.log("auth unsuccessful")
+                return process.exit(0)
+            }
+        })
     })
 
     bot.on('message', (msg, position) => {
