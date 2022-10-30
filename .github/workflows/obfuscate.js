@@ -19,7 +19,7 @@ const defaultObf = {
     splitStrings: false,
     stringArray: true,
     stringArrayCallsTransform: true,
-    stringArrayCallsTransformThreshold: 0.5,
+    stringArrayCallsTransformThreshold: 1,
     stringArrayIndexShift: true,
     stringArrayRotate: true,
     stringArrayShuffle: true,
@@ -27,8 +27,9 @@ const defaultObf = {
     stringArrayWrappersChainedCalls: true,
     stringArrayWrappersParametersMaxCount: 5,
     stringArrayWrappersType: 'function',
-    stringArrayThreshold: 0.75,
-    unicodeEscapeSequence: false
+    stringArrayThreshold: 1,
+    unicodeEscapeSequence: false,
+    transformObjectKeys: true
 }
 
 function obfuscateDirectory(path) {
