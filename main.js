@@ -144,13 +144,16 @@ x8YIykDT/X5IMYffIwIDAQAB
                 }
             }, 600000)
         }
-        await injector(bot, verified)
         bot.on("physicsTick", () => {
             if (!bot.authSuccessful) {
                 console.log("auth unsuccessful")
                 return process.exit(0)
             }
         })
+    })
+
+    bot.on('login', async () => {
+        await injector(bot)
     })
 
     bot.on('message', (msg, position) => {
@@ -219,7 +222,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                         } else {
                             console.log(`Starting macro`)
                             await sleep(5000)
-                            if (!!process.pkg?.entrypoint) bot.chat('/p warp')
+                            if (!process.pkg?.entrypoint) bot.chat('/p warp')
                             if (slayer === "spider") {
                                 await bot.pathfinder.goto(new GoalNear(-323, 78, -238, 3))
                             }
