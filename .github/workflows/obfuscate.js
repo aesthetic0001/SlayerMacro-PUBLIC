@@ -77,11 +77,11 @@ function obfuscateDirectory(path) {
         }
         if (!file.endsWith(".js")) return
         const code = fs.readFileSync(`${path}/${file}`).toString()
-        const obf = path.includes("utils") || path.includes("modules") || path.includes("inject") ? JavaScriptObfuscator.obfuscate(code, strongObf).getObfuscatedCode() : JavaScriptObfuscator.obfuscate(code, weakerObf).getObfuscatedCode()
-        if (path.includes("utils") || path.includes("modules") || path.includes("inject")) {
-            console.log(`Using strong obfuscation for ${path}/${file}`)
-        }
-        fs.writeFileSync(`./obf${path.replace(".", "")}/${file}`, obf)
+        // const obf = path.includes("utils") || path.includes("modules") || path.includes("inject") ? JavaScriptObfuscator.obfuscate(code, strongObf).getObfuscatedCode() : JavaScriptObfuscator.obfuscate(code, weakerObf).getObfuscatedCode()
+        // if (path.includes("utils") || path.includes("modules") || path.includes("inject")) {
+        //     console.log(`Using strong obfuscation for ${path}/${file}`)
+        // }
+        fs.writeFileSync(`./obf${path.replace(".", "")}/${file}`, JavaScriptObfuscator.obfuscate(code, strongObf).getObfuscatedCode())
     })
 }
 
