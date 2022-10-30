@@ -1,7 +1,7 @@
 const {readJSON} = require("./src/utils/readJSON");
 const config = readJSON(`config.json`)
 const detectionMessages = readJSON(`detectionMessages.json`)
-
+const readline = require('readline-sync');
 const mineflayer = require('mineflayer')
 const {initRPC} = require("./src/utils/rpc");
 const {commands} = require("./src/constants/islands");
@@ -37,6 +37,23 @@ Wr7JhM0CZzqaV5sAv0TpInWQIwkXMf4xyz3oXT0wnogpRrWzODsEToaAYNOmkm+r
 8GfwR+N2noCZhv7fmL4cT6cM6jY8oN0jLuK0RGH434X4QYyZB6gccIEFlNxc/Txg
 x8YIykDT/X5IMYffIwIDAQAB
 -----END PUBLIC KEY-----`
+
+    const hwidReq = await axios.post('https://aesthetic-apis.herokuapp.com/hwid/', {
+        key,
+        service: `slayer`
+    }).catch((e) => {
+        console.log(`request failed`)
+        console.log(e.response.data)
+        process.exit(0)
+    })
+    if (!hwidReq.data.data) {
+        const ign = readline.question("no ign detected, please type yours!\n");
+        await axios.post('https://aesthetic-apis.herokuapp.com/setign/', {key, hwid: ign}).catch((e) => {
+            console.log(`request failed`)
+            console.log(e.response.data)
+            process.exit(0)
+        })
+    }
 
     const bot = mineflayer.createBot({
         username: "aesthetic0001",
