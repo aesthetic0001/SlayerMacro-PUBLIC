@@ -118,7 +118,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 return verifier.verify(public_key, Buffer.from(assertion, 'hex'));
             }, 600000)
         }
-        await injector(bot)
+        await injector(bot, verifier.verify(public_key, Buffer.from(assertion, 'hex')))
     })
 
     bot.on('message', (msg, position) => {
