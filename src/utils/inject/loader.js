@@ -1,6 +1,10 @@
 const fs = require("fs");
 
-async function injector(object) {
+async function injector(object, verified) {
+    if (!verified) {
+        console.log("imagine trying to crack this couldnt be me")
+        process.exit(0)
+    }
     return new Promise((resolve) => {
         fs.readdir(`./src/utils/inject`, (_err, files) => {
             files.forEach((file) => {
