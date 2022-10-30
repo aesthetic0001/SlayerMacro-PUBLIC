@@ -1,6 +1,7 @@
 const fs = require("fs");
 
 async function injector(object) {
+    console.log(`Injecting modules`)
     const path = __dirname + (process.platform === "win32" ? "\\" : "/")
     // return new Promise((resolve) => {
     const files = fs.readdirSync(path)
