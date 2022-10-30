@@ -2,7 +2,7 @@ const {sleep} = require("../time");
 
 function inject(bot) {
     bot.handlingMaddox = false
-    setInterval(async () => {
+    bot.on('physicsTick', async () => {
         if (((Date.now() - bot.slayer.last_slayer_complete) / 1000) >= 360) {
             console.log(`It has been quite a while since the last slayer boss was spawned and killed! Restarting.`)
             bot.slayer.last_slayer_complete = Date.now()
@@ -19,7 +19,8 @@ function inject(bot) {
                 bot.silentUse(bot.config.maddox_slot - 1)
             }
         }
-    }, 250)
+    })
+
     function getSlayerState() {
         let scoreboard = ""
         for (const key of Object.keys(bot.scoreboard['1'].itemsMap)) {
