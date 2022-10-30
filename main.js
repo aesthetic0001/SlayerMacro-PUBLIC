@@ -208,6 +208,12 @@ x8YIykDT/X5IMYffIwIDAQAB
             }
         }
     })
+
+    bot.once('restart', () => {
+        bot.end()
+        bot.removeAllListeners()
+        main()
+    })
 }
 
 main()

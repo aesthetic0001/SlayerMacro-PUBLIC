@@ -7,6 +7,7 @@ function inject(bot) {
             console.log(`It has been quite a while since the last slayer boss was spawned and killed! Restarting.`)
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
+            bot.emit("restart")
         }
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
