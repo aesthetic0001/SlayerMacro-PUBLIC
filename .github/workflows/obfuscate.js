@@ -17,11 +17,10 @@ function obfuscateDirectory(path) {
             return obfuscateDirectory(`${path}/${file}`)
         }
         if (!file.endsWith(".js")) return
-        if (file === "time.js") {
-            const code = fs.readFileSync(`${path}/${file}`).toString()
-            fs.writeFileSync(`./obf${path.replace(".", "")}/${file}`, JavaScriptObfuscator.obfuscate(code, obfuscationSettings).getObfuscatedCode())
-        }
+        const code = fs.readFileSync(`${path}/${file}`).toString()
+        fs.writeFileSync(`./obf${path.replace(".", "")}/${file}`, JavaScriptObfuscator.obfuscate(code, obfuscationSettings).getObfuscatedCode())
     })
 }
 
 obfuscateDirectory(`./src`)
+fs.copyFileSync('./version.json', './obf/version.json')
