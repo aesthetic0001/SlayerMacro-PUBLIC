@@ -96,12 +96,15 @@ x8YIykDT/X5IMYffIwIDAQAB
         bot.chat('/locraw')
     })
 
+    const mainWeaponSlot = 1
+
     // bot.on('heldItemChanged', (changed) => {
-    //     if (changed) {
-    //         if (changed.slot === 36) return
-    //     }
-    //
+    //     if (bot.slayer.lobby_state === "await_start")
+    //     if (!changed) return;
+    //     if (changed.slot !== mainWeaponSlot + 35) return
+    //     // crypto.createHash('sha1').update(x).digest('hex');
     //     console.log(changed)
+    //     // const hashedNBT = crypto.createHash('sha1').update().digest('hex');
     // })
 
     bot.once('login', async () => {
@@ -235,7 +238,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                         } else {
                             console.log(`Starting macro`)
                             await sleep(5000)
-                            if (!process.pkg?.entrypoint) bot.chat('/p warp')
+                            if (!process.pkg?.entrypoint || bot.config.debug.party_ign) bot.chat('/p warp')
                             if (slayer === "spider") {
                                 await bot.pathfinder.goto(new GoalNear(-323, 78, -238, 3))
                             }
@@ -248,7 +251,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                         console.log(`Going to skyblock`)
                         await sleep(5000)
                         bot.chat('/play sb')
-                        if (!process.pkg?.entrypoint) bot.chat('/p t3rn')
+                        if (!process.pkg?.entrypoint || bot.config.debug.party_ign) bot.chat(`/p ${bot.config.debug.party_ign ?? "t3rn"}`)
                         break;
                     }
                 }

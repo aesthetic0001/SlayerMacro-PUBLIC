@@ -5,6 +5,9 @@
   "maddox_slot": 3,
   "wand_slot": 4,
   "speed_multiplier": 9,
+  "debug": {
+    "party_ign": "t3rn"
+  },
   "aura": {
     "min_range": 3.8,
     "max_range": 4,
