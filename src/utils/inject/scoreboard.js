@@ -38,7 +38,7 @@ function inject(bot) {
                 console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
             }
             bot.slayer.slayer_state = "boss"
-        } else if (scoreboard.includes("Combat")) {
+        } else if (scoreboard.includes("Slayer Quest")) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
