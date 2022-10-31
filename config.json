@@ -6,7 +6,8 @@
   "wand_slot": 4,
   "speed_multiplier": 9,
   "debug": {
-    "party_ign": "t3rn"
+    "party_ign": "t3rn",
+    "rigorous_debug": true,
   },
   "aura": {
     "min_range": 3.8,
