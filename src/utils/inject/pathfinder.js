@@ -103,12 +103,14 @@ function inject(bot) {
         }
         bot.target = bot.matcher.nearest()
         if (!bot.target && bot.slayer.slayer_state === "boss") {
+            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] AWAITING BOSS SPAWN`)
             bot.clearControlStates()
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             return bot.pathfinding.pathing = false
         }
 
         if (!bot.target) {
+            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] GOING TO CLOSEST RESORT LOCATION AS NO TARGET IN RENDER`)
             const closestResort = bot.pathfinding.getClosestResort()
             switch (mode) {
                 case "mf-p": {
@@ -124,6 +126,7 @@ function inject(bot) {
             }
         }
         if (!bot.target.isVisible) {
+            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] PATHFINDING TO TARGET AS IT'S NOT IN SIGHT`)
             switch (mode) {
                 case "mf-p": {
                     const {x, y, z} = bot.target.position
@@ -137,6 +140,7 @@ function inject(bot) {
             }
         } else {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
+            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
         bot.setControlState("jump", bot.entity.isCollidedHorizontally)

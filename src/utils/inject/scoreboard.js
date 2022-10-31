@@ -32,15 +32,17 @@ function inject(bot) {
         }
 
         if (scoreboard.includes("Slay the boss")) {
-            console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
+            if (bot.config.debug.rigorous_debug) {
+                console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
+            }
             bot.slayer.slayer_state = "boss"
         } else if (scoreboard.includes("Combat")) {
-            console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
+            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
             }, 1000)
         } else {
-            console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
+            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
         }
         return scoreboard.includes("Slayer Quest")
