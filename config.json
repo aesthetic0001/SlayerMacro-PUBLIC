@@ -1,13 +1,13 @@
 {
-  "slayer": "wolf",
-  "tier": 4,
+  "slayer": "zombie",
+  "tier": 5,
   "only_kill_own_boss": false,
   "maddox_slot": 3,
   "wand_slot": 4,
   "speed_multiplier": 9,
   "debug": {
     "party_ign": "t3rn",
-    "rigorous_debug": true
+    "rigorous_debug": false
   },
   "aura": {
     "min_range": 3.8,
