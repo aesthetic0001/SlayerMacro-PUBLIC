@@ -33,7 +33,7 @@ function inject(bot) {
         
         if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: SCOREBOARD DATA: ${scoreboard}`)
 
-        if (scoreboard.includes("Boss slain!")) {
+        if (scoreboard.includes("Boss slain!") && !bot.config.assume_autoslayer) {
             if (bot.config.debug.rigorous_debug) {
                 console.log(`[DEBUG]: BOSS SLAIN: AWAITING EXP COLLECT`)
             }
