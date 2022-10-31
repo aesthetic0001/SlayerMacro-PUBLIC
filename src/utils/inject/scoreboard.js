@@ -30,6 +30,8 @@ function inject(bot) {
             const itemMap = bot.scoreboard['1'].itemsMap[key]
             scoreboard = scoreboard + itemMap.displayName.toString().replace(/[^\x00-\x7F]/g, "").trim() + " "
         }
+        
+        if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: SCOREBOARD DATA: ${scoreboard}`)
 
         if (scoreboard.includes("Slay the boss")) {
             if (bot.config.debug.rigorous_debug) {
