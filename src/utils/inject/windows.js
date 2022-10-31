@@ -58,7 +58,17 @@ function inject(bot) {
                     console.log("Clearing out failed slayer")
                     bot.click(13)
                 } else {
-                    bot.click(windowLocations[bot.config.slayer])
+                    const displayName = window.slots[13].nbt.value.display.value.Name.value
+                    switch (displayName) {
+                        case "§aSlayer Quest Complete!": {
+                            bot.click(13)
+                            break;
+                        }
+                        default: {
+                            bot.click(windowLocations[bot.config.slayer])
+                            break;
+                        }
+                    }
                 }
                 break;
             }
