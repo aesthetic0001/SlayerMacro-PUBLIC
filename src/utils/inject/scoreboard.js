@@ -3,6 +3,9 @@ const {sleep} = require("../time");
 function inject(bot) {
     bot.handlingMaddox = false
     bot.on('physicsTick', async () => {
+        if (bot.config.debug.rigorous_debug) {
+            console.log(`[DEBUG]: LOBBY STATE: ${bot.slayer.lobby_state} . SLAYER STATE: ${bot.slayer.slayer_state}`)
+        }
         if (((Date.now() - bot.slayer.last_slayer_complete) / 1000) >= 360) {
             console.log(`It has been quite a while since the last slayer boss was spawned and killed! Restarting.`)
             bot.slayer.last_slayer_complete = Date.now()
@@ -29,12 +32,15 @@ function inject(bot) {
         }
 
         if (scoreboard.includes("Slay the boss")) {
+            console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
             bot.slayer.slayer_state = "boss"
         } else if (scoreboard.includes("Combat")) {
+            console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
             }, 1000)
         } else {
+            console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
         }
         return scoreboard.includes("Slayer Quest")
