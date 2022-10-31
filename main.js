@@ -96,6 +96,14 @@ x8YIykDT/X5IMYffIwIDAQAB
         bot.chat('/locraw')
     })
 
+    // bot.on('heldItemChanged', (changed) => {
+    //     if (changed) {
+    //         if (changed.slot === 36) return
+    //     }
+    //
+    //     console.log(changed)
+    // })
+
     bot.once('login', async () => {
         console.log(`Logged in!`)
         const {accessToken} = bot._client.session
