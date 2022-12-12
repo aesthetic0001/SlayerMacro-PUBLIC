@@ -11,7 +11,7 @@ const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {GoalNear} = require('mineflayer-pathfinder').goals
-const {speed_multiplier, slayer} = config
+const {speed_multiplier, slayer, antikb} = config
 const axios = require('axios')
 const crypto = require('crypto')
 let funnyInterval = null
@@ -87,8 +87,10 @@ x8YIykDT/X5IMYffIwIDAQAB
     }
 
     bot.matcher = new Matcher(bot)
-    bot.customVerticalVelocity = 0
-    bot.customHorizontalVelocity = 0
+    if (antikb) {
+        bot.customVerticalVelocity = 0
+        bot.customHorizontalVelocity = 0
+    }
 
     bot.on('spawn', async () => {
         bot.slayer.lobby_state = `await_locraw`
