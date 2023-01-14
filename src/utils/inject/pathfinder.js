@@ -106,7 +106,7 @@ function inject(bot) {
                 bot.clearControlStates()
                 bot.pathfinder.setGoal(null)
                 await sleep(50)
-                await bot.pathfinder.goto(new GoalNear(newBlock.position.x, newBlock.position.y, newBlock.position.z, 0.5))
+                await bot.pathfinder.goto(new GoalBlock(newBlock.position.x, newBlock.position.y + 1, newBlock.position.z))
             }
         })
     }
@@ -165,6 +165,9 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
+        if (bot.config.slayer === "enderman") {
+            bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) >= 3)
+        }
         if (bot.entity.isCollidedHorizontally) stuckTicks++
         else stuckTicks = 0
         if (bot.config.slayer !== "enderman" || stuckTicks === 10) bot.setControlState("jump", bot.entity.isCollidedHorizontally)
@@ -197,7 +200,7 @@ function inject(bot) {
             }
         } else {
             if (mode === "mf-m" || bot.target.isVisible) {
-                if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
+                if (bot.entity.position.distanceTo(bot.target.position) >= 3) {
                     bot.setControlState('forward', true)
                     bot.setControlState('sprint', true)
                 } else {
