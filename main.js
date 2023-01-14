@@ -62,11 +62,16 @@ x8YIykDT/X5IMYffIwIDAQAB
         profilesFolder: "./cache"
     })
 
-    process.on("uncaughtException", (exception) => {
+    process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
         if (exception.toString().includes("No path to the goal!") && bot.slayer.lobby_state === "beacon") {
-            console.log("Hit beacon!")
-            return bot.slayer.lobby_state = "await_start"
+            if (bot.entity.position.distanceTo(bot.slayer.beacon_position) <= 1) {
+                console.log("Hit beacon!")
+                return bot.slayer.lobby_state = "await_start"
+            } else {
+                console.log("Beacon pathfind failed. Retrying")
+                await bot.pathfinder.goto(new GoalNear(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y, bot.slayer.beacon_position.z, 0.5))
+            }
         }
         console.log(exception.stack)
     })
