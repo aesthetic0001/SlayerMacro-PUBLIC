@@ -13,7 +13,7 @@ function inject(bot) {
 
     bot.on('physicsTick', async () => {
         if (bot.slayer.slayer_state === "boss") {
-            if (bot.config.impact_slot) {
+            if (bot.config.wither_blade_slot) {
                 if (Date.now() - bot.lastImpact >= 6000 && bot.slayer.lobby_state === "await_start") {
                     bot.slayer.slayer_state = "autoheal"
                     bot.aura(false)
