@@ -1,7 +1,7 @@
 {
   "slayer": "enderman",
   "tier": 3,
-  "only_kill_own_boss": false,
+  "only_kill_own_boss": true,
   "assume_autoslayer": true,
   "antikb": false,
   "maddox_slot": 7,
@@ -10,7 +10,7 @@
   "speed_multiplier": 9,
   "debug": {
     "party_ign": "t3rn",
-    "rigorous_debug": true
+    "rigorous_debug": false
   },
   "aura": {
     "min_range": 3.8,
