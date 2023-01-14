@@ -96,6 +96,7 @@ function inject(bot) {
             if (bot.slayer.lobby_state !== "await_start") return
             if (newBlock?.type === 138) {
                 bot.slayer.lobby_state = "beacon"
+                console.log("Beacon found, pathing to it...")
                 await bot.pathfinder.setGoal(new GoalNear(newBlock.position.x, newBlock.position.y, newBlock.position.z, 0.5))
                 bot.slayer.lobby_state = "await_start"
             }
@@ -162,7 +163,7 @@ function inject(bot) {
         }
         bot.aura(true)
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
-            bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) <= 3.5)
+            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 3.5)
             if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
                 bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState(nextDirection, true)
