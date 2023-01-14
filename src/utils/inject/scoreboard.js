@@ -37,9 +37,12 @@ function inject(bot) {
             scoreboard = scoreboard + itemMap.displayName.toString().replace(/[^\x00-\x7F]/g, "").trim() + " "
         }
 
-        if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: SCOREBOARD DATA: ${scoreboard}`)
         if (scoreboard.includes("Dragon HP")) {
-
+            if (bot.config.debug.rigorous_debug) {
+                console.log(`[DEBUG]: DRAGON IN LOBBY`)
+            }
+            bot.chat(`/l`)
+            return true
         }
         if (scoreboard.includes("Boss slain!") && !bot.config.assume_autoslayer) {
             if (bot.config.debug.rigorous_debug) {
