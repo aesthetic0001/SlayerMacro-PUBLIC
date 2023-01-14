@@ -2,6 +2,7 @@ const {heights} = require("../../constants/lookHeights");
 const Item = require('prismarine-item')("1.8.9")
 const {RaycastIterator} = require('prismarine-world').iterators
 const {Vec3} = require("vec3");
+let toggled = false
 let fotAvailable = true
 
 function inject(bot) {
@@ -42,10 +43,6 @@ function inject(bot) {
     }
 
     bot.entityAtCursor = (maxDistance = 3.8) => {
-        // todo: allow configuration
-        // const block = bot.blockAtCursor(maxDistance)
-        // maxDistance = block?.intersect.distanceTo(bot.entity.position) ?? maxDistance
-
         const entities = Object.values(bot.entities)
             .filter(entity => entity.position.distanceTo(bot.entity.position) <= maxDistance ? bot.matcher.match(entity) : false)
 
@@ -92,8 +89,12 @@ function inject(bot) {
         }
     }
 
+    bot.aura = (toggle = !toggled) => {
+        toggled = toggle
+    }
+
     bot.on('physicsTick', () => {
-        if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) return
+        if (toggled) return
         if (bot.target) {
             switch (bot.slayer.slayer_state) {
                 case "kill": {
@@ -104,7 +105,6 @@ function inject(bot) {
                     break;
                 }
                 case "boss": {
-                    // todo: support right click mode
                     bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
                     bot.attackAtCursor(bot.config.slayer_config.main_weapon_click)
                     break;
