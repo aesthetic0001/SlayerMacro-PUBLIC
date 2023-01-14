@@ -70,7 +70,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 return bot.slayer.lobby_state = "await_start"
             } else {
                 console.log("Beacon pathfind failed. Retrying")
-                await bot.pathfinder.goto(new GoalNear(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y, bot.slayer.beacon_position.z, 0.5))
+                return await bot.pathfinder.setGoal(new GoalNear(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y, bot.slayer.beacon_position.z, 0.5))
             }
         }
         console.log(exception.stack)
