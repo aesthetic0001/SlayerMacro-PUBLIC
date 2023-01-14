@@ -98,7 +98,7 @@ function inject(bot) {
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
             if (newBlock?.type === 138) {
-                if (newBlock.position.distanceTo(bot.entity.position) > 15) return
+                if (newBlock.position.distanceTo(bot.entity.position) > 20) return
                 bot.slayer.lobby_state = "beacon"
                 bot.slayer.beacon_position = newBlock.position
                 console.log(`Beacon found, pathing to ${newBlock.position.x} ${newBlock.position.y} ${newBlock.position.z}`)
@@ -107,8 +107,16 @@ function inject(bot) {
                 bot.pathfinder.setGoal(null)
                 await sleep(50)
                 await bot.pathfinder.goto(new GoalBlock(newBlock.position.x, newBlock.position.y + 1, newBlock.position.z))
-                console.log("Arrived at beacon successfully!")
-                bot.slayer.lobby_state = "await_start"
+                await sleep(100)
+                const blockat = bot.blockAt(bot.slayer.beacon_position)
+                if (blockat?.type === 138) {
+                    console.log("Beacon pathfind failed. Retrying")
+                    await bot.pathfinder.goto(new GoalBlock(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y + 1, bot.slayer.beacon_position.z))
+                    bot.slayer.lobby_state = "await_start"
+                } else {
+                    console.log("Hit beacon!")
+                    return bot.slayer.lobby_state = "await_start"
+                }
             }
         })
     }
@@ -165,10 +173,10 @@ function inject(bot) {
         } else {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
-            bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+            if (bot.config.slayer === "enderman" && bot.slayer_state !== "boss") bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
         if (bot.config.slayer === "enderman") {
-            bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) <= 3)
+            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5)
         }
         if (bot.entity.isCollidedHorizontally) stuckTicks++
         else stuckTicks = 0
@@ -180,7 +188,10 @@ function inject(bot) {
         bot.aura(true)
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             bot.setControlState('jump', false)
-            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5)
+            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
+            if (bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) < 3.5 && bot.entity.position.distanceTo(bot.target.position) > 0.5) {
+                bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+            }
             if (bot.entity.position.distanceTo(bot.target.position) <= 0.5) {
                 bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState("back", false)
