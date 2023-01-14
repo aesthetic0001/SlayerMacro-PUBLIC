@@ -1,6 +1,6 @@
 {
-  "slayer": "zombie",
-  "tier": 5,
+  "slayer": "enderman",
+  "tier": 4,
   "only_kill_own_boss": false,
   "assume_autoslayer": true,
   "antikb": false,
