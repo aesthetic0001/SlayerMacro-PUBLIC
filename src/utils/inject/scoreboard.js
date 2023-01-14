@@ -64,9 +64,6 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
         }
-        if (!scoreboard.includes("Slayer Quest")) {
-            console.log(`[DEBUG]: SCOREBOARD DATA: ${scoreboard}`)
-        }
         return scoreboard.includes("Slayer Quest")
     }
 }

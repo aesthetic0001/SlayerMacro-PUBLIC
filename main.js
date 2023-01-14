@@ -201,7 +201,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
-            await sleep(15000)
+            await sleep(2500)
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.lobby_state = "await_warp_back"
         }
