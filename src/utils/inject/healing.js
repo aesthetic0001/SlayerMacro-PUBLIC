@@ -13,14 +13,16 @@ function inject(bot) {
 
     bot.on('physicsTick', async () => {
         if (bot.slayer.slayer_state === "boss") {
-            if (Date.now() - bot.lastImpact >= 6000 && bot.slayer.lobby_state === "await_start") {
-                bot.slayer.slayer_state = "autoheal"
-                await bot.lookAt(bot.entity.position.offset(0, -1, 0), true)
-                await sleep(50)
-                bot.silentUse(bot.config.wither_blade_slot - 1)
-                await sleep(100)
-                bot.slayer.slayer_state = "await_start"
-                bot.lastImpact = Date.now()
+            if (bot.config.impact_slot) {
+                if (Date.now() - bot.lastImpact >= 6000 && bot.slayer.lobby_state === "await_start") {
+                    bot.slayer.slayer_state = "autoheal"
+                    await bot.lookAt(bot.entity.position.offset(0, -1, 0), true)
+                    await sleep(50)
+                    bot.silentUse(bot.config.wither_blade_slot - 1)
+                    await sleep(100)
+                    bot.slayer.slayer_state = "await_start"
+                    bot.lastImpact = Date.now()
+                }
             }
             if (bot.config.wand_slot) {
                 if (Date.now() - bot.lastWand >= 6000) {
