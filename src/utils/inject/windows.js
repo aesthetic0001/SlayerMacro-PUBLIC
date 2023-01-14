@@ -36,10 +36,12 @@ function inject(bot) {
     }
 
     bot.on('messagestr', async (msg) => {
-        if (msg === "Your unsuccessful quest has been cleared out!") {
+        if (msg === "Your unsuccessful quest has been cleared out!" || msg === "Your Slayer Quest has been cancelled!") {
+            console.log(`Quest cancelled or cleared`)
             await sleep(2000)
             bot.handlingMaddox = false
             bot.slayer.slayer_state = "kill"
+            bot.slayer.lobby_state = "await_start"
         }
     })
 
