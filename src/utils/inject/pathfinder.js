@@ -115,6 +115,7 @@ function inject(bot) {
         }
         if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
             if (bot.slayer.lobby_state !== "beacon") {
+                console.log(`Doing thing`)
                 bot.clearControlStates()
                 bot.pathfinding.pathing = false
                 bot.target = null
@@ -192,7 +193,6 @@ function inject(bot) {
                 bot.setControlState('sprint', false)
             }
         } else {
-            bot.setControlState('jump', bot.entity.isCollidedHorizontally)
             if (mode === "mf-m" || bot.target.isVisible) {
                 if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
                     bot.setControlState('forward', true)
