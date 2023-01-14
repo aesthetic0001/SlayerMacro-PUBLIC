@@ -159,7 +159,7 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
-        bot.setControlState("jump", bot.entity.isCollidedHorizontally)
+        if (bot.config.slayer !== "enderman") bot.setControlState("jump", bot.entity.isCollidedHorizontally)
         if (bot.entity.isCollidedVertically) {
             nextDirection = nextDirection === "left" ? "right" : "left"
         }
