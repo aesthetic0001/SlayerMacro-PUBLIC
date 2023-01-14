@@ -16,6 +16,8 @@ const {
     DangerHeuristic
 } = movement.heuristics
 
+let stuckTicks = 0
+
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
     const {yAxisDelta, yAxisMultiplier} = weights[bot.config.slayer]
@@ -103,8 +105,7 @@ function inject(bot) {
                 bot.clearControlStates()
                 bot.pathfinder.setGoal(null)
                 await sleep(50)
-                await bot.pathfinder.setGoal(new GoalBlock(newBlock.position.x, newBlock.position.y, newBlock.position.z))
-                bot.slayer.lobby_state = "await_start"
+                await bot.pathfinder.goto(new GoalNear(newBlock.position.x, newBlock.position.y, newBlock.position.z, 0.5))
             }
         })
     }
@@ -115,7 +116,6 @@ function inject(bot) {
         }
         if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
             if (bot.slayer.lobby_state !== "beacon") {
-                console.log(`Doing thing`)
                 bot.clearControlStates()
                 bot.pathfinding.pathing = false
                 bot.target = null
@@ -146,7 +146,7 @@ function inject(bot) {
                 }
             }
         }
-        if (!bot.target.isVisible) {
+        if (!bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) > 3.5) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] PATHFINDING TO TARGET AS IT'S NOT IN SIGHT`)
             switch (mode) {
                 case "mf-p": {
@@ -164,7 +164,10 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
-        if (bot.config.slayer !== "enderman") bot.setControlState("jump", bot.entity.isCollidedHorizontally)
+        if (bot.entity.isCollidedHorizontally) stuckTicks++
+        else stuckTicks = 0
+        if (bot.config.slayer !== "enderman" || stuckTicks === 10) bot.setControlState("jump", bot.entity.isCollidedHorizontally)
+
         if (bot.entity.isCollidedVertically) {
             nextDirection = nextDirection === "left" ? "right" : "left"
         }
@@ -172,12 +175,12 @@ function inject(bot) {
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             bot.setControlState('jump', false)
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5)
-            if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
+            if (bot.entity.position.distanceTo(bot.target.position) <= 0.5) {
                 bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState("back", false)
                 bot.setControlState('forward', true)
                 bot.setControlState('sprint', true)
-            } else if (bot.entity.position.distanceTo(bot.target.position) <= 2.5) {
+            } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
                 bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState(nextDirection, true)
                 bot.setControlState('back', true)

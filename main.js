@@ -16,12 +16,6 @@ const axios = require('axios')
 const crypto = require('crypto')
 let funnyInterval = null
 
-
-process.on("uncaughtException", (exception) => {
-    if (exception.toString().includes("GoalChanged")) return
-    console.log(exception.stack)
-})
-
 if (!process.pkg?.entrypoint) {
     require('dotenv').config()
     const {AUTH_KEY} = process.env
@@ -66,6 +60,15 @@ x8YIykDT/X5IMYffIwIDAQAB
         host: 'mc.hypixel.net',
         viewDistance: "far",
         profilesFolder: "./cache"
+    })
+
+    process.on("uncaughtException", (exception) => {
+        if (exception.toString().includes("GoalChanged")) return
+        if (exception.toString().includes("No path to the goal!") && bot.slayer.lobby_state === "beacon") {
+            console.log("Hit beacon!")
+            return bot.slayer.lobby_state = "await_start"
+        }
+        console.log(exception.stack)
     })
 
     bot.detectionMessages = detectionMessages
