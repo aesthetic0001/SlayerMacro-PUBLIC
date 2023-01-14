@@ -107,6 +107,8 @@ function inject(bot) {
                 bot.pathfinder.setGoal(null)
                 await sleep(50)
                 await bot.pathfinder.goto(new GoalBlock(newBlock.position.x, newBlock.position.y + 1, newBlock.position.z))
+                console.log("Arrived at beacon successfully!")
+                bot.slayer.lobby_state = "await_start"
             }
         })
     }
@@ -166,7 +168,7 @@ function inject(bot) {
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
         if (bot.config.slayer === "enderman") {
-            bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) >= 3)
+            bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) <= 3)
         }
         if (bot.entity.isCollidedHorizontally) stuckTicks++
         else stuckTicks = 0
