@@ -7,7 +7,7 @@ const movement = require("mineflayer-movement")
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
 const {GoalNear} = require('mineflayer-pathfinder').goals
-
+let nextDirection = "left"
 const {
     ProximityHeuristic,
     ConformityHeuristic,
@@ -144,13 +144,33 @@ function inject(bot) {
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
         bot.setControlState("jump", bot.entity.isCollidedHorizontally)
-        if (mode === "mf-m" || bot.target.isVisible) {
-            if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
+        if (bot.entity.isCollidedVertically) {
+            nextDirection = nextDirection === "left" ? "right" : "left"
+        }
+        if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
+            if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
+                bot.setControlState("sneak", true)
+                bot.setControlState('back', true)
+            } else if (bot.entity.position.distanceTo(bot.target.position) >= 3) {
+                bot.setControlState("sneak", false)
                 bot.setControlState('forward', true)
                 bot.setControlState('sprint', true)
             } else {
-                bot.setControlState('sprint', false)
+                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
+                bot.setControlState(nextDirection, true)
+                bot.setControlState("back", false)
                 bot.setControlState('forward', false)
+                bot.setControlState('sprint', false)
+            }
+        } else {
+            if (mode === "mf-m" || bot.target.isVisible) {
+                if (bot.entity.position.distanceTo(bot.target.position) >= 2) {
+                    bot.setControlState('forward', true)
+                    bot.setControlState('sprint', true)
+                } else {
+                    bot.setControlState('sprint', false)
+                    bot.setControlState('forward', false)
+                }
             }
         }
     })
