@@ -65,7 +65,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
         if (exception.toString().includes("No path to the goal!") && bot.slayer.lobby_state === "beacon") {
-            if (bot.entity.position.distanceTo(bot.slayer.beacon_position) <= 1) {
+            if (bot.entity.position.xzDistanceTo(bot.slayer.beacon_position) <= 1) {
                 console.log("Hit beacon!")
                 return bot.slayer.lobby_state = "await_start"
             } else {
