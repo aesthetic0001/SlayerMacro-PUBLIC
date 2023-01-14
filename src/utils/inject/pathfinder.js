@@ -93,8 +93,9 @@ function inject(bot) {
 
     if (bot.config.slayer === "enderman") {
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
-            if (bot.slayer.lobby_state !== "await_start") return
+            if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
             if (newBlock?.type === 138) {
+                if (newBlock.position.distanceTo(bot.entity.position) > 15) return
                 bot.slayer.lobby_state = "beacon"
                 console.log("Beacon found, pathing to it...")
                 bot.pathfinder.setGoal(null)
@@ -145,7 +146,7 @@ function inject(bot) {
             switch (mode) {
                 case "mf-p": {
                     const {x, y, z} = bot.target.position
-                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
+                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 2))
                     break;
                 }
                 case "mf-m": {

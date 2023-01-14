@@ -88,7 +88,6 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.matcher = new Matcher(bot)
     if (antikb) {
-        bot.customVerticalVelocity = 0
         bot.customHorizontalVelocity = 0
     }
 
