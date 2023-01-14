@@ -65,7 +65,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
         if (exception.toString().includes("No path to the goal!") && bot.slayer.lobby_state === "beacon") {
-            await sleep(500)
+            await sleep(200)
             const blockat = bot.blockAt(bot.slayer.beacon_position)
             if (blockat?.type === 138) {
                 console.log("Beacon pathfind failed. Retrying")
@@ -75,7 +75,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 return bot.slayer.lobby_state = "await_start"
             }
         }
-        console.log(exception.stack)
+        console.log(exception.toString())
     })
 
     bot.detectionMessages = detectionMessages

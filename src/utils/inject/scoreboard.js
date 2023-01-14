@@ -37,7 +37,7 @@ function inject(bot) {
             scoreboard = scoreboard + itemMap.displayName.toString().replace(/[^\x00-\x7F]/g, "").trim() + " "
         }
 
-        if (scoreboard.includes("Dragon HP")) {
+        if (scoreboard.includes("Your Damage:")) {
             if (bot.config.debug.rigorous_debug) {
                 console.log(`[DEBUG]: DRAGON IN LOBBY`)
             }

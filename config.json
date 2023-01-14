@@ -3,7 +3,7 @@
   "tier": 4,
   "only_kill_own_boss": true,
   "assume_autoslayer": true,
-  "antikb": false,
+  "antikb": true,
   "maddox_slot": 7,
   "wither_blade_slot": 1,
   "wand_slot": 5,
