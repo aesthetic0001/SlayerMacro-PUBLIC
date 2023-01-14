@@ -7,7 +7,7 @@ const movement = require("mineflayer-movement")
 const {sleep} = require("../time");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
-const {GoalBlock} = require('mineflayer-pathfinder').goals
+const {GoalBlock, GoalNear} = require('mineflayer-pathfinder').goals
 let nextDirection = "left"
 const {
     ProximityHeuristic,
