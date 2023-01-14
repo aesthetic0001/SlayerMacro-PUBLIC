@@ -98,7 +98,7 @@ function inject(bot) {
             if (newBlock?.type === 138) {
                 if (newBlock.position.distanceTo(bot.entity.position) > 15) return
                 bot.slayer.lobby_state = "beacon"
-                console.log("Beacon found, pathing to it...")
+                console.log(`Beacon found, pathing to ${newBlock.position.x} ${newBlock.position.y} ${newBlock.position.z}`)
                 bot.aura(false)
                 bot.clearControlStates()
                 bot.pathfinder.setGoal(null)
