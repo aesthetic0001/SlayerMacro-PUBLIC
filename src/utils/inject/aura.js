@@ -21,7 +21,7 @@ function inject(bot) {
 
 
     bot.fotAttack = () => {
-        if (fotAvailable) {
+        if (fotAvailable && bot.config.slayer_config.fot_equivalent_slot) {
             fotAvailable = false
             setTimeout(() => {
                 fotAvailable = true
