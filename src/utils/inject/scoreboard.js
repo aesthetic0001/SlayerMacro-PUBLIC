@@ -1,5 +1,5 @@
 const {sleep} = require("../time");
-
+let inactiveTicks = 0
 function inject(bot) {
     bot.handlingMaddox = false
     bot.on('physicsTick', async () => {
@@ -15,6 +15,12 @@ function inject(bot) {
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
             if (!slayerQuestActive && !bot.handlingMaddox && bot.slayer.lobby_state === "await_start") {
+                inactiveTicks++
+            } else {
+                inactiveTicks = 0
+            }
+            if (inactiveTicks >= 20) {
+                inactiveTicks = 0
                 bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
@@ -30,7 +36,7 @@ function inject(bot) {
             const itemMap = bot.scoreboard['1'].itemsMap[key]
             scoreboard = scoreboard + itemMap.displayName.toString().replace(/[^\x00-\x7F]/g, "").trim() + " "
         }
-        
+
         if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: SCOREBOARD DATA: ${scoreboard}`)
 
         if (scoreboard.includes("Boss slain!") && !bot.config.assume_autoslayer) {
@@ -52,6 +58,9 @@ function inject(bot) {
         } else {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
+        }
+        if (!scoreboard.includes("Slayer Quest")) {
+            console.log(`[DEBUG]: SCOREBOARD DATA: ${scoreboard}`)
         }
         return scoreboard.includes("Slayer Quest")
     }
