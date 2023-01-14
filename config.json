@@ -1,6 +1,6 @@
 {
-  "slayer": "wolf",
-  "tier": 4,
+  "slayer": "zombie",
+  "tier": 5,
   "only_kill_own_boss": false,
   "assume_autoslayer": true,
   "antikb": false,
