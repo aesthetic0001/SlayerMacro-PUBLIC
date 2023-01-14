@@ -147,6 +147,9 @@ function inject(bot) {
         if (bot.entity.isCollidedVertically) {
             nextDirection = nextDirection === "left" ? "right" : "left"
         }
+        if (bot.slayer.slayer_state === "await_start") {
+            bot.aura(true)
+        }
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
                 bot.setControlState("sneak", true)

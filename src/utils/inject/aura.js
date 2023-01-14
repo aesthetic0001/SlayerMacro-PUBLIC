@@ -21,13 +21,14 @@ function inject(bot) {
 
 
     bot.fotAttack = () => {
-        bot.attackAtCursor("left")
         if (fotAvailable) {
             fotAvailable = false
             setTimeout(() => {
                 fotAvailable = true
             }, bot.config.slayer_config.fot_delay)
             bot.silentUse(bot.config.slayer_config.fot_slot - 1)
+        } else {
+            bot.attackAtCursor("left")
         }
     }
 
