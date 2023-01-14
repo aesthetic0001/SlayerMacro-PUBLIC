@@ -181,10 +181,9 @@ function inject(bot) {
                 bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState(nextDirection, true)
                 bot.setControlState('back', true)
-            } else if (bot.entity.position.distanceTo(bot.target.position) >= 3) {
+            } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
                 bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState(nextDirection, true)
-                bot.setControlState("sneak", false)
                 bot.setControlState('forward', true)
                 bot.setControlState('sprint', true)
             } else {
