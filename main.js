@@ -65,16 +65,15 @@ x8YIykDT/X5IMYffIwIDAQAB
     process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
         if (exception.toString().includes("No path to the goal!") && bot.slayer.lobby_state === "beacon") {
-            await sleep(200)
+            await sleep(500)
             const blockat = bot.blockAt(bot.slayer.beacon_position)
-            if (blockat) {
-                if (blockat.type === 138) {
-                    console.log("Hit beacon!")
-                    return bot.slayer.lobby_state = "await_start"
-                }
+            if (blockat?.type === 138) {
+                console.log("Beacon pathfind failed. Retrying")
+                return await bot.pathfinder.setGoal(new GoalBlock(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y + 1, bot.slayer.beacon_position.z))
+            } else {
+                console.log("Hit beacon!")
+                return bot.slayer.lobby_state = "await_start"
             }
-            console.log("Beacon pathfind failed. Retrying")
-            return await bot.pathfinder.setGoal(new GoalBlock(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y + 1, bot.slayer.beacon_position.z))
         }
         console.log(exception.stack)
     })
