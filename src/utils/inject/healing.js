@@ -16,6 +16,7 @@ function inject(bot) {
             if (bot.config.impact_slot) {
                 if (Date.now() - bot.lastImpact >= 6000 && bot.slayer.lobby_state === "await_start") {
                     bot.slayer.slayer_state = "autoheal"
+                    bot.aura(false)
                     await bot.lookAt(bot.entity.position.offset(0, -1, 0), true)
                     await sleep(50)
                     bot.silentUse(bot.config.wither_blade_slot - 1)
