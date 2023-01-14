@@ -97,6 +97,7 @@ function inject(bot) {
             if (newBlock?.type === 138) {
                 bot.slayer.lobby_state = "beacon"
                 console.log("Beacon found, pathing to it...")
+                bot.pathfinder.setGoal(null)
                 await bot.pathfinder.setGoal(new GoalNear(newBlock.position.x, newBlock.position.y, newBlock.position.z, 0.5))
                 bot.slayer.lobby_state = "await_start"
             }
@@ -111,8 +112,8 @@ function inject(bot) {
             if (bot.slayer.lobby_state !== "beacon") {
                 bot.clearControlStates()
                 bot.pathfinding.pathing = false
+                bot.target = null
             }
-            bot.target = null
             return
         }
         bot.target = bot.matcher.nearest()
