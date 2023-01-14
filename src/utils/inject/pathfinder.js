@@ -151,16 +151,18 @@ function inject(bot) {
             bot.aura(true)
         }
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
+            bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) <= 3.5)
             if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
-                bot.setControlState("sneak", true)
+                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
+                bot.setControlState(nextDirection, true)
                 bot.setControlState('back', true)
             } else if (bot.entity.position.distanceTo(bot.target.position) >= 3) {
+                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
+                bot.setControlState(nextDirection, true)
                 bot.setControlState("sneak", false)
                 bot.setControlState('forward', true)
                 bot.setControlState('sprint', true)
             } else {
-                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
-                bot.setControlState(nextDirection, true)
                 bot.setControlState("back", false)
                 bot.setControlState('forward', false)
                 bot.setControlState('sprint', false)
