@@ -19,6 +19,7 @@ function inject(bot) {
                 await sleep(50)
                 bot.silentUse(bot.config.wither_blade_slot - 1)
                 await sleep(100)
+                bot.slayer.slayer_state = "await_start"
                 bot.lastImpact = Date.now()
             }
             if (bot.config.wand_slot) {
