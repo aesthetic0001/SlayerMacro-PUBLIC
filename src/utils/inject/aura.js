@@ -95,7 +95,7 @@ function inject(bot) {
     }
 
     bot.on('physicsTick', () => {
-        if (!toggled) return console.log(`[DEBUG] AURA DISABLED`)
+        if (!toggled) return
         if (!bot.target) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] NO MOB TO ATTACK (AURA)`)
         }
