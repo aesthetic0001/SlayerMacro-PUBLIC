@@ -21,7 +21,7 @@
     "enabled": true,
     "respond_on_occur": true,
     "player_near_min_dist": 30,
-    "word_response_base": 80,
+    "word_response_base": 200,
     "word_response_random": 50
   },
   "slayer_configs": {
