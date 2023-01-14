@@ -91,13 +91,26 @@ function inject(bot) {
         return bot.pathfinding.goToResort(blacklist)
     }
 
+    if (bot.config.slayer === "enderman") {
+        bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
+            if (bot.slayer.lobby_state !== "await_start") return
+            if (newBlock?.type === 138) {
+                bot.slayer.lobby_state = "beacon"
+                await bot.pathfinder.setGoal(new GoalNear(newBlock.position.x, newBlock.position.y, newBlock.position.z, 0.5))
+                bot.slayer.lobby_state = "await_start"
+            }
+        })
+    }
+
     bot.on('physicsTick', async () => {
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
         }
         if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
-            bot.clearControlStates()
-            bot.pathfinding.pathing = false
+            if (bot.slayer.lobby_state !== "beacon") {
+                bot.clearControlStates()
+                bot.pathfinding.pathing = false
+            }
             bot.target = null
             return
         }
@@ -147,9 +160,7 @@ function inject(bot) {
         if (bot.entity.isCollidedVertically) {
             nextDirection = nextDirection === "left" ? "right" : "left"
         }
-        if (bot.slayer.slayer_state === "await_start") {
-            bot.aura(true)
-        }
+        bot.aura(true)
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             bot.setControlState("sneak", bot.entity.position.distanceTo(bot.target.position) <= 3.5)
             if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
