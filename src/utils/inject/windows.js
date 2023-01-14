@@ -35,12 +35,20 @@ function inject(bot) {
         }
     }
 
+    bot.on('messagestr', async (msg) => {
+        if (msg === "Your unsuccessful quest has been cleared out!") {
+            await sleep(2000)
+            bot.handlingMaddox = false
+            bot.slayer.slayer_state = "kill"
+        }
+    })
+
     bot.on('windowClose', async (window) => {
         if (!window) return
         const windowTitle = JSON.parse(window.title).translate
         if (windowTitle === "Confirm") {
             console.log(`Maddox handled`)
-            await sleep(5000)
+            await sleep(2000)
             bot.handlingMaddox = false
             bot.slayer.slayer_state = "kill"
         }
