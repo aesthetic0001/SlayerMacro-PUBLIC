@@ -50,7 +50,7 @@ function inject(bot) {
             }
             bot.slayer.slayer_state = "await_further_action"
             return false
-        } else if (scoreboard.includes("Slay the boss")) {
+        } else if (scoreboard.includes("Slay the boss") || bot.matcher.locate_boss_nametag()) {
             if (bot.config.debug.rigorous_debug) {
                 console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
             }

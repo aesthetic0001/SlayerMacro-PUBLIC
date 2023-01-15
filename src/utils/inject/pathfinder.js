@@ -186,6 +186,7 @@ function inject(bot) {
         }
         bot.aura(true)
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
+            console.log(bot.target)
             bot.setControlState('jump', false)
             bot.setControlState(nextDirection === "left" ? "right" : "left", false)
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
