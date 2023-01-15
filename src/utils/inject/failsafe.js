@@ -8,12 +8,11 @@ function inject(bot) {
         } else {
             stuckTicks = 0
         }
-        if (stuckTicks >= 50) {
+        if (stuckTicks >= 100) {
             bot.slayer.lobby_state = "self_fixing"
             bot.slayer.slayer_state = "await_further_action"
             bot.handlingMaddox = true
             console.log(`Boss bug - cancelling quest`)
-            await sleep(5000)
             bot.silentUse(bot.config.maddox_slot - 1)
         }
     })

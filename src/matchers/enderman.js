@@ -12,14 +12,8 @@ function Matcher(bot) {
     const killState = [...miniboss[tier - 1], ...spawn]
     this.locate_boss_nametag = () => {
         for (const entity of Object.values(bot.entities)) {
-            // §eSpawned by: §busername
             if (entity.name === "ArmorStand") {
-                if (entity.metadata[2].includes(bot._client.username)) {
-                    console.log(entity)
-                }
-                if (entity.metadata[2].trim() === `§eSpawned by: §b${bot._client.username}`) {
-                    return entity.position
-                }
+                if (entity.metadata[2] === `§eSpawned by: §b${bot._client.username}`) return entity.position
             }
         }
     }
@@ -33,6 +27,7 @@ function Matcher(bot) {
         //     }
         // }
     }
+
     this.match = (entity) => {
         const {mobType, dead} = entity
         if ((dead !== undefined && dead) || !mobType || !entity.attributes) return
