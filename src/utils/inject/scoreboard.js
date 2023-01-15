@@ -33,6 +33,7 @@ function inject(bot) {
     function getSlayerState() {
         let scoreboard = ""
         if (bot.matcher.locate_boss_nametag()) {
+            console.log(`Boss nametag detected. Assuming slayer quest is active.`)
             bot.slayer.slayer_state = "boss"
             return true
         }

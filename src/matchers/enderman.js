@@ -13,7 +13,7 @@ function Matcher(bot) {
     this.locate_boss_nametag = () => {
         for (const entity of Object.values(bot.entities)) {
             if (entity.name === "ArmorStand") {
-                if (entity.metadata[2] === `§eSpawned by: §b${bot._client.username}`) return entity.position
+                if (entity.metadata[2].startsWith(`§eSpawned by:`) && entity.metadata[2].endsWith(bot._client.username)) return entity.position
             }
         }
     }
@@ -25,7 +25,8 @@ function Matcher(bot) {
         for (const entity of Object.values(bot.entities)) {
             if (nametag.distanceTo(entity.position) >= 3) continue
             if (entity.name === "ArmorStand") {
-                if (entity.metadata[2].endsWith(`Hits`)) return "hits"
+                console.log(entity.metadata[2])
+                if (entity.metadata[2].includes(`Hits`)) return "hits"
             }
         }
         return "damage"
@@ -59,6 +60,7 @@ function Matcher(bot) {
             if (!this.match(entity)) return
             const {position} = entity
             if (bot.slayer.slayer_state === "boss") {
+                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
                 const cost = startPos.distanceTo(position)
                 if (cost < target.cost) {
                     target.cost = cost
@@ -77,9 +79,9 @@ function Matcher(bot) {
                 }
             }
         })
-        if (bot.slayer.slayer_state === "boss") {
-            console.log(startPos, target.entity.position)
-        }
+        // if (bot.slayer.slayer_state === "boss") {
+        //     console.log(startPos, target.entity.position)
+        // }
         return target.entity
     }
 }
