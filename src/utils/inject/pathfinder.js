@@ -97,28 +97,33 @@ function inject(bot) {
     }
 
     if (bot.config.slayer === "enderman") {
+        async function awaitBeacon(beacon) {
+            console.log(`Beacon found, pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
+            await bot.pathfinder.goto(new GoalBlock(beacon.x, beacon.y + 1, beacon.z)).catch((e) => {
+                console.log(e.toString())
+                console.log("Pathing failed, trying again...")
+            })
+            const blockat = bot.blockAt(beacon)
+            await sleep(150)
+            if (blockat?.type === 138) {
+                console.log("Beacon did not get hit. Retrying")
+                await sleep(50)
+                return awaitBeacon(beacon)
+            } else {
+                console.log("Hit beacon!")
+                return bot.slayer.lobby_state = "await_start"
+            }
+        }
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
             if (newBlock?.type === 138) {
                 if (newBlock.position.distanceTo(bot.entity.position) > 20) return
                 bot.slayer.lobby_state = "beacon"
                 bot.slayer.beacon_position = newBlock.position
-                console.log(`Beacon found, pathing to ${newBlock.position.x} ${newBlock.position.y} ${newBlock.position.z}`)
                 bot.aura(false)
                 bot.clearControlStates()
                 bot.pathfinder.setGoal(null)
-                await sleep(50)
-                await bot.pathfinder.goto(new GoalBlock(newBlock.position.x, newBlock.position.y + 1, newBlock.position.z))
-                await sleep(100)
-                const blockat = bot.blockAt(bot.slayer.beacon_position)
-                if (blockat?.type === 138) {
-                    console.log("Beacon pathfind failed. Retrying")
-                    await bot.pathfinder.goto(new GoalBlock(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y + 1, bot.slayer.beacon_position.z))
-                    bot.slayer.lobby_state = "await_start"
-                } else {
-                    console.log("Hit beacon!")
-                    return bot.slayer.lobby_state = "await_start"
-                }
+                await awaitBeacon(newBlock.position)
             }
         })
     }
@@ -237,18 +242,20 @@ function inject(bot) {
                     bot.aura(false)
                     bot.setControlState('sneak', false)
                     if (summonedSouls) {
-                        bot.setControlState(nextDirection, true)
-                        bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 4)
+                        setTimeout(() => {
+                            bot.setControlState(nextDirection, true)
+                            bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 6)
+                        }, 500)
                     } else {
-                        if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
+                        if (bot.entity.position.distanceTo(bot.target.position) >= 1) {
                             bot.setControlState('forward', true)
                             bot.setControlState('sprint', true)
                         } else {
                             console.log("Summoning souls!")
                             bot.silentUse(bot.config.slayer_config.soul_slot - 1)
-                            summonedSouls = true
                             bot.setControlState('forward', false)
                             bot.setControlState('sprint', false)
+                            summonedSouls = true
                         }
                     }
                 }
