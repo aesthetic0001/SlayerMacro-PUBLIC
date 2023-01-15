@@ -1,6 +1,6 @@
 {
   "slayer": "enderman",
-  "tier": 3,
+  "tier": 4,
   "only_kill_own_boss": true,
   "assume_autoslayer": true,
   "antikb": true,

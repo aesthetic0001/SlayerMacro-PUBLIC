@@ -13,6 +13,7 @@ function Matcher(bot) {
     this.locate_boss_nametag = () => {
         for (const entity of Object.values(bot.entities)) {
             if (entity.name === "ArmorStand") {
+                if (!entity.metadata[2]) continue
                 if (entity.metadata[2].startsWith(`§eSpawned by:`) && entity.metadata[2].endsWith(bot._client.username)) return entity.position
             }
         }
@@ -25,7 +26,7 @@ function Matcher(bot) {
         for (const entity of Object.values(bot.entities)) {
             if (nametag.distanceTo(entity.position) >= 3) continue
             if (entity.name === "ArmorStand") {
-                console.log(entity.metadata[2])
+                if (!entity.metadata[2]) continue
                 if (entity.metadata[2].includes(`Hits`)) return "hits"
             }
         }
