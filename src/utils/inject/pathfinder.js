@@ -180,7 +180,7 @@ function inject(bot) {
         } else {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
-            if (bot.config.slayer === "enderman") bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+            bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5)
@@ -196,6 +196,7 @@ function inject(bot) {
         }
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             const bossPhase = bot.matcher.locate_phase()
+            console.log(bossPhase)
             switch (bossPhase) {
                 case "damage": {
                     bot.aura(true)
@@ -203,9 +204,6 @@ function inject(bot) {
                     bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                     bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
                     bot.setControlState(nextDirection, true)
-                    if (bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) < 3.5 && bot.entity.position.distanceTo(bot.target.position) > 1) {
-                        bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
-                    }
                     if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
                         bot.setControlState("back", false)
                         bot.setControlState('forward', true)
@@ -231,17 +229,18 @@ function inject(bot) {
                 }
                 case "hits": {
                     bot.aura(false)
-                    if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
-                        bot.setControlState('forward', true)
-                        bot.setControlState('sprint', true)
+                    if (summonedSouls) {
+                        bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 4)
                     } else {
-                        bot.setControlState('forward', false)
-                        bot.setControlState('sprint', false)
-                    }
-                    if (!summonedSouls) {
-                        bot.silentUse(bot.config.slayer_config.soul_slot - 1)
-                        summonedSouls = true
-                        break;
+                        if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
+                            bot.setControlState('forward', true)
+                            bot.setControlState('sprint', true)
+                        } else {
+                            bot.silentUse(bot.config.slayer_config.soul_slot - 1)
+                            summonedSouls = true
+                            bot.setControlState('forward', false)
+                            bot.setControlState('sprint', false)
+                        }
                     }
                 }
             }
