@@ -231,7 +231,13 @@ function inject(bot) {
                 }
                 case "hits": {
                     bot.aura(false)
-                    bot.setControlState('back', bot.entity.position.distanceTo(bot.target.position) <= 6)
+                    if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
+                        bot.setControlState('forward', true)
+                        bot.setControlState('sprint', true)
+                    } else {
+                        bot.setControlState('forward', false)
+                        bot.setControlState('sprint', false)
+                    }
                     if (!summonedSouls) {
                         bot.silentUse(bot.config.slayer_config.soul_slot - 1)
                         summonedSouls = true
