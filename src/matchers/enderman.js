@@ -14,11 +14,24 @@ function Matcher(bot) {
         for (const entity of Object.values(bot.entities)) {
             // §eSpawned by: §busername
             if (entity.name === "ArmorStand") {
-                if (entity.metadata[2] === `§eSpawned by: §b${bot._client.username}`) {
+                if (entity.metadata[2].includes(bot._client.username)) {
+                    console.log(entity)
+                }
+                if (entity.metadata[2].trim() === `§eSpawned by: §b${bot._client.username}`) {
                     return entity.position
                 }
             }
         }
+    }
+    this.locate_phase = (boss) => {
+        // for (const entity of Object.values(bot.entities)) {
+        //     if (entity.name === "ArmorStand") {
+        //         console.log(entity.metadata[2])
+        //         if (entity.metadata[2] === `§eSpawned by: §b${bot._client.username}`) {
+        //             return entity.position
+        //         }
+        //     }
+        // }
     }
     this.match = (entity) => {
         const {mobType, dead} = entity
