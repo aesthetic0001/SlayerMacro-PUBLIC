@@ -18,6 +18,7 @@ const {
 } = movement.heuristics
 
 let stuckTicks = 0
+let collisionTicks = 0
 
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
@@ -189,7 +190,13 @@ function inject(bot) {
         else stuckTicks = 0
         if (bot.config.slayer !== "enderman" || stuckTicks === 10) bot.setControlState("jump", bot.entity.isCollidedHorizontally)
         if (bot.entity.isCollidedVertically) {
+            collisionTicks++
+        } else {
+            collisionTicks = 0
+        }
+        if (collisionTicks >= 10) {
             nextDirection = nextDirection === "left" ? "right" : "left"
+            collisionTicks = 0
         }
         if (bot.config.slayer !== "enderman" || bot.slayer.slayer_state !== "boss") {
             bot.aura(true)
@@ -230,6 +237,7 @@ function inject(bot) {
                     bot.aura(false)
                     bot.setControlState('sneak', false)
                     if (summonedSouls) {
+                        bot.setControlState(nextDirection, true)
                         bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 4)
                     } else {
                         if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
