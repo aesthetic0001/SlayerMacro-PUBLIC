@@ -173,7 +173,7 @@ function inject(bot) {
         } else {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
-            if (bot.config.slayer === "enderman" && bot.slayer_state !== "boss") bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+            if (bot.config.slayer === "enderman" && bot.slayer.slayer_state !== "boss") bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5)
