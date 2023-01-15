@@ -32,6 +32,10 @@ function inject(bot) {
 
     function getSlayerState() {
         let scoreboard = ""
+        if (bot.matcher.locate_boss_nametag()) {
+            bot.slayer.slayer_state = "boss"
+            return true
+        }
         for (const key of Object.keys(bot.scoreboard['1'].itemsMap)) {
             const itemMap = bot.scoreboard['1'].itemsMap[key]
             scoreboard = scoreboard + itemMap.displayName.toString().replace(/[^\x00-\x7F]/g, "").trim() + " "
@@ -50,7 +54,7 @@ function inject(bot) {
             }
             bot.slayer.slayer_state = "await_further_action"
             return false
-        } else if (scoreboard.includes("Slay the boss") || bot.matcher.locate_boss_nametag()) {
+        } else if (scoreboard.includes("Slay the boss")) {
             if (bot.config.debug.rigorous_debug) {
                 console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
             }
@@ -59,7 +63,7 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
-            }, 5000)
+            }, 2500)
         } else {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
