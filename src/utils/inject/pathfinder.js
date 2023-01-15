@@ -225,11 +225,13 @@ function inject(bot) {
                 }
                 case "laser": {
                     bot.aura(false)
+                    bot.clearControlStates()
                     bot.setControlState('jump', true)
                     break;
                 }
                 case "hits": {
                     bot.aura(false)
+                    bot.setControlState('back', bot.entity.position.distanceTo(bot.target.position) <= 6)
                     if (!summonedSouls) {
                         bot.silentUse(bot.config.slayer_config.soul_slot - 1)
                         summonedSouls = true
