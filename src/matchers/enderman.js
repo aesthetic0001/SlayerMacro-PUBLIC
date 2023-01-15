@@ -17,15 +17,18 @@ function Matcher(bot) {
             }
         }
     }
-    this.locate_phase = (boss) => {
-        // for (const entity of Object.values(bot.entities)) {
-        //     if (entity.name === "ArmorStand") {
-        //         console.log(entity.metadata[2])
-        //         if (entity.metadata[2] === `§eSpawned by: §b${bot._client.username}`) {
-        //             return entity.position
-        //         }
-        //     }
-        // }
+    this.locate_phase = () => {
+        const nametag = this.locate_boss_nametag()
+        if (bot.target.vehicle) {
+            return "laser"
+        }
+        for (const entity of Object.values(bot.entities)) {
+            if (nametag.distanceTo(entity.position) >= 3) continue
+            if (entity.name === "ArmorStand") {
+                if (entity.metadata[2].endsWith(`Hits`)) return "hits"
+            }
+        }
+        return "damage"
     }
 
     this.match = (entity) => {
