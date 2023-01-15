@@ -181,28 +181,25 @@ function inject(bot) {
         if (bot.entity.isCollidedHorizontally) stuckTicks++
         else stuckTicks = 0
         if (bot.config.slayer !== "enderman" || stuckTicks === 10) bot.setControlState("jump", bot.entity.isCollidedHorizontally)
-
         if (bot.entity.isCollidedVertically) {
             nextDirection = nextDirection === "left" ? "right" : "left"
         }
         bot.aura(true)
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             bot.setControlState('jump', false)
+            bot.setControlState(nextDirection === "left" ? "right" : "left", false)
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
-            if (bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) < 3.5 && bot.entity.position.distanceTo(bot.target.position) > 0.5) {
+            bot.setControlState(nextDirection, true)
+            if (bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) < 3.5 && bot.entity.position.distanceTo(bot.target.position) > 1) {
                 bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
             }
-            if (bot.entity.position.distanceTo(bot.target.position) <= 0.5) {
-                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
+            if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
                 bot.setControlState("back", false)
                 bot.setControlState('forward', true)
                 bot.setControlState('sprint', true)
             } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
-                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
-                bot.setControlState(nextDirection, true)
                 bot.setControlState('back', true)
             } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
-                bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                 bot.setControlState(nextDirection, true)
                 bot.setControlState('forward', true)
                 bot.setControlState('sprint', true)
