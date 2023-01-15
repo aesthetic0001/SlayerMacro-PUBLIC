@@ -239,25 +239,49 @@ function inject(bot) {
                     break;
                 }
                 case "hits": {
-                    bot.aura(false)
                     bot.setControlState('sneak', false)
-                    if (summonedSouls) {
-                        setTimeout(() => {
-                            bot.setControlState(nextDirection, true)
-                            bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 6)
-                        }, 500)
+                    if (bot.config.slayer_config.soul_slot) {
+                        bot.aura(false)
+                        if (summonedSouls) {
+                            setTimeout(() => {
+                                bot.setControlState(nextDirection, true)
+                                bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 6)
+                            }, 500)
+                        } else {
+                            if (bot.entity.position.distanceTo(bot.target.position) >= 1) {
+                                bot.setControlState('forward', true)
+                                bot.setControlState('sprint', true)
+                            } else {
+                                console.log("Summoning souls!")
+                                bot.silentUse(bot.config.slayer_config.soul_slot - 1)
+                                bot.setControlState('forward', false)
+                                bot.setControlState('sprint', false)
+                                summonedSouls = true
+                            }
+                        }
                     } else {
-                        if (bot.entity.position.distanceTo(bot.target.position) >= 1) {
+                        bot.aura(true)
+                        bot.setControlState('jump', false)
+                        bot.setControlState(nextDirection === "left" ? "right" : "left", false)
+                        bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
+                        bot.setControlState(nextDirection, true)
+                        if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
+                            bot.setControlState("back", false)
+                            bot.setControlState('forward', true)
+                            bot.setControlState('sprint', true)
+                        } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
+                            bot.setControlState('back', true)
+                        } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
+                            bot.setControlState(nextDirection, true)
                             bot.setControlState('forward', true)
                             bot.setControlState('sprint', true)
                         } else {
-                            console.log("Summoning souls!")
-                            bot.silentUse(bot.config.slayer_config.soul_slot - 1)
+                            bot.setControlState("back", false)
                             bot.setControlState('forward', false)
                             bot.setControlState('sprint', false)
-                            summonedSouls = true
                         }
                     }
+                    break;
                 }
             }
         } else {

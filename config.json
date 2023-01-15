@@ -47,7 +47,7 @@
       "main_weapon": 2,
       "main_weapon_click": "left",
       "fot_equivalent_slot": 0,
-      "soul_slot": 4,
+      "soul_slot": 0,
       "fot_equivalent_delay": 500
     }
   },
