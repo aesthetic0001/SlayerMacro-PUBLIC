@@ -75,7 +75,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 return bot.slayer.lobby_state = "await_start"
             }
         }
-        console.log(exception.toString())
+        console.log(exception.stack)
     })
 
     bot.detectionMessages = detectionMessages
