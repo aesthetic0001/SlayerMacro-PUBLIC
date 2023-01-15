@@ -122,6 +122,12 @@ function inject(bot) {
         })
     }
 
+    bot.on('messagestr', (msg) => {
+        if (msg.startsWith("The Seraph")) {
+            summonedSouls = false
+        }
+    })
+
     bot.on('physicsTick', async () => {
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
@@ -185,11 +191,14 @@ function inject(bot) {
         if (bot.entity.isCollidedVertically) {
             nextDirection = nextDirection === "left" ? "right" : "left"
         }
-        bot.aura(true)
+        if (bot.config.slayer !== "enderman" || bot.slayer.slayer_state !== "boss") {
+            bot.aura(true)
+        }
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
             const bossPhase = bot.matcher.locate_phase()
             switch (bossPhase) {
                 case "damage": {
+                    bot.aura(true)
                     bot.setControlState('jump', false)
                     bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                     bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
@@ -215,12 +224,14 @@ function inject(bot) {
                     break;
                 }
                 case "laser": {
+                    bot.aura(false)
                     bot.setControlState('jump', true)
                     break;
                 }
                 case "hits": {
+                    bot.aura(false)
                     if (!summonedSouls) {
-                        bot.silentUse(bot.slayer_config.soul_slot - 1)
+                        bot.silentUse(bot.config.slayer_config.soul_slot - 1)
                         summonedSouls = true
                         break;
                     }

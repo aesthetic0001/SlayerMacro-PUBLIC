@@ -13,6 +13,9 @@ function Matcher(bot) {
     this.locate_boss_nametag = () => {
         return false
     }
+    this.locate_phase = () => {
+        return "damage"
+    }
     this.match = (entity) => {
         const {mobType, dead} = entity
         if ((dead !== undefined && dead) || !mobType || !entity.attributes) return
