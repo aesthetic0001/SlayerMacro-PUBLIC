@@ -9,6 +9,7 @@ const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
 const {GoalBlock, GoalNear} = require('mineflayer-pathfinder').goals
 let nextDirection = "left"
+let summonedSouls = false
 const {
     ProximityHeuristic,
     ConformityHeuristic,
@@ -186,28 +187,44 @@ function inject(bot) {
         }
         bot.aura(true)
         if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
-            console.log(bot.target)
-            bot.setControlState('jump', false)
-            bot.setControlState(nextDirection === "left" ? "right" : "left", false)
-            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
-            bot.setControlState(nextDirection, true)
-            if (bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) < 3.5 && bot.entity.position.distanceTo(bot.target.position) > 1) {
-                bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
-            }
-            if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
-                bot.setControlState("back", false)
-                bot.setControlState('forward', true)
-                bot.setControlState('sprint', true)
-            } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
-                bot.setControlState('back', true)
-            } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
-                bot.setControlState(nextDirection, true)
-                bot.setControlState('forward', true)
-                bot.setControlState('sprint', true)
-            } else {
-                bot.setControlState("back", false)
-                bot.setControlState('forward', false)
-                bot.setControlState('sprint', false)
+            const bossPhase = bot.matcher.locate_phase()
+            switch (bossPhase) {
+                case "damage": {
+                    bot.setControlState('jump', false)
+                    bot.setControlState(nextDirection === "left" ? "right" : "left", false)
+                    bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
+                    bot.setControlState(nextDirection, true)
+                    if (bot.target.isVisible && bot.target.position.distanceTo(bot.entity.position) < 3.5 && bot.entity.position.distanceTo(bot.target.position) > 1) {
+                        bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+                    }
+                    if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
+                        bot.setControlState("back", false)
+                        bot.setControlState('forward', true)
+                        bot.setControlState('sprint', true)
+                    } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
+                        bot.setControlState('back', true)
+                    } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
+                        bot.setControlState(nextDirection, true)
+                        bot.setControlState('forward', true)
+                        bot.setControlState('sprint', true)
+                    } else {
+                        bot.setControlState("back", false)
+                        bot.setControlState('forward', false)
+                        bot.setControlState('sprint', false)
+                    }
+                    break;
+                }
+                case "laser": {
+                    bot.setControlState('jump', true)
+                    break;
+                }
+                case "hits": {
+                    if (!summonedSouls) {
+                        bot.silentUse(bot.slayer_config.soul_slot - 1)
+                        summonedSouls = true
+                        break;
+                    }
+                }
             }
         } else {
             if (mode === "mf-m" || bot.target.isVisible) {
