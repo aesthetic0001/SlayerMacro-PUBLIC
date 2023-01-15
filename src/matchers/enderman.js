@@ -10,6 +10,16 @@ function Matcher(bot) {
     const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
     if (!bot.config.only_kill_own_boss) miniboss[tier - 1].push(boss[tier - 1])
     const killState = [...miniboss[tier - 1], ...spawn]
+    this.locate_boss_nametag = () => {
+        for (const entity of Object.values(bot.entities)) {
+            // §eSpawned by: §busername
+            if (entity.name === "ArmorStand") {
+                if (entity.metadata[2] === `§eSpawned by: §b${bot._client.username}`) {
+                    return entity.position
+                }
+            }
+        }
+    }
     this.match = (entity) => {
         const {mobType, dead} = entity
         if ((dead !== undefined && dead) || !mobType || !entity.attributes) return
@@ -25,16 +35,21 @@ function Matcher(bot) {
         }
     }
     this.nearest = () => {
+        let startPos = bot.entity.position
         const target = {
             cost: Infinity,
             entity: null
+        }
+        if (bot.slayer.slayer_state === "boss") {
+            startPos = this.locate_boss_nametag()
+            if (!startPos) return null
         }
         Object.values(bot.entities).forEach((entity) => {
             if (!this.match(entity)) return
             const {position} = entity
             entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
-            const initialCost = bot.entity.position.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(bot.entity.position.y - position.y) * yAxisMultiplier : 1
+            const initialCost = startPos.distanceTo(position)
+            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
             const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
             const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
             const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
