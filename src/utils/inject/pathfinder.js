@@ -19,7 +19,7 @@ const {
 
 let stuckTicks = 0
 let collisionTicks = 0
-
+let placedOrb = false
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
     const {yAxisDelta, yAxisMultiplier} = weights[bot.config.slayer]
@@ -210,6 +210,7 @@ function inject(bot) {
             const bossPhase = bot.matcher.locate_phase()
             switch (bossPhase) {
                 case "damage": {
+                    placedOrb = false
                     bot.aura(true)
                     bot.setControlState('jump', false)
                     bot.setControlState(nextDirection === "left" ? "right" : "left", false)
@@ -233,6 +234,7 @@ function inject(bot) {
                     break;
                 }
                 case "laser": {
+                    placedOrb = false
                     bot.aura(false)
                     bot.clearControlStates()
                     bot.setControlState('jump', true)
@@ -240,9 +242,14 @@ function inject(bot) {
                 }
                 case "hits": {
                     bot.setControlState('sneak', false)
+                    if (bot.config.slayer_config.orb_slot && !placedOrb && (bot.mana.cur / bot.mana.max) >= 0.55) {
+                        console.log(`Placing orb`)
+                        bot.silentUse(bot.config.slayer_config.orb_slot - 1)
+                        placedOrb = true
+                    }
                     if (bot.config.slayer_config.soul_slot) {
                         bot.aura(false)
-                        if (summonedSouls) {
+                        if (summonedSouls || (bot.mana.cur / bot.mana.max) <= 0.3) {
                             setTimeout(() => {
                                 bot.setControlState(nextDirection, true)
                                 bot.setControlState("back", bot.entity.position.distanceTo(bot.target.position) <= 6)
