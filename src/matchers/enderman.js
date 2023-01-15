@@ -58,17 +58,28 @@ function Matcher(bot) {
         Object.values(bot.entities).forEach((entity) => {
             if (!this.match(entity)) return
             const {position} = entity
-            entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
-            const initialCost = startPos.distanceTo(position)
-            const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
-            const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
-            const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
-            const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
-            if (cost < target.cost) {
-                target.cost = cost
-                target.entity = entity
+            if (bot.slayer.slayer_state === "boss") {
+                const cost = startPos.distanceTo(position)
+                if (cost < target.cost) {
+                    target.cost = cost
+                    target.entity = entity
+                }
+            } else {
+                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
+                const initialCost = startPos.distanceTo(position)
+                const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
+                const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
+                const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
+                const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
+                if (cost < target.cost) {
+                    target.cost = cost
+                    target.entity = entity
+                }
             }
         })
+        if (bot.slayer.slayer_state === "boss") {
+            console.log(startPos, target.entity.position)
+        }
         return target.entity
     }
 }
