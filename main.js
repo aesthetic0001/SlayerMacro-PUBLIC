@@ -166,14 +166,12 @@ x8YIykDT/X5IMYffIwIDAQAB
                 const verified = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
                 bot.authSuccessful = verified
                 if (!verified) {
-                    console.log(`Auth unsuccessful`)
                     return process.exit(0)
                 }
             }, 600000)
         }
         bot.on("physicsTick", () => {
             if (!bot.authSuccessful) {
-                console.log("auth unsuccessful")
                 return process.exit(0)
             }
         })
