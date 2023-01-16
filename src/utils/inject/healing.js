@@ -22,14 +22,12 @@ function inject(bot) {
 
     bot.on('messagestr', (msg, position) => {
         if (position === "game_info") {
-            console.log(msg)
             const match = regex.exec(msg.replaceAll(",", ""))
             if (match) {
                 bot.hp.cur = parseInt(match[1])
                 bot.hp.max = parseInt(match[2])
                 bot.mana.cur = parseInt(match[3])
                 bot.mana.max = parseInt(match[4])
-                console.log(`Health: ${bot.hp.cur}/${bot.hp.max} Mana: ${bot.mana.cur}/${bot.mana.max}`)
             }
         }
     })
