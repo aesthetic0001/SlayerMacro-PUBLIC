@@ -242,10 +242,12 @@ function inject(bot) {
                 }
                 case "hits": {
                     bot.setControlState('sneak', false)
-                    if (bot.config.slayer_config.orb_slot && !placedOrb && (bot.mana.cur / bot.mana.max) >= 0.55) {
-                        console.log(`Placing orb`)
-                        bot.silentUse(bot.config.slayer_config.orb_slot - 1)
-                        placedOrb = true
+                    if (bot.entity.position.distanceTo(bot.target.position) <= 5) {
+                        if (bot.config.slayer_config.orb_slot && !placedOrb && (bot.mana.cur / bot.mana.max) >= 0.55) {
+                            console.log(`Placing orb`)
+                            bot.silentUse(bot.config.slayer_config.orb_slot - 1)
+                            placedOrb = true
+                        }
                     }
                     if (bot.config.slayer_config.soul_slot) {
                         bot.aura(false)
