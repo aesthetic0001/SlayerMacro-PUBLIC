@@ -9,7 +9,7 @@
   "wand_slot": 5,
   "speed_multiplier": 9,
   "debug": {
-    "party_ign": "",
+    "party_ign": "t3rn",
     "rigorous_debug": false
   },
   "aura": {
