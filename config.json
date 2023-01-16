@@ -1,15 +1,15 @@
 {
-  "slayer": "enderman",
-  "tier": 4,
+  "slayer": "zombie",
+  "tier": 5,
   "only_kill_own_boss": true,
   "assume_autoslayer": true,
   "antikb": true,
   "maddox_slot": 7,
   "wither_blade_slot": 1,
   "wand_slot": 5,
-  "speed_multiplier": 11,
+  "speed_multiplier": 9,
   "debug": {
-    "party_ign": "t3rn",
+    "party_ign": "",
     "rigorous_debug": false
   },
   "aura": {
@@ -33,7 +33,7 @@
     },
     "spider": {
       "main_weapon": 1,
-      "main_weapon_click": "right",
+      "main_weapon_click": "left",
       "fot_equivalent_slot": 2,
       "fot_equivalent_delay": 200
     },
@@ -41,7 +41,7 @@
       "main_weapon": 1,
       "main_weapon_click": "left",
       "fot_equivalent_slot": 2,
-      "fot_equivalent_delay": 500
+      "fot_equivalent_delay": 100
     },
     "enderman": {
       "main_weapon": 2,
