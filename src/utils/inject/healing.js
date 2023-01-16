@@ -1,5 +1,5 @@
 const {sleep} = require("../time");
-const regex = /(\d+)\/(\d+). .* (\d+)\/(\d+)✎/g
+const regex = /(\d+)\/(\d+).* (\d+)\/(\d+)✎/g
 
 function inject(bot) {
     bot.lastWand = Date.now()
@@ -22,6 +22,7 @@ function inject(bot) {
 
     bot.on('messagestr', (msg, position) => {
         if (position === "game_info") {
+            console.log(msg)
             const match = regex.exec(msg.replaceAll(",", ""))
             if (match) {
                 bot.hp.cur = parseInt(match[1])
