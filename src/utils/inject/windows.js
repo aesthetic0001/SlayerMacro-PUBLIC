@@ -36,6 +36,9 @@ function inject(bot) {
     }
 
     bot.on('messagestr', async (msg) => {
+        if (msg === "Warped to The End!") {
+            bot.chat('/l')
+        }
         if (msg === "Your unsuccessful quest has been cleared out!" || msg === "Your Slayer Quest has been cancelled!") {
             console.log(`Quest cancelled or cleared`)
             await sleep(2000)
