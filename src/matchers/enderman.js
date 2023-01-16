@@ -20,6 +20,7 @@ function Matcher(bot) {
     }
     this.locate_phase = () => {
         const nametag = this.locate_boss_nametag()
+        if (!nametag) return "damage"
         if (bot.target.vehicle) {
             return "laser"
         }
