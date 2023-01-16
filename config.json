@@ -7,7 +7,7 @@
   "maddox_slot": 7,
   "wither_blade_slot": 1,
   "wand_slot": 5,
-  "speed_multiplier": 9,
+  "speed_multiplier": 13,
   "debug": {
     "party_ign": "t3rn",
     "rigorous_debug": false
