@@ -9,7 +9,7 @@ function inject(bot) {
         max: 0,
         cur: 0
     }
-    bot.health = {
+    bot.hp = {
         max: 0,
         cur: 0
     }
@@ -23,11 +23,12 @@ function inject(bot) {
     bot.on('messagestr', (msg, position) => {
         if (position === "game_info") {
             const match = regex.exec(msg.replaceAll(",", ""))
-            if (match[1]) {
-                bot.health.cur = parseInt(match[1])
-                bot.health.max = parseInt(match[2])
+            if (match) {
+                bot.hp.cur = parseInt(match[1])
+                bot.hp.max = parseInt(match[2])
                 bot.mana.cur = parseInt(match[3])
                 bot.mana.max = parseInt(match[4])
+                console.log(`Health: ${bot.hp.cur}/${bot.hp.max} Mana: ${bot.mana.cur}/${bot.mana.max}`)
             }
         }
     })
@@ -41,7 +42,7 @@ function inject(bot) {
                 }
             }
             if (bot.config.wither_blade_slot) {
-                if (Date.now() - bot.lastImpact >= 6000 && bot.slayer.lobby_state === "await_start" && (bot.health.cur / bot.health.max) <= 0.75) {
+                if (Date.now() - bot.lastImpact >= 6000 && bot.slayer.lobby_state === "await_start" && (bot.hp.cur / bot.hp.max) <= 0.75) {
                     bot.slayer.slayer_state = "autoheal"
                     bot.aura(false)
                     await bot.lookAt(bot.entity.position.offset(0, -1, 0), true)
@@ -53,7 +54,7 @@ function inject(bot) {
                 }
             }
             if (bot.config.wand_slot) {
-                if (Date.now() - bot.lastWand >= 6000 && (bot.health.cur / bot.health.max) <= 0.9) {
+                if (Date.now() - bot.lastWand >= 6000 && (bot.hp.cur / bot.hp.max) <= 0.9) {
                     bot.silentUse(bot.config.wand_slot - 1)
                     bot.lastWand = Date.now()
                 }
