@@ -4,13 +4,13 @@ const weights = {
     },
     zombie: {
         yAxisDelta: 5,
-        yAxisMultiplier: 8,
-        targetNotInViewMultiplier: 10
+        yAxisMultiplier: 3,
+        targetNotInViewMultiplier: 5
     },
     enderman: {
         yAxisDelta: 5,
         yAxisMultiplier: 6,
-        targetNotInViewMultiplier: 12
+        targetNotInViewMultiplier: 5
     },
     wolf: {
         yAxisDelta: 3,
