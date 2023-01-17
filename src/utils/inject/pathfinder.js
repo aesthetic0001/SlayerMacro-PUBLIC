@@ -20,6 +20,7 @@ const {
 let stuckTicks = 0
 let collisionTicks = 0
 let placedOrb = false
+
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
     const {yAxisDelta, yAxisMultiplier} = weights[bot.config.slayer]
@@ -98,13 +99,28 @@ function inject(bot) {
 
     if (bot.config.slayer === "enderman") {
         async function awaitBeacon(beacon) {
-            console.log(`Beacon found, pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
+            if (bot.config.slayer_config.aotv_slot) {
+                if (bot.canSeeBlock(bot.blockAt(beacon))) {
+                    console.log("Beacon in sight - etherwarping")
+                    bot.setControlState("sneak", true)
+                    await bot.lookAt(beacon.offset(0, 0.1, 0), true)
+                    bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
+                    await sleep(100)
+                    const blockat = bot.blockAt(beacon)
+                    if (blockat?.type === 138) {
+                        console.log("Beacon did not get hit by etherwarp. Retrying with pathfinding")
+                    } else {
+                        console.log("Hit beacon!")
+                        return bot.slayer.lobby_state = "await_start"
+                    }
+                }
+            }
+            console.log(`Pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
             await bot.pathfinder.goto(new GoalBlock(beacon.x, beacon.y + 1, beacon.z)).catch((e) => {
                 console.log(e.toString())
                 console.log("Pathing failed, trying again...")
             })
             const blockat = bot.blockAt(beacon)
-            await sleep(150)
             if (blockat?.type === 138) {
                 console.log("Beacon did not get hit. Retrying")
                 await sleep(50)
@@ -114,6 +130,7 @@ function inject(bot) {
                 return bot.slayer.lobby_state = "await_start"
             }
         }
+
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
             if (newBlock?.type === 138) {
@@ -188,8 +205,8 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
-        if (bot.config.slayer === "enderman" && bot.slayer.slayer_state !== "boss") {
-            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5)
+        if (bot.config.slayer === "enderman") {
+            bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5 && Math.abs(bot.entity.position.y - bot.target.position.y) <= 5)
         }
         if (bot.entity.isCollidedHorizontally) stuckTicks++
         else stuckTicks = 0
@@ -214,12 +231,10 @@ function inject(bot) {
                     bot.aura(true)
                     bot.setControlState('jump', false)
                     bot.setControlState(nextDirection === "left" ? "right" : "left", false)
-                    bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
                     bot.setControlState(nextDirection, true)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
-                        bot.setControlState("back", false)
-                        bot.setControlState('forward', true)
-                        bot.setControlState('sprint', true)
+                        bot.setControlState("sneak", false)
+                        bot.setControlState("back", true)
                     } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
                         bot.setControlState('back', true)
                     } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
@@ -241,7 +256,6 @@ function inject(bot) {
                     break;
                 }
                 case "hits": {
-                    bot.setControlState('sneak', false)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 5) {
                         if (bot.config.slayer_config.orb_slot && !placedOrb && (bot.mana.cur / bot.mana.max) >= 0.55) {
                             console.log(`Placing orb`)
@@ -258,8 +272,8 @@ function inject(bot) {
                             }, 500)
                         } else {
                             if (bot.entity.position.distanceTo(bot.target.position) >= 1) {
-                                bot.setControlState('forward', true)
-                                bot.setControlState('sprint', true)
+                                bot.setControlState("sneak", false)
+                                bot.setControlState("back", true)
                             } else {
                                 console.log("Summoning souls!")
                                 bot.silentUse(bot.config.slayer_config.soul_slot - 1)
@@ -272,7 +286,6 @@ function inject(bot) {
                         bot.aura(true)
                         bot.setControlState('jump', false)
                         bot.setControlState(nextDirection === "left" ? "right" : "left", false)
-                        bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 6)
                         bot.setControlState(nextDirection, true)
                         if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
                             bot.setControlState("back", false)
