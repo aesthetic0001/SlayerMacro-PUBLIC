@@ -42,6 +42,7 @@ function Matcher(bot) {
         if (!entity.attributes[`generic.maxHealth`]) return
         switch (bot.slayer.slayer_state) {
             case "kill": {
+                if (entity.position.distanceTo(new Vec3(-587, 12, -309)) <= 30 && Math.abs(entity.position.y - 12) <= 5) return false;
                 return killState.includes(entity.attributes[`generic.maxHealth`].value)
             }
             case "boss": {
@@ -71,7 +72,6 @@ function Matcher(bot) {
                 }
             } else {
                 entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
-                if (entity.position.distanceTo(new Vec3(-587, 12, -309)) < 30 && Math.abs(entity.position.y - new Vec3(-587, 12, -309)) <= 5) return;
                 const initialCost = startPos.distanceTo(position)
                 const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
                 const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
@@ -83,9 +83,6 @@ function Matcher(bot) {
                 }
             }
         })
-        // if (bot.slayer.slayer_state === "boss") {
-        //     console.log(startPos, target.entity.position)
-        // }
         return target.entity
     }
 }

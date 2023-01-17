@@ -47,6 +47,7 @@
       "main_weapon": 2,
       "main_weapon_click": "left",
       "orb_slot": 3,
+      "aotv_slot": 8,
       "soul_slot": 0
     }
   },
