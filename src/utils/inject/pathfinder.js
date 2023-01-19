@@ -98,15 +98,17 @@ function inject(bot) {
     }
 
     if (bot.config.slayer === "enderman") {
-        async function awaitBeacon(beacon) {
-            if (bot.config.slayer_config.aotv_slot) {
+        async function awaitBeacon(beacon, aotv_attempts = 0) {
+            if (bot.config.slayer_config.aotv_slot && aotv_attempts < 3) {
                 if (bot.canSeeBlock(bot.blockAt(beacon))) {
-                    console.log("Beacon in sight - etherwarping")
+                    console.log("Beacon in sight - aotving")
+                    bot.pathfinder.setGoal(null)
                     bot.setControlState("sneak", true)
-                    await bot.lookAt(beacon.offset(0, 0.1, 0), true)
-                    bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
+                    await bot.lookAt(beacon.offset(0, 0, 0), true)
                     await sleep(100)
+                    bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
                     const blockat = bot.blockAt(beacon)
+                    aotv_attempts++
                     if (blockat?.type === 138) {
                         console.log("Beacon did not get hit by etherwarp. Retrying with pathfinding")
                     } else {
@@ -124,7 +126,7 @@ function inject(bot) {
             if (blockat?.type === 138) {
                 console.log("Beacon did not get hit. Retrying")
                 await sleep(50)
-                return awaitBeacon(beacon)
+                return awaitBeacon(beacon, aotv_attempts)
             } else {
                 console.log("Hit beacon!")
                 return bot.slayer.lobby_state = "await_start"
@@ -252,7 +254,21 @@ function inject(bot) {
                     placedOrb = false
                     bot.aura(false)
                     bot.clearControlStates()
-                    bot.setControlState('jump', true)
+                    bot.setControlState('sneak', true)
+                    if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
+                        bot.setControlState("sneak", false)
+                        bot.setControlState("back", true)
+                    } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
+                        bot.setControlState('back', true)
+                    } else if (bot.entity.position.distanceTo(bot.target.position) >= 5) {
+                        bot.setControlState('forward', true)
+                        bot.setControlState('sprint', true)
+                    } else {
+                        bot.setControlState('jump', true)
+                        bot.setControlState("back", false)
+                        bot.setControlState('forward', false)
+                        bot.setControlState('sprint', false)
+                    }
                     break;
                 }
                 case "hits": {
