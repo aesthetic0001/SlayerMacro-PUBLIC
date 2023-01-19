@@ -32,10 +32,6 @@ function inject(bot) {
 
     function getSlayerState() {
         let scoreboard = ""
-        if (bot.matcher.locate_boss_nametag()) {
-            bot.slayer.slayer_state = "boss"
-            return true
-        }
         for (const key of Object.keys(bot.scoreboard['1'].itemsMap)) {
             const itemMap = bot.scoreboard['1'].itemsMap[key]
             scoreboard = scoreboard + itemMap.displayName.toString().replace(/[^\x00-\x7F]/g, "").trim() + " "

@@ -8,9 +8,9 @@ const weights = {
         targetNotInViewMultiplier: 5
     },
     enderman: {
-        yAxisDelta: 4,
-        yAxisMultiplier: 2,
-        targetNotInViewMultiplier: 5
+        yAxisDelta: 5,
+        yAxisMultiplier: 3,
+        targetNotInViewMultiplier: 7
     },
     wolf: {
         yAxisDelta: 3,
