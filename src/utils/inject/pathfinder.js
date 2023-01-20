@@ -104,10 +104,11 @@ function inject(bot) {
                     console.log("Beacon in sight - aotving")
                     bot.pathfinder.setGoal(null)
                     bot.setControlState("sneak", true)
-                    await bot.lookAt(beacon.offset(0, 0, 0), true)
+                    await bot.lookAt(beacon, true)
                     await sleep(100)
                     bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
                     const blockat = bot.blockAt(beacon)
+                    await sleep(100)
                     aotv_attempts++
                     if (blockat?.type === 138) {
                         console.log("Beacon did not get hit by etherwarp. Retrying with pathfinding")
