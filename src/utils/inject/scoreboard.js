@@ -32,6 +32,10 @@ function inject(bot) {
     })
 
     function getSlayerState() {
+        if (bot.matcher.locate_boss_nametag()) {
+            bot.slayer.slayer_state = "boss"
+            return true
+        }
         let scoreboard = ""
         for (const key of Object.keys(bot.scoreboard['1'].itemsMap)) {
             const itemMap = bot.scoreboard['1'].itemsMap[key]
