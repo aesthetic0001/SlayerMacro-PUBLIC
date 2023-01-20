@@ -205,6 +205,22 @@ x8YIykDT/X5IMYffIwIDAQAB
         }
     })
 
+    bot.pickingUp = false
+
+    bot.on("itemDrop", async (item) => {
+        // pickup boss drops
+        if (bot.slayer.slayer_state === "await_pickup") {
+            if (item.position.distanceTo(bot.entity.position) < 5) {
+                if (bot.pickingUp) return;
+                bot.pickingUp = true
+                console.log(`Picking up dropped ${item.name}`)
+                await bot.pathfinder.goto(new GoalNear(item.position.x, item.position.y, item.position.z, 3))
+                await sleep(1000)
+                bot.pickingUp = false
+            }
+        }
+    })
+
     bot.on('physicsTick', async () => {
         bot.entity.effects['1'] = {}
         bot.entity.effects['1'].amplifier = speed_multiplier
