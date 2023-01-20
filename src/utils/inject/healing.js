@@ -41,7 +41,7 @@ function inject(bot) {
                 }
             }
             if (bot.config.wither_blade_slot) {
-                if (Date.now() - bot.lastImpact >= 5500 && bot.slayer.lobby_state === "await_start" && (bot.hp.cur / bot.hp.max) <= 0.9) {
+                if (Date.now() - bot.lastImpact >= 5500 && (bot.hp.cur / bot.hp.max) <= 0.9) {
                     bot.slayer.slayer_state = "autoheal"
                     bot.aura(false)
                     await bot.lookAt(bot.entity.position.offset(0, -1, 0), true)
