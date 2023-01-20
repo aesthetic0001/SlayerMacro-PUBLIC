@@ -32,21 +32,19 @@ function inject(bot) {
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
 
+    const mcData = require('minecraft-data')("1.8.9")
+    bot.loadPlugin(pathfinder)
+    bot.defaultMove = new Movements(bot, mcData)
+    bot.defaultMove.canDig = false
+    bot.defaultMove.parkour = false
+    bot.defaultMove.allowParkour = false
+    bot.defaultMove.scafoldingBlocks = []
+    bot.defaultMove.allowFreeMotion = true
+    bot.pathfinder.thinkTimeout = 5000
+    bot.pathfinder.tickTimeout = 40
+    bot.pathfinder.setMovements(bot.defaultMove)
+
     switch (mode) {
-        case "mf-p": {
-            const mcData = require('minecraft-data')("1.8.9")
-            bot.loadPlugin(pathfinder)
-            bot.defaultMove = new Movements(bot, mcData)
-            bot.defaultMove.canDig = false
-            bot.defaultMove.parkour = false
-            bot.defaultMove.allowParkour = false
-            bot.defaultMove.scafoldingBlocks = []
-            bot.defaultMove.allowFreeMotion = true
-            bot.pathfinder.thinkTimeout = 5000
-            bot.pathfinder.tickTimeout = 40
-            bot.pathfinder.setMovements(bot.defaultMove)
-            break;
-        }
         case "mf-m": {
             const plugin = movement.getPlugin(
                 new ProximityHeuristic(1),

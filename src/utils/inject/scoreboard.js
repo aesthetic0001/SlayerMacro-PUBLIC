@@ -1,5 +1,6 @@
 const {sleep} = require("../time");
 let inactiveTicks = 0
+
 function inject(bot) {
     bot.handlingMaddox = false
     bot.on('physicsTick', async () => {
@@ -57,9 +58,12 @@ function inject(bot) {
             bot.slayer.slayer_state = "boss"
         } else if (scoreboard.includes("Slayer Quest")) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
+            bot.slayer.slayer_state = "await_pickup"
+            // timeout for pickup
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
-            }, 2500)
+                bot.pickingUp = false
+            }, 5000)
         } else {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
