@@ -213,7 +213,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.pickingUp = false
 
     bot.once('playerCollect', (collector, collected) => {
-        if (collector.username === bot.username) {
+        if (collector.username === bot.username && bot.pickingUp) {
             bot.pickingUp = false
             bot.slayer.slayer_state = "kill"
         }
