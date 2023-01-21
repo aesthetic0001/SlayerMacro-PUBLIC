@@ -64,17 +64,6 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
-        // if (exception.toString().includes("No path to the goal!") && bot.slayer.lobby_state === "beacon") {
-        //     await sleep(200)
-        //     const blockat = bot.blockAt(bot.slayer.beacon_position)
-        //     if (blockat?.type === 138) {
-        //         console.log("Beacon pathfind failed. Retrying")
-        //         return await bot.pathfinder.setGoal(new GoalBlock(bot.slayer.beacon_position.x, bot.slayer.beacon_position.y + 1, bot.slayer.beacon_position.z))
-        //     } else {
-        //         console.log("Hit beacon!")
-        //         return bot.slayer.lobby_state = "await_start"
-        //     }
-        // }
         console.log(exception.stack)
     })
 
@@ -85,7 +74,8 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.slayer = {
         lobby_state: "not_in_skyblock",
         slayer_state: "kill",
-        last_slayer_complete: Date.now()
+        last_slayer_complete: Date.now(),
+        last_boss: Date.now()
     }
 
     bot.authSuccessful = false
@@ -196,6 +186,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
             bot.slayer.lobby_state = "await_pickup"
+            bot.pickingUp = true
             bot.emit("slayer_complete")
             setTimeout(() => {
                 bot.slayer.lobby_state = "await_start"
@@ -206,7 +197,6 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
             await sleep(2500)
-            bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.lobby_state = "await_warp_back"
         }
     })
@@ -224,7 +214,6 @@ x8YIykDT/X5IMYffIwIDAQAB
         // pickup boss drops
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
-            bot.pickingUp = true
             console.log(`Picking up drops`)
             await bot.pathfinder.goto(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 2))
         }

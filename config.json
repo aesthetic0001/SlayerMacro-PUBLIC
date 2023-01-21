@@ -10,10 +10,10 @@
   "speed_multiplier": 11,
   "carrier_mode": {
     "enabled": false,
-    "carry_ign": "T3rn"
+    "carry_ign": "ForrealLava"
   },
   "debug": {
-    "party_ign": "t3rn",
+    "party_ign": "ForrealLava",
     "rigorous_debug": false
   },
   "aura": {

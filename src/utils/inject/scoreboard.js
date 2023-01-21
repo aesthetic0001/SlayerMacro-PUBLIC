@@ -7,12 +7,6 @@ function inject(bot) {
         if (bot.config.debug.rigorous_debug) {
             console.log(`[DEBUG]: LOBBY STATE: ${bot.slayer.lobby_state} . SLAYER STATE: ${bot.slayer.slayer_state}`)
         }
-        if (((Date.now() - bot.slayer.last_slayer_complete) / 1000) >= 360) {
-            console.log(`It has been quite a while since the last slayer boss was spawned and killed! Restarting.`)
-            bot.slayer.last_slayer_complete = Date.now()
-            bot.slayer.slayer_state = "await_further_action"
-            bot.emit("restart")
-        }
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
             if (!slayerQuestActive && !bot.handlingMaddox && bot.slayer.lobby_state === "await_start") {
