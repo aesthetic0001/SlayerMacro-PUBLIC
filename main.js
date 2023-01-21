@@ -211,12 +211,13 @@ x8YIykDT/X5IMYffIwIDAQAB
         // pickup boss drops
         if (bot.slayer.slayer_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
-            if (item.position.distanceTo(bot.lastTargetPosition) <= 5) {
+            console.log(item.position, item.position.distanceTo(bot.lastTargetPosition))
+            if (item.position.distanceTo(bot.lastTargetPosition) <= 8) {
                 if (bot.pickingUp) return;
                 bot.pickingUp = true
                 console.log(`Picking up dropped item`)
                 await bot.pathfinder.goto(new GoalNear(item.position.x, item.position.y, item.position.z, 3))
-                await sleep(1000)
+                await sleep(500)
                 bot.pickingUp = false
                 bot.slayer.slayer_state = "kill"
             }

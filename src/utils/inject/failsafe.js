@@ -3,7 +3,7 @@ const {sleep} = require("../time");
 function inject(bot) {
     let stuckTicks = 0
     bot.on('physicsTick', async () => {
-        if (bot.slayer.slayer_state === "boss" && !bot.target) {
+        if (bot.slayer.slayer_state === "boss" && !bot.target && !bot.config.carrier_mode.enabled) {
             stuckTicks++
         } else {
             stuckTicks = 0

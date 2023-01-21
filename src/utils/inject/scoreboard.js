@@ -32,6 +32,10 @@ function inject(bot) {
     })
 
     function getSlayerState() {
+        if (bot.config.carrier_mode.enabled) {
+            bot.slayer.slayer_state = "boss"
+            return true
+        }
         if (bot.matcher.locate_boss_nametag()) {
             bot.slayer.slayer_state = "boss"
             return true
