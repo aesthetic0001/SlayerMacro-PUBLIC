@@ -97,8 +97,7 @@ function inject(bot) {
                     aotv_attempts++
                     aotving = false
                     if (blockat?.type === 138) {
-                        console.log("Beacon did not get hit by etherwarp. Retrying with pathfinding")
-                        return await bot.awaitBeacon()
+                        console.log("Beacon did not get hit by etherwarp")
                     } else {
                         console.log("Hit beacon!")
                         return bot.slayer.lobby_state = "await_start"
@@ -155,7 +154,7 @@ function inject(bot) {
                 bot.aura(false)
                 bot.clearControlStates()
                 bot.pathfinder.setGoal(null)
-                await awaitBeacon(newBlock.position)
+                await bot.awaitBeacon(newBlock.position)
             }
         })
     }
@@ -251,7 +250,7 @@ function inject(bot) {
         if (bot.config.slayer !== "enderman" || bot.slayer.slayer_state !== "boss") {
             bot.aura(true)
         }
-        if (bot.slayer.slayer_state === "boss" && bot.target.isVisible) {
+        if (bot.slayer.slayer_state === "boss" && (bot.target.isVisible || bot.entity.position.distanceTo(bot.target.position) <= 10)) {
             const bossPhase = bot.matcher.locate_phase()
             switch (bossPhase) {
                 case "damage": {
