@@ -66,12 +66,8 @@ function inject(bot) {
             bot.slayer.slayer_state = "boss"
         } else if (scoreboard.includes("Slayer Quest")) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
-            bot.slayer.slayer_state = "await_pickup"
             // timeout for pickup
-            setTimeout(() => {
-                bot.slayer.slayer_state = "kill"
-                bot.pickingUp = false
-            }, 2500)
+            bot.slayer.slayer_state = "kill"
         } else {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
