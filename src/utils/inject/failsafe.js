@@ -4,8 +4,10 @@ function inject(bot) {
         if (bot.slayer.slayer_state === "boss" && !bot.target && !bot.config.carrier_mode.enabled) {
             bossBugTicks++
         } else {
-            bot.slayer.last_boss = Date.now()
             bossBugTicks = 0
+        }
+        if (bot.slayer.slayer_state === "boss" && bot.target) {
+            bot.slayer.last_boss = Date.now()
         }
         if (bossBugTicks >= 50) {
             bot.slayer.lobby_state = "self_fixing"
