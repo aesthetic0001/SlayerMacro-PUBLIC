@@ -42,7 +42,7 @@ function Matcher(bot) {
         if (!entity.attributes[`generic.maxHealth`]) return
         switch (bot.slayer.slayer_state) {
             case "kill": {
-                if (entity.position.distanceTo(new Vec3(-587, 12, -309)) <= 30 && Math.abs(entity.position.y - 12) <= 3) return false;
+                if (entity.position.distanceTo(new Vec3(-587, 12, -309)) <= 20 && Math.abs(entity.position.y - 12) <= 5) return false;
                 return killState.includes(entity.attributes[`generic.maxHealth`].value)
             }
             case "boss": {
