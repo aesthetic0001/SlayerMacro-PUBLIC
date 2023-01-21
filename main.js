@@ -196,6 +196,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
             bot.slayer.lobby_state = "await_pickup"
+            bot.emit("slayer_complete")
             setTimeout(() => {
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
@@ -212,24 +213,20 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.pickingUp = false
 
-    bot.once('playerCollect', (collector, collected) => {
+    bot.once('playerCollect', (collector) => {
         if (collector.username === bot.username && bot.pickingUp) {
             bot.pickingUp = false
             bot.slayer.slayer_state = "kill"
         }
     })
 
-    bot.on("itemDrop", async (item) => {
+    bot.on("slayer_complete", async () => {
         // pickup boss drops
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
-            // console.log(entity)
-            if (item.position.distanceTo(bot.lastTargetPosition) <= 8) {
-                if (bot.pickingUp) return;
-                bot.pickingUp = true
-                console.log(`Picking up dropped item`)
-                await bot.pathfinder.goto(new GoalNear(item.position.x, item.position.y, item.position.z, 3))
-            }
+            bot.pickingUp = true
+            console.log(`Picking up drops`)
+            await bot.pathfinder.goto(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 2))
         }
     })
 
