@@ -1,12 +1,13 @@
 function inject(bot) {
-    let stuckTicks = 0
+    let bossBugTicks = 0
     bot.on('physicsTick', async () => {
         if (bot.slayer.slayer_state === "boss" && !bot.target && !bot.config.carrier_mode.enabled) {
-            stuckTicks++
+            bossBugTicks++
         } else {
-            stuckTicks = 0
+            bot.slayer.last_boss = Date.now()
+            bossBugTicks = 0
         }
-        if (stuckTicks >= 100) {
+        if (bossBugTicks >= 50) {
             bot.slayer.lobby_state = "self_fixing"
             bot.slayer.slayer_state = "await_further_action"
             bot.handlingMaddox = true
@@ -14,6 +15,12 @@ function inject(bot) {
             bot.silentUse(bot.config.maddox_slot - 1)
         }
     })
+    if ((Date.now() - bot.slayer.last_boss) / 1000 > 120) {
+        console.log(`Bot seems to be idle. Restarting...`)
+        bot.slayer.last_slayer_complete = Date.now()
+        bot.slayer.slayer_state = "await_further_action"
+        bot.emit("restart")
+    }
 }
 
 module.exports = {
