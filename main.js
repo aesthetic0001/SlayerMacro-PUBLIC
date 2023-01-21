@@ -210,7 +210,8 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on("itemDrop", async (item) => {
         // pickup boss drops
         if (bot.slayer.slayer_state === "await_pickup") {
-            if (item.position.distanceTo(bot.entity.position) <= 5) {
+            if (!bot.lastTargetPosition) return
+            if (item.position.distanceTo(bot.lastTargetPosition) <= 5) {
                 if (bot.pickingUp) return;
                 bot.pickingUp = true
                 console.log(`Picking up dropped item`)
