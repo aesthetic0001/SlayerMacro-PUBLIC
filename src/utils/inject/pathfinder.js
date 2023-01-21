@@ -77,6 +77,37 @@ function inject(bot) {
         return closest.position
     }
 
+    let aotv_attempts = 0
+    let aotving = false
+
+    bot.on("physicsTick", async () => {
+        if (aotving) return
+        if (bot.slayer.lobby_state === "beacon" && bot.slayer.beacon_position && aotv_attempts < 5) {
+            if (bot.config.slayer_config.aotv_slot) {
+                if (bot.canSeeBlock(bot.blockAt(bot.slayer.beacon_position))) {
+                    aotving = true
+                    console.log("Beacon in sight - aotving")
+                    bot.pathfinder.setGoal(null)
+                    bot.setControlState("sneak", true)
+                    await bot.lookAt(bot.slayer.beacon_position, true)
+                    await sleep(100)
+                    bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
+                    const blockat = bot.blockAt(bot.slayer.beacon_position)
+                    await sleep(100)
+                    aotv_attempts++
+                    aotving = false
+                    if (blockat?.type === 138) {
+                        console.log("Beacon did not get hit by etherwarp. Retrying with pathfinding")
+                        return await bot.awaitBeacon()
+                    } else {
+                        console.log("Hit beacon!")
+                        return bot.slayer.lobby_state = "await_start"
+                    }
+                }
+            }
+        }
+    })
+
     bot.pathfinding.goToResort = async (blacklist = []) => {
         console.log("resort")
         if (!bot.pathfinding.pathing) return console.log(`Attempted to path when I'm already pathing!`)
@@ -96,36 +127,18 @@ function inject(bot) {
     }
 
     if (bot.config.slayer === "enderman") {
-        async function awaitBeacon(beacon, aotv_attempts = 0) {
-            if (bot.config.slayer_config.aotv_slot && aotv_attempts < 3) {
-                if (bot.canSeeBlock(bot.blockAt(beacon))) {
-                    console.log("Beacon in sight - aotving")
-                    bot.pathfinder.setGoal(null)
-                    bot.setControlState("sneak", true)
-                    await bot.lookAt(beacon, true)
-                    await sleep(100)
-                    bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
-                    const blockat = bot.blockAt(beacon)
-                    await sleep(100)
-                    aotv_attempts++
-                    if (blockat?.type === 138) {
-                        console.log("Beacon did not get hit by etherwarp. Retrying with pathfinding")
-                    } else {
-                        console.log("Hit beacon!")
-                        return bot.slayer.lobby_state = "await_start"
-                    }
-                }
-            }
+        bot.awaitBeacon = async (beacon) => {
             console.log(`Pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
-            await bot.pathfinder.goto(new GoalBlock(beacon.x, beacon.y + 1, beacon.z)).catch((e) => {
+            await bot.pathfinder.goto(new GoalBlock(beacon.x, beacon.y + 1, beacon.z)).catch(async (e) => {
                 console.log(e.toString())
                 console.log("Pathing failed, trying again...")
             })
+            await sleep(50)
             const blockat = bot.blockAt(beacon)
             if (blockat?.type === 138) {
                 console.log("Beacon did not get hit. Retrying")
                 await sleep(50)
-                return awaitBeacon(beacon, aotv_attempts)
+                return bot.awaitBeacon(beacon)
             } else {
                 console.log("Hit beacon!")
                 return bot.slayer.lobby_state = "await_start"
@@ -137,6 +150,7 @@ function inject(bot) {
             if (newBlock?.type === 138) {
                 if (newBlock.position.distanceTo(bot.entity.position) > 20) return
                 bot.slayer.lobby_state = "beacon"
+                aotv_attempts = 0
                 bot.slayer.beacon_position = newBlock.position
                 bot.aura(false)
                 bot.clearControlStates()
@@ -151,6 +165,8 @@ function inject(bot) {
             summonedSouls = false
         }
     })
+
+    bot.lastTargetPosition = null
 
     bot.on('physicsTick', async () => {
         if (bot.entity.onGround) {
@@ -170,6 +186,14 @@ function inject(bot) {
             bot.clearControlStates()
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             return bot.pathfinding.pathing = false
+        }
+
+        if (bot.slayer.slayer_state === "boss" && !bot.target) {
+            bot.clearControlStates()
+            bot.pathfinding.pathing = false
+            bot.target = null
+            bot.pathfinder.setGoal(null)
+            return
         }
 
         if (!bot.target) {
@@ -193,7 +217,7 @@ function inject(bot) {
             switch (mode) {
                 case "mf-p": {
                     const {x, y, z} = bot.target.position
-                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 2))
+                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
                     break;
                 }
                 case "mf-m": {
@@ -205,6 +229,9 @@ function inject(bot) {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+        }
+        if (bot.slayer.slayer_state === "boss") {
+            bot.lastTargetPosition = bot.target.position
         }
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5 && Math.abs(bot.entity.position.y - bot.target.position.y) <= 5)

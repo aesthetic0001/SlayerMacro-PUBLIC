@@ -67,7 +67,7 @@ function inject(bot) {
             setTimeout(() => {
                 bot.slayer.slayer_state = "kill"
                 bot.pickingUp = false
-            }, 5000)
+            }, 2500)
         } else {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
