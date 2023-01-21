@@ -7,7 +7,7 @@ const movement = require("mineflayer-movement")
 const {sleep} = require("../time");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
-const {GoalBlock, GoalNear} = require('mineflayer-pathfinder').goals
+const {GoalBlock, GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
 let nextDirection = "left"
 let summonedSouls = false
 const {
@@ -181,18 +181,20 @@ function inject(bot) {
         }
         bot.target = bot.matcher.nearest()
         if (!bot.target && bot.slayer.slayer_state === "boss") {
+            if (bot.config.carrier_mode.enabled) {
+                const toBeCarried = bot.nearestEntity((entity) => {
+                    if (entity.username.toLowerCase() === bot.config.carrier_mode.carry_ign) {
+                        return true
+                    }
+                    return true
+                })
+                if (!toBeCarried) return
+                return bot.pathfinding.setGoal(new GoalFollow(toBeCarried, 1))
+            }
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] AWAITING BOSS SPAWN`)
             bot.clearControlStates()
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             return bot.pathfinding.pathing = false
-        }
-
-        if (bot.slayer.slayer_state === "boss" && !bot.target) {
-            bot.clearControlStates()
-            bot.pathfinding.pathing = false
-            bot.target = null
-            bot.pathfinder.setGoal(null)
-            return
         }
 
         if (!bot.target) {

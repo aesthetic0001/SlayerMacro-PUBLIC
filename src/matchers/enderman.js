@@ -15,7 +15,7 @@ function Matcher(bot) {
         for (const entity of Object.values(bot.entities)) {
             if (entity.name === "ArmorStand") {
                 if (!entity.metadata[2]) continue
-                if (entity.metadata[2].startsWith(`§eSpawned by:`) && entity.metadata[2].endsWith(bot._client.username)) return entity.position
+                if (entity.metadata[2].startsWith(`§eSpawned by:`) && entity.metadata[2].endsWith(bot.config.carrier_mode.enabled ? bot.config.carrier_mode.carry_ign : bot._client.username)) return entity.position
             }
         }
     }
