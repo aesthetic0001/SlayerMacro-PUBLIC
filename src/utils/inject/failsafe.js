@@ -1,5 +1,3 @@
-const {sleep} = require("../time");
-
 function inject(bot) {
     let stuckTicks = 0
     bot.on('physicsTick', async () => {

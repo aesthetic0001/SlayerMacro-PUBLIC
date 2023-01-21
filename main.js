@@ -195,6 +195,11 @@ x8YIykDT/X5IMYffIwIDAQAB
             console.log(`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}s to complete this boss`)
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
+            bot.slayer.lobby_state = "await_pickup"
+            setTimeout(() => {
+                bot.slayer.lobby_state = "await_start"
+                bot.pickingUp = false
+            }, 5000)
         }
         if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
             bot.slayer.last_slayer_complete = Date.now()
@@ -207,19 +212,23 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.pickingUp = false
 
+    bot.once('playerCollect', (collector, collected) => {
+        if (collector.username === bot.username) {
+            bot.pickingUp = false
+            bot.slayer.slayer_state = "kill"
+        }
+    })
+
     bot.on("itemDrop", async (item) => {
         // pickup boss drops
-        if (bot.slayer.slayer_state === "await_pickup") {
+        if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
-            console.log(item.position, item.position.distanceTo(bot.lastTargetPosition))
+            // console.log(entity)
             if (item.position.distanceTo(bot.lastTargetPosition) <= 8) {
                 if (bot.pickingUp) return;
                 bot.pickingUp = true
                 console.log(`Picking up dropped item`)
                 await bot.pathfinder.goto(new GoalNear(item.position.x, item.position.y, item.position.z, 3))
-                await sleep(500)
-                bot.pickingUp = false
-                bot.slayer.slayer_state = "kill"
             }
         }
     })
