@@ -59,11 +59,15 @@ function inject(bot) {
         }
     })
 
-    bot.on('windowOpen', (window) => {
+    bot.on('windowOpen', async (window) => {
         if (!window) return
         const windowTitle = JSON.parse(window.title).translate
         console.log(`> Window opened: ${windowTitle}`)
         bot.actionId = 0
+        if (windowTitle.startsWith("Bazaar")) {
+            bot.click(47)
+            return
+        }
         // windowLocations
         switch (windowTitle) {
             case "Slayer": {
@@ -87,6 +91,14 @@ function inject(bot) {
             }
             case "Confirm": {
                 bot.click(11)
+                break;
+            }
+            case "Are you sure?": {
+                bot.click(11)
+                await sleep(2000)
+                bot.closeWindow(window)
+                await sleep(2000)
+                bot.slayer.lobby_state = "await_start"
                 break;
             }
             default: {
