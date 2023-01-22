@@ -6,7 +6,7 @@
   "antikb": true,
   "maddox_slot": 7,
   "wither_blade_slot": 1,
-  "wand_slot": 5,
+  "wand_slot": 6,
   "speed_multiplier": 11,
   "carrier_mode": {
     "enabled": false,
@@ -50,7 +50,7 @@
     "enderman": {
       "main_weapon": 2,
       "main_weapon_click": "left",
-      "orb_slot": 3,
+      "orb_slot": 5,
       "aotv_slot": 8,
       "soul_slot": 0
     }
