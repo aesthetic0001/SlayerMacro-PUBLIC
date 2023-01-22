@@ -203,6 +203,15 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.pickingUp = false
 
+    bot.on('end', async () => {
+        console.log(`Bot disconnected`)
+        bot.end()
+        bot.removeAllListeners()
+        bot._client.removeAllListeners()
+        await sleep(5000)
+        main()
+    })
+
     bot.once('playerCollect', (collector) => {
         if (collector.username === bot.username && bot.pickingUp) {
             bot.pickingUp = false
