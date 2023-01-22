@@ -9,6 +9,12 @@ function inject(bot) {
         if (bot.slayer.slayer_state === "boss" && bot.target) {
             bot.slayer.last_boss = Date.now()
         }
+        if ((Date.now() - bot.slayer.last_boss) / 1000 > 120) {
+            console.log(`Bot seems to be idle. Restarting...`)
+            bot.slayer.last_slayer_complete = Date.now()
+            bot.slayer.slayer_state = "await_further_action"
+            bot.emit("restart")
+        }
         if (bossBugTicks >= 50) {
             bot.slayer.lobby_state = "self_fixing"
             bot.slayer.slayer_state = "await_further_action"
@@ -17,12 +23,6 @@ function inject(bot) {
             bot.silentUse(bot.config.maddox_slot - 1)
         }
     })
-    if ((Date.now() - bot.slayer.last_boss) / 1000 > 120) {
-        console.log(`Bot seems to be idle. Restarting...`)
-        bot.slayer.last_slayer_complete = Date.now()
-        bot.slayer.slayer_state = "await_further_action"
-        bot.emit("restart")
-    }
 }
 
 module.exports = {
