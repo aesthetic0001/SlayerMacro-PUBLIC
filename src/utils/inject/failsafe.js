@@ -9,6 +9,8 @@ function inject(bot) {
                 bot.slayer.last_slayer_complete = Date.now()
                 bot.slayer.slayer_state = "await_further_action"
                 bot.emit("restart")
+                clearInterval(deadInterval)
+                deadInterval = null
             }
         }, 5000)
     }
