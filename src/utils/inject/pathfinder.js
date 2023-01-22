@@ -299,13 +299,6 @@ function inject(bot) {
                     break;
                 }
                 case "hits": {
-                    if (bot.entity.position.distanceTo(bot.target.position) <= 5) {
-                        if (bot.config.slayer_config.orb_slot && !placedOrb && (bot.mana.cur / bot.mana.max) >= 0.55) {
-                            console.log(`Placing orb`)
-                            bot.silentUse(bot.config.slayer_config.orb_slot - 1)
-                            placedOrb = true
-                        }
-                    }
                     if (bot.config.slayer_config.soul_slot) {
                         bot.aura(false)
                         if (summonedSouls || (bot.mana.cur / bot.mana.max) <= 0.3) {
