@@ -40,11 +40,13 @@ function inject(bot) {
                     bot.silentUse(bot.config.slayer_config.main_weapon - 1)
                     bot.lastAtomSplit = Date.now()
                 }
-                if (bot.entity.position.distanceTo(bot.target.position) <= 5) {
-                    if (bot.config.slayer_config.orb_slot && Date.now() - bot.lastOrb > 60000 && (bot.mana.cur / bot.mana.max) >= 0.55) {
-                        console.log(`Placing orb`)
-                        bot.silentUse(bot.config.slayer_config.orb_slot - 1)
-                        bot.lastOrb = Date.now()
+                if (bot.target) {
+                    if (bot.entity.position.distanceTo(bot.target.position) <= 5) {
+                        if (bot.config.slayer_config.orb_slot && Date.now() - bot.lastOrb >= 60000 && (bot.mana.cur / bot.mana.max) >= 0.55) {
+                            console.log(`Placing orb`)
+                            bot.silentUse(bot.config.slayer_config.orb_slot - 1)
+                            bot.lastOrb = Date.now()
+                        }
                     }
                 }
             }
