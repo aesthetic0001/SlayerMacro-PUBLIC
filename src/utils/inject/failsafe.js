@@ -1,5 +1,17 @@
+let deadInterval
+
 function inject(bot) {
     let bossBugTicks = 0
+    if (!deadInterval) {
+        deadInterval = setInterval(() => {
+            if (((Date.now() - bot.slayer.last_boss) / 1000 > 180) || ((Date.now() - bot.slayer.last_slayer_complete) / 1000 > 240)) {
+                console.log(`Bot seems to be idle. Restarting...`)
+                bot.slayer.last_slayer_complete = Date.now()
+                bot.slayer.slayer_state = "await_further_action"
+                bot.emit("restart")
+            }
+        }, 5000)
+    }
     bot.on('physicsTick', async () => {
         if (bot.slayer.slayer_state === "boss" && !bot.target && !bot.config.carrier_mode.enabled) {
             bossBugTicks++
@@ -8,12 +20,6 @@ function inject(bot) {
         }
         if (bot.slayer.slayer_state === "boss" && bot.target) {
             bot.slayer.last_boss = Date.now()
-        }
-        if (((Date.now() - bot.slayer.last_boss) / 1000 > 180) || ((Date.now() - bot.slayer.last_slayer_complete)  / 1000 > 240)) {
-            console.log(`Bot seems to be idle. Restarting...`)
-            bot.slayer.last_slayer_complete = Date.now()
-            bot.slayer.slayer_state = "await_further_action"
-            bot.emit("restart")
         }
         if (bossBugTicks >= 100) {
             bot.slayer.lobby_state = "self_fixing"
