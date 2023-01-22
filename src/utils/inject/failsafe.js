@@ -12,7 +12,7 @@ function inject(bot) {
                 clearInterval(deadInterval)
                 deadInterval = null
             }
-        }, 5000)
+        }, 1000)
     }
     bot.on('physicsTick', async () => {
         if (bot.slayer.slayer_state === "boss" && !bot.target && !bot.config.carrier_mode.enabled) {
