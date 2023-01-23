@@ -191,7 +191,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             setTimeout(() => {
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
-            }, 2000)
+            },  3500)
         }
         if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
             bot.slayer.last_slayer_complete = Date.now()
