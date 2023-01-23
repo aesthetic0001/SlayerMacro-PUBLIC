@@ -8,6 +8,7 @@
   "wither_blade_slot": 1,
   "wand_slot": 6,
   "speed_multiplier": 11,
+  "webhook_url": "",
   "carrier_mode": {
     "enabled": false,
     "carry_ign": "ForrealLava"
