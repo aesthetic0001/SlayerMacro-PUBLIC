@@ -6,6 +6,7 @@ function inject(bot) {
         deadInterval = setInterval(() => {
             if (((Date.now() - bot.slayer.last_boss) / 1000 > 180) || ((Date.now() - bot.slayer.last_slayer_complete) / 1000 > 240)) {
                 console.log(`Bot seems to be idle. Restarting...`)
+                bot.webhook.send(`Bot Idle`, `The bot seems to be idle. Restarting...`, "", "#e8ca1d")
                 bot.slayer.last_slayer_complete = Date.now()
                 bot.slayer.slayer_state = "await_further_action"
                 bot.emit("restart")

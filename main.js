@@ -185,6 +185,7 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.on('messagestr', async (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
+            bot.webhook.send(`Boss Complete`, `The boss has been spawned and killed in \`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}\`s`, "", "#38e1c6")
             console.log(`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}s to complete this boss`)
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"

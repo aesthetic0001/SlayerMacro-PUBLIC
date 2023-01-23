@@ -1,5 +1,6 @@
 const {sleep} = require("../time");
 const regex = /^(?:\[.*?] )?([^:]{1,16}): (.*)/
+const rng_drop_message = /(VERY RARE|CRAZY RARE|INSANE) DROP! (.*)/
 
 function inject(bot) {
     const {chat_monitor} = bot.detectionMessages
@@ -33,7 +34,13 @@ function inject(bot) {
         return words.length * responseRate
     }
 
+    bot.addChatPattern('rng_drop', rng_drop_message, {parse: true})
     bot.addChatPattern('player_message', regex, {parse: true})
+    bot.on("chat:rng_drop", (match) => {
+        const level = match[0][0]
+        const item = match[0][1]
+        bot.webhook.send(`**${level} DROP! ${item}**`, `You dropped a \`${item}\`!`, `https://sky.shiiyu.moe/item/${item.toUpperCase().split(" ").join("_")}`)
+    })
     bot.on('chat:player_message', async (match) => {
         if (bot.slayer.lobby_state !== "await_start") return
         const message = match[0][1].toLowerCase()

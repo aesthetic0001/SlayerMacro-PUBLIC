@@ -6,7 +6,7 @@ function initHook(url, uuid) {
         send: () => {return}
     }
     if (url) {
-        hook.send = async (title, description, color = `#53b2ff`) => {
+        hook.send = async (title, description, img = `https://mc-heads.net/head/${uuid.replace(/-/g, '').trim()}.png`, color = `#53b2ff`) => {
             axios.post(url, {
                 username: `BinMaster`,
                 avatar_url: `https://cataas.com/cat?dc=${Math.floor(Date.now() / 300000)}`,
@@ -16,7 +16,7 @@ function initHook(url, uuid) {
                         color: parseInt(color.replace("#", ""), 16),
                         timestamp: new Date(),
                         thumbnail: {
-                            url: `https://mc-heads.net/head/${uuid.replace(/-/g, '').trim()}.png`
+                            url: img
                         },
                         description,
                         footer: {
