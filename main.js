@@ -224,7 +224,9 @@ x8YIykDT/X5IMYffIwIDAQAB
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return console.log(`No last target position`)
             console.log(`Picking up drops`)
-            await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y - 1, bot.lastTargetPosition.z))
+            bot.pathfinder.setGoal(null)
+            bot.clearControlStates()
+            await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z))
             console.log(`Arrived at last bos pos`)
             await sleep(2000)
             bot.slayer.lobby_state = "await_start"
