@@ -195,7 +195,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             setTimeout(() => {
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
-            },  3500)
+            },  5000)
         }
         if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
             bot.webhook.send(`Boss Failed`, `The quest was incomplete`, "", "#e13857")
@@ -229,7 +229,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
             console.log(`Picking up drops`)
-            await bot.pathfinder.goto(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 1))
+            await bot.pathfinder.goto(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 0.5))
         }
     })
 
