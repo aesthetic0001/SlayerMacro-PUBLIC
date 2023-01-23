@@ -231,9 +231,7 @@ function inject(bot) {
             if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TARGET IN SIGHT AT ${JSON.stringify(bot.target.position)}`)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
-        if (bot.slayer.slayer_state === "boss") {
-            bot.lastTargetPosition = bot.target.position
-        }
+        if (bot.slayer.slayer_state === "boss") bot.lastTargetPosition = bot.target.position
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5 && Math.abs(bot.entity.position.y - bot.target.position.y) <= 5)
         }
