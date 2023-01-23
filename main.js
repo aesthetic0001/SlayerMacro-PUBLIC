@@ -225,7 +225,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
             console.log(`Picking up drops`)
-            await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z))
+            await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y - 1, bot.lastTargetPosition.z))
         }
     })
 
