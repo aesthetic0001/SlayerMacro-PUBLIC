@@ -10,7 +10,7 @@ const {sleep} = require("./src/utils/time");
 const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
-const {GoalNear} = require('mineflayer-pathfinder').goals
+const {GoalNear, GoalBlock} = require('mineflayer-pathfinder').goals
 const {speed_multiplier, slayer, antikb} = config
 const axios = require('axios')
 const crypto = require('crypto')
@@ -225,7 +225,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return
             console.log(`Picking up drops`)
-            await bot.pathfinder.goto(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 0.5))
+            await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z))
         }
     })
 
