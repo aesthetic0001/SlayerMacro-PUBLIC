@@ -220,13 +220,6 @@ x8YIykDT/X5IMYffIwIDAQAB
         main()
     })
 
-    bot.once('playerCollect', (collector) => {
-        if (collector.username === bot.username && bot.pickingUp) {
-            bot.pickingUp = false
-            bot.slayer.slayer_state = "kill"
-        }
-    })
-
     bot.on("slayer_complete", async () => {
         // pickup boss drops
         if (bot.slayer.lobby_state === "await_pickup") {
