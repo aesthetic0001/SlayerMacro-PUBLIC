@@ -172,6 +172,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.once('login', async () => {
         bot.webhook = initHook(config.webhook_url, bot._client.uuid)
         await injector(bot)
+        bot.webhook.send(`Logged in as ${bot._client.username}`)
     })
 
     bot.on('message', (msg, position) => {
