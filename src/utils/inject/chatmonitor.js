@@ -1,6 +1,7 @@
 const {sleep} = require("../time");
 const regex = /^(?:\[.*?] )?([^:]{1,16}): (.*)/
 const rng_drop_message = /(VERY RARE|CRAZY RARE|INSANE) DROP!  \(([a-zA-Z ]*)\)/
+const on_cooldown = new Set()
 
 function inject(bot) {
     const {chat_monitor} = bot.detectionMessages
@@ -50,6 +51,9 @@ function inject(bot) {
             if (user.includes(" ")) {
                 user = user.split(" ")[1]
             }
+            if (on_cooldown.has(user)) {
+                return console.log(`Macro accusation ignored: player ${user} has already accused you of macroing within the last minute`)
+            }
             const exists = bot.players[user]
             if (!exists) {
                 return console.log(`Macro accusation ignored: player ${user} not within render distance`)
@@ -60,6 +64,11 @@ function inject(bot) {
             const playerCanSee = bot.blockCheck(player, blockAt)
             if (!message.includes("test") && (message.includes("ghost") && playerNear) || message.includes(bot._client.username.toLowerCase()) || playerCanSee) {
                 if (respond_on_occur) {
+                    on_cooldown.add(user)
+                    setTimeout(() => {
+                        on_cooldown.delete(user)
+                    }, 60000 + Math.floor(Math.random() * 10000))
+                    bot.webhook.send(`Macro Accusation`, `**${user}** accused you of using a macro.`, "", "#f8809f")
                     bot.slayer.lobby_state = "responding_to_macro"
                     const chosenMsg = pool[Math.floor(Math.random() * (pool.length))].replaceAll("%PLAYER", user)
                     await sleep(calculateDelay(chosenMsg, word_response_base + (Math.random() * word_response_random)))
