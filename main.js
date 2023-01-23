@@ -198,8 +198,10 @@ x8YIykDT/X5IMYffIwIDAQAB
                 bot.pickingUp = false
             },  5000)
         }
-        if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
+        if (message.trim() === "SLAYER QUEST FAILED!") {
             bot.webhook.send(`Boss Failed`, `The quest was incomplete`, "", "#e13857")
+        }
+        if (message.trim() === "SLAYER QUEST FAILED!" || message.trim().startsWith("☠ You")) {
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
             await sleep(2500)
