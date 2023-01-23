@@ -4,9 +4,9 @@
   "only_kill_own_boss": true,
   "assume_autoslayer": true,
   "antikb": true,
-  "maddox_slot": 7,
+  "maddox_slot": 6,
   "wither_blade_slot": 1,
-  "wand_slot": 6,
+  "wand_slot": 4,
   "speed_multiplier": 11,
   "webhook_url": "",
   "carrier_mode": {
@@ -51,8 +51,8 @@
     "enderman": {
       "main_weapon": 2,
       "main_weapon_click": "left",
-      "orb_slot": 5,
-      "aotv_slot": 8,
+      "orb_slot": 3,
+      "aotv_slot": 5,
       "soul_slot": 0
     }
   },
