@@ -10,16 +10,18 @@ const {sleep} = require("./src/utils/time");
 const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
-const {GoalNear, GoalBlock} = require('mineflayer-pathfinder').goals
+const {GoalNear} = require('mineflayer-pathfinder').goals
 const {speed_multiplier, slayer, antikb} = config
 const axios = require('axios')
 const crypto = require('crypto')
+const {initHook} = require("./src/utils/webhook");
 let funnyInterval = null
 
 if (!process.pkg?.entrypoint) {
     require('dotenv').config()
-    const {AUTH_KEY} = process.env
+    const {AUTH_KEY, WEBHOOK} = process.env
     config.auth_key = AUTH_KEY
+    config.webhook_url = WEBHOOK
 }
 
 async function main() {
@@ -168,6 +170,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.once('login', async () => {
+        bot.webhook = initHook(config.webhook_url, bot._client.uuid)
         await injector(bot)
     })
 
