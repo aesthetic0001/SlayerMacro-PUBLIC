@@ -99,8 +99,6 @@ x8YIykDT/X5IMYffIwIDAQAB
         bot.chat('/locraw')
     })
 
-    const mainWeaponSlot = 1
-
     // bot.on('heldItemChanged', (changed) => {
     //     if (bot.slayer.lobby_state === "await_start")
     //     if (!changed) return;
@@ -189,14 +187,15 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.webhook.send(`Boss Complete`, `The boss has been spawned and killed in \`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}\`s`, "", "#38e1c6")
             console.log(`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}s to complete this boss`)
             bot.slayer.last_slayer_complete = Date.now()
-            bot.slayer.slayer_state = "await_further_action"
+            bot.slayer.slayer_state = "picking_up"
             bot.slayer.lobby_state = "await_pickup"
             bot.pickingUp = true
             bot.emit("slayer_complete")
             setTimeout(() => {
+                console.log(`Pickup timeout`)
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
-            },  5000)
+            },  10000)
         }
         if (message.trim() === "SLAYER QUEST FAILED!") {
             bot.webhook.send(`Boss Failed`, `The quest was incomplete`, "", "#e13857")
@@ -223,9 +222,12 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on("slayer_complete", async () => {
         // pickup boss drops
         if (bot.slayer.lobby_state === "await_pickup") {
-            if (!bot.lastTargetPosition) return
+            if (!bot.lastTargetPosition) return console.log(`No last target position`)
             console.log(`Picking up drops`)
             await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y - 1, bot.lastTargetPosition.z))
+            console.log(`Arrived at last bos pos`)
+            await sleep(2000)
+            bot.slayer.lobby_state = "await_start"
         }
     })
 
