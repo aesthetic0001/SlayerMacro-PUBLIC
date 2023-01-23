@@ -20,7 +20,7 @@ function initHook(url, uuid) {
                         },
                         description,
                         footer: {
-                            text: `BinMaster Slayer v${version}`,
+                            text: `BinMaster Slayer v${version} ${process.pkg?.entrypoint ? "public" : "dev"}`,
                             icon_url: `https://cataas.com/cat/says/binmaster-bot.sellix.io?dc=${Math.floor(Date.now() / 300000)}`
                         }
                     }
