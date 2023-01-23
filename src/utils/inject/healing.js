@@ -6,6 +6,7 @@ function inject(bot) {
     bot.lastImpact = Date.now()
     bot.lastAtomSplit = Date.now()
     bot.lastOrb = Date.now()
+    bot.orbPosition = null
     bot.mana = {
         max: 0,
         cur: 0
@@ -42,7 +43,7 @@ function inject(bot) {
                 }
                 if (bot.target) {
                     if (bot.entity.position.distanceTo(bot.target.position) <= 5) {
-                        if (bot.config.slayer_config.orb_slot && Date.now() - bot.lastOrb > 62000 && (bot.mana.cur / bot.mana.max) >= 0.55) {
+                        if (bot.config.slayer_config.orb_slot && (Date.now() - bot.lastOrb > 62000 || (bot.orbPosition ? bot.entity.position.distanceTo(bot.orbPosition) >= 20 : false)) && (bot.mana.cur / bot.mana.max) >= 0.55) {
                             console.log(`Placing orb`)
                             bot.silentUse(bot.config.slayer_config.orb_slot - 1)
                             bot.lastOrb = Date.now()
