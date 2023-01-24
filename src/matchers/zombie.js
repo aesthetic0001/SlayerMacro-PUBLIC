@@ -1,5 +1,6 @@
 const {weights} = require("../constants/weights");
 const {health} = require("../constants/slayerHealth");
+const {Vec3} = require("vec3");
 
 function Matcher(bot) {
     const {slayer, tier} = bot.config
@@ -35,14 +36,14 @@ function Matcher(bot) {
         }
     }
     this.nearest = () => {
-        let startPos = bot.entity.position
+        let startPos = new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)
         const target = {
             cost: Infinity,
             entity: null
         }
         if (bot.slayer.slayer_state === "boss") {
             startPos = this.locate_boss_nametag()
-            if (!startPos) startPos = bot.entity.position
+            if (!startPos) startPos = new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)
         }
         Object.values(bot.entities).forEach((entity) => {
             if (!this.match(entity)) return
