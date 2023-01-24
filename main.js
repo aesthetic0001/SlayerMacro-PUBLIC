@@ -195,7 +195,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 console.log(`Pickup timeout`)
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
-            },  10000)
+            },  5000)
         }
         if (message.trim() === "SLAYER QUEST FAILED!") {
             bot.webhook.send(`Boss Failed`, `The quest was incomplete`, "", "#e13857")
@@ -219,17 +219,11 @@ x8YIykDT/X5IMYffIwIDAQAB
         main()
     })
 
-    bot.on("slayer_complete", async () => {
-        // pickup boss drops
+    bot.on('physicsTick', async () => {
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return console.log(`No last target position`)
             console.log(`Picking up drops`)
-            bot.pathfinder.setGoal(null)
-            bot.clearControlStates()
-            await bot.pathfinder.goto(new GoalBlock(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z))
-            console.log(`Arrived at last bos pos`)
-            await sleep(2000)
-            bot.slayer.lobby_state = "await_start"
+            bot.pathfinder.setGoal(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 1))
         }
     })
 
