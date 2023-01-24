@@ -82,7 +82,7 @@ function inject(bot) {
 
     bot.on("physicsTick", async () => {
         if (aotving) return
-        if (bot.slayer.lobby_state === "beacon" && bot.slayer.beacon_position && aotv_attempts < 5) {
+        if (bot.slayer.lobby_state === "beacon" && bot.slayer.beacon_position && aotv_attempts < 10) {
             if (bot.config.slayer_config.aotv_slot) {
                 if (bot.canSeeBlock(bot.blockAt(bot.slayer.beacon_position))) {
                     aotving = true
@@ -90,7 +90,7 @@ function inject(bot) {
                     bot.pathfinder.setGoal(null)
                     bot.setControlState("sneak", true)
                     await bot.lookAt(bot.slayer.beacon_position, true)
-                    await sleep(100)
+                    await sleep(50)
                     bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
                     const blockat = bot.blockAt(bot.slayer.beacon_position)
                     await sleep(100)
