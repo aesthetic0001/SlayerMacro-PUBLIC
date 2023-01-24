@@ -64,14 +64,14 @@ function Matcher(bot) {
             if (!this.match(entity)) return
             const {position} = entity
             if (bot.slayer.slayer_state === "boss") {
-                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
+                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
                 const cost = startPos.distanceTo(position)
                 if (cost < target.cost) {
                     target.cost = cost
                     target.entity = entity
                 }
             } else {
-                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0)))
+                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
                 const initialCost = startPos.distanceTo(position)
                 const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
                 const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
