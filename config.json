@@ -15,7 +15,7 @@
   },
   "debug": {
     "party_ign": "ForrealLava",
-    "rigorous_debug": false
+    "rigorous_debug": true
   },
   "aura": {
     "min_range": 3.8,

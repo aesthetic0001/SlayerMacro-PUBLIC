@@ -190,7 +190,8 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.slayer.slayer_state = "picking_up"
             bot.slayer.lobby_state = "await_pickup"
             bot.pickingUp = true
-            bot.emit("slayer_complete")
+            console.log(`Going to ${bot.lastTargetPosition}`)
+            bot.pathfinder.setGoal(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 1))
             setTimeout(() => {
                 console.log(`Pickup timeout`)
                 bot.slayer.lobby_state = "await_start"
@@ -220,13 +221,6 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.on('physicsTick', async () => {
-        if (bot.slayer.lobby_state === "await_pickup") {
-            if (!bot.lastTargetPosition) return console.log(`No last target position`)
-            bot.pathfinder.setGoal(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 1))
-        }
-    })
-
-    bot.on('physicsTick', async () => {
         bot.entity.effects['1'] = {}
         bot.entity.effects['1'].amplifier = speed_multiplier
         bot.entity.effects['1'].duration = Infinity
@@ -243,7 +237,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     setInterval(() => {
-        console.log(`[Debug] Lobby State: ${bot.slayer.lobby_state} | Slayer State: ${bot.slayer.slayer_state} | Closest Target Position: ${bot.target ? bot.target.position : "None"}`)
+        console.log(`[Debug] Lobby State: ${bot.slayer.lobby_state} | Slayer State: ${bot.slayer.slayer_state} | Closest Target Position: ${bot.target ? bot.target.position : "None"} | Last Target Position: ${bot.lastTargetPosition ? bot.lastTargetPosition : "None"}`)
     }, 100)
 
     bot.on('chat:locraw', async (match) => {
