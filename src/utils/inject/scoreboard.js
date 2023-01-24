@@ -4,9 +4,6 @@ let inactiveTicks = 0
 function inject(bot) {
     bot.handlingMaddox = false
     bot.on('physicsTick', async () => {
-        if (bot.config.debug.rigorous_debug) {
-            console.log(`[DEBUG]: LOBBY STATE: ${bot.slayer.lobby_state} . SLAYER STATE: ${bot.slayer.slayer_state}`)
-        }
         if (bot.slayer.lobby_state === "await_start") {
             const slayerQuestActive = getSlayerState()
             if (!slayerQuestActive && !bot.handlingMaddox && bot.slayer.lobby_state === "await_start") {
@@ -41,29 +38,18 @@ function inject(bot) {
         }
 
         if (scoreboard.includes("Your Damage:")) {
-            if (bot.config.debug.rigorous_debug) {
-                console.log(`[DEBUG]: DRAGON IN LOBBY`)
-            }
             bot.chat(`/l`)
             return true
         }
         if (scoreboard.includes("Boss slain!") && !bot.config.assume_autoslayer) {
-            if (bot.config.debug.rigorous_debug) {
-                console.log(`[DEBUG]: BOSS SLAIN: AWAITING EXP COLLECT`)
-            }
             bot.slayer.slayer_state = "await_further_action"
             return false
         } else if (scoreboard.includes("Slay the boss")) {
-            if (bot.config.debug.rigorous_debug) {
-                console.log(`[DEBUG]: SLAY THE BOSS DETECTED`)
-            }
             bot.slayer.slayer_state = "boss"
         } else if (scoreboard.includes("Slayer Quest")) {
-            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: KILL MOBS STATE DETECTED`)
             // timeout for pickup
             bot.slayer.slayer_state = "kill"
         } else {
-            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG]: NO DATA FROM SCOREBOARD`)
             bot.slayer.slayer_state = "await_further_action"
         }
         return scoreboard.includes("Slayer Quest")

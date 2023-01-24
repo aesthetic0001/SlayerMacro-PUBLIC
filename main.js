@@ -242,6 +242,10 @@ x8YIykDT/X5IMYffIwIDAQAB
         }
     })
 
+    setInterval(() => {
+        console.log(`[Debug] Lobby State: ${bot.slayer.lobby_state} | Slayer State: ${bot.slayer.slayer_state} | Closest Target Position: ${bot.target ? bot.target.position : "None"}`)
+    }, 100)
+
     bot.on('chat:locraw', async (match) => {
         const server = match[0][0]
         console.log(`In server ${server}`)
