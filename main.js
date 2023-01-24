@@ -192,12 +192,17 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.pickingUp = true
             if (!bot.lastTargetPosition) return console.log("No last target position... weird!")
             console.log(`Going to ${bot.lastTargetPosition}`)
-            bot.pathfinder.setGoal(new GoalNearXZ(bot.lastTargetPosition.x, bot.lastTargetPosition.z, 1))
+            await bot.pathfinder.goto(new GoalNearXZ(bot.lastTargetPosition.x, bot.lastTargetPosition.z, 1))
+            await sleep(1000)
+            console.log(`Pickup complete`)
+            bot.slayer.lobby_state = "await_start"
+            bot.pickingUp = false
             setTimeout(() => {
+                if (!bot.pickingUp) return
                 console.log(`Pickup timeout`)
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
-            },  5000)
+            }, 5000)
         }
         if (message.trim() === "SLAYER QUEST FAILED!") {
             bot.webhook.send(`Boss Failed`, `The quest was incomplete`, "", "#e13857")
