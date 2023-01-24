@@ -7,7 +7,7 @@
   "maddox_slot": 6,
   "wither_blade_slot": 1,
   "wand_slot": 4,
-  "speed_multiplier": 11,
+  "speed_multiplier": 12,
   "webhook_url": "",
   "carrier_mode": {
     "enabled": false,
@@ -18,8 +18,8 @@
     "rigorous_debug": false
   },
   "aura": {
-    "min_range": 3.8,
-    "max_range": 4,
+    "min_range": 4,
+    "max_range": 4.2,
     "through_block": true
   },
   "chat_monitor": {
