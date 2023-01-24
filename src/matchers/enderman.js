@@ -42,7 +42,7 @@ function Matcher(bot) {
         if (!entity.attributes[`generic.maxHealth`]) return
         switch (bot.slayer.slayer_state) {
             case "kill": {
-                if (entity.position.distanceTo(new Vec3(-587, 12, -309)) <= 20 && Math.abs(entity.position.y - 12) <= 5) return false;
+                if (entity.position.distanceTo(new Vec3(-587, 12, -309)) <= 25 && Math.abs(entity.position.y - 12) <= 5) return false;
                 return killState.includes(entity.attributes[`generic.maxHealth`].value)
             }
             case "boss": {
@@ -51,14 +51,14 @@ function Matcher(bot) {
         }
     }
     this.nearest = () => {
-        let startPos = bot.entity.position
+        let startPos = new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)
         const target = {
             cost: Infinity,
             entity: null
         }
         if (bot.slayer.slayer_state === "boss") {
             startPos = this.locate_boss_nametag()
-            if (!startPos) startPos = bot.entity.position
+            if (!startPos) startPos = new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)
         }
         Object.values(bot.entities).forEach((entity) => {
             if (!this.match(entity)) return
