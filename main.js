@@ -185,7 +185,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on('messagestr', async (message) => {
         if (message.trim() === "SLAYER QUEST COMPLETE!") {
             bot.webhook.send(`Boss Complete`, `The boss has been spawned and killed in \`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}\`s`, "", "#38e1c6")
-            console.log(`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}s to complete this boss`)
+            console.log(`${((Date.now() - bot.slayer.last_slayer_complete) / 1000).toFixed(2)}s to complete this boss. Picking up drops`)
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "picking_up"
             bot.slayer.lobby_state = "await_pickup"
@@ -222,7 +222,6 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on('physicsTick', async () => {
         if (bot.slayer.lobby_state === "await_pickup") {
             if (!bot.lastTargetPosition) return console.log(`No last target position`)
-            console.log(`Picking up drops`)
             bot.pathfinder.setGoal(new GoalNear(bot.lastTargetPosition.x, bot.lastTargetPosition.y, bot.lastTargetPosition.z, 1))
         }
     })
