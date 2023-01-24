@@ -96,17 +96,11 @@ function inject(bot) {
 
     bot.on('physicsTick', () => {
         if (!toggled) return
-        if (!bot.target) {
-            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] NO MOB TO ATTACK (AURA)`)
-        }
         if (bot.target) {
-            if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] ${bot.slayer.slayer_state} (AURA STATE)`)
             switch (bot.slayer.slayer_state) {
                 case "kill": {
-                    if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] TRYING TO ATTACK MOB`)
                     bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
-                        if (bot.config.debug.rigorous_debug) console.log(`[DEBUG] ATTACKING MOB`)
                         bot.fotAttack()
                     }
                     break;
