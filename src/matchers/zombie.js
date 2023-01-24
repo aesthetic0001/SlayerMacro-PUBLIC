@@ -42,7 +42,7 @@ function Matcher(bot) {
         }
         if (bot.slayer.slayer_state === "boss") {
             startPos = this.locate_boss_nametag()
-            if (!startPos) startPos = bot.entity.position
+            if (!startPos) return
         }
         Object.values(bot.entities).forEach((entity) => {
             if (!this.match(entity)) return
