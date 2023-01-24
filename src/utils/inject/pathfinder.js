@@ -171,6 +171,12 @@ function inject(bot) {
         if (bot.entity.onGround) {
             bot.lastGroundY = bot.entity.position.y
         }
+        if (bot.slayer.slayer_state === "boss") {
+            const nametag = bot.matcher.locate_boss_nametag()
+            if (nametag) {
+                bot.lastTargetPosition = nametag
+            }
+        }
         if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
             if (bot.slayer.lobby_state !== "beacon") {
                 bot.clearControlStates()
@@ -227,7 +233,6 @@ function inject(bot) {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
         }
-        if (bot.slayer.slayer_state === "boss") bot.lastTargetPosition = bot.target.position
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5 && Math.abs(bot.entity.position.y - bot.target.position.y) <= 5)
         }
