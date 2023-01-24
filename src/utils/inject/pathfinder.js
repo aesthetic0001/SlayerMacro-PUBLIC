@@ -5,6 +5,7 @@ const {modes} = require("../../constants/pathfindModes");
 const {once} = require('events')
 const movement = require("mineflayer-movement")
 const {sleep} = require("../time");
+const {Vec3} = require("vec3");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
 const {GoalBlock, GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
@@ -147,7 +148,7 @@ function inject(bot) {
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
             if (newBlock?.type === 138) {
-                if (newBlock.position.distanceTo(bot.entity.position) > 20) return
+                if (newBlock.position.distanceTo(new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)) > 20) return
                 bot.slayer.lobby_state = "beacon"
                 aotv_attempts = 0
                 bot.slayer.beacon_position = newBlock.position
