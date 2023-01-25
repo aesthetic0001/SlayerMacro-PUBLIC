@@ -66,6 +66,10 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
+        if (exception.toString().includes("profile")) {
+            console.log(`XBOX Login Error. Restarting process`)
+            return main()
+        }
         console.log(exception.stack)
     })
 
