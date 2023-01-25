@@ -7,7 +7,7 @@
   "maddox_slot": 6,
   "wither_blade_slot": 1,
   "wand_slot": 4,
-  "speed_multiplier": 9,
+  "speed_multiplier": 10,
   "webhook_url": "",
   "carrier_mode": {
     "enabled": false,
