@@ -202,7 +202,7 @@ x8YIykDT/X5IMYffIwIDAQAB
                 console.log(`Pickup timeout`)
                 bot.slayer.lobby_state = "await_start"
                 bot.pickingUp = false
-            }, 5000)
+            }, 10000)
         }
         if (message.trim() === "SLAYER QUEST FAILED!") {
             bot.webhook.send(`Boss Failed`, `The quest was incomplete`, "", "#e13857")
