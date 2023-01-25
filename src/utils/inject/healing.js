@@ -54,6 +54,7 @@ function inject(bot) {
             }
             if (bot.config.wither_blade_slot) {
                 if (Date.now() - bot.lastImpact >= 5500 && (bot.hp.cur / bot.hp.max) <= 0.9) {
+                    bot.lastImpact = Date.now()
                     bot.slayer.slayer_state = "autoheal"
                     bot.aura(false)
                     await bot.lookAt(bot.entity.position.offset(0, -1, 0), true)
