@@ -19,9 +19,10 @@ let funnyInterval = null
 
 if (!process.pkg?.entrypoint) {
     require('dotenv').config()
-    const {AUTH_KEY, WEBHOOK} = process.env
+    const {AUTH_KEY, WEBHOOK, NICKED_IGN} = process.env
     config.auth_key = AUTH_KEY
     config.webhook_url = WEBHOOK
+    config.nicked_ign = NICKED_IGN
 }
 
 async function main() {
