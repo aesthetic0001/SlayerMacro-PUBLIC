@@ -9,6 +9,7 @@
   "wand_slot": 4,
   "speed_multiplier": 10,
   "webhook_url": "",
+  "nicked_ign": "",
   "carrier_mode": {
     "enabled": false,
     "carry_ign": "ForrealLava"
