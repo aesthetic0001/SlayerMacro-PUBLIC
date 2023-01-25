@@ -217,8 +217,9 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.pickingUp = false
 
-    bot.on('end', async () => {
+    bot.on('end', async (reason) => {
         console.log(`Bot disconnected`)
+        bot.webhook.send(`Bot Died`, `The bot process has terminated`, "", "#e8ca1d")
         bot.end()
         bot.removeAllListeners()
         bot._client.removeAllListeners()
