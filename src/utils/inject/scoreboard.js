@@ -11,7 +11,7 @@ function inject(bot) {
             } else {
                 inactiveTicks = 0
             }
-            if (inactiveTicks >= 5) {
+            if (inactiveTicks >= 20) {
                 inactiveTicks = 0
                 bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
