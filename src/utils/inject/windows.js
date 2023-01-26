@@ -53,9 +53,8 @@ function inject(bot) {
         const windowTitle = JSON.parse(window.title).translate
         if (windowTitle === "Confirm") {
             console.log(`Maddox handled`)
-            await sleep(2000)
+            await sleep(1000)
             bot.handlingMaddox = false
-            bot.slayer.slayer_state = "kill"
         }
     })
 
