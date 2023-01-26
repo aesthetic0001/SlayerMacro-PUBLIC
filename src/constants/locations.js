@@ -6,7 +6,7 @@ const locations = {
         new Vec3(-92, 47, -103), new Vec3(-45, 57, -141), new Vec3(-99, 39, -87)],
     "wolf": [new Vec3(-383, 61, -56), new Vec3(-384, 55, -95), new Vec3(-349, 63, -9), new Vec3(-375, 62, 20)],
     "spider": [],
-    "enderman": []
+    "enderman": [new Vec3(-543, 21, -309), new Vec3(-589, 26, -331), new Vec3(-558, 31, -347), new Vec3(-558, 41, -309), new Vec3(-572, 51, -355)]
 }
 
 module.exports = {
