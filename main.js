@@ -222,6 +222,13 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.pickingUp = false
 
+    bot.on('kicked', async (reason) => {
+        const ChatMessage = require('prismarine-chat')('1.8.9')
+        const kickmsg = new ChatMessage(JSON.parse(reason))
+        bot.webhook.send(`Bot Disconnected`, `The bot was kicked for ${kickmsg.toString()}`, "", "#e8ca1d")
+        console.log(`Kicked for ${kickmsg.toAnsi()}`)
+    })
+
     bot.on('end', async (reason) => {
         console.log(`Bot disconnected`)
         bot.webhook.send(`Bot Died`, `The bot process has terminated`, "", "#e8ca1d")

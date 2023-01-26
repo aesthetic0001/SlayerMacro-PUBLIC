@@ -15,6 +15,7 @@
     "mineflayer": "github:aesthetic0001/mineflayer#master",
     "mineflayer-movement": "^0.2.1",
     "mineflayer-pathfinder": "^1.9.1",
+    "prismarine-chat": "^1.8.0",
     "prismarine-item": "^1.11.2",
     "prismarine-world": "^3.6.0",
     "readline-sync": "^1.4.10",
