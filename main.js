@@ -229,12 +229,13 @@ x8YIykDT/X5IMYffIwIDAQAB
         console.log(`Kicked for ${kickmsg.toAnsi()}`)
     })
 
-    bot.on('end', async (reason) => {
+    bot.on('end', async () => {
         console.log(`Bot disconnected`)
         bot.webhook.send(`Bot Died`, `The bot process has terminated`, "", "#e8ca1d")
         bot.end()
         bot.removeAllListeners()
         bot._client.removeAllListeners()
+        clearInterval(bot.deadInterval)
         await sleep(5000)
         main()
     })
@@ -313,6 +314,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         bot.end()
         bot.removeAllListeners()
         bot._client.removeAllListeners()
+        clearInterval(bot.deadInterval)
         await sleep(5000)
         main()
     })
