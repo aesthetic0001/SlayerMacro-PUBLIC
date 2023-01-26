@@ -37,7 +37,7 @@ function inject(bot) {
     bot.loadPlugin(pathfinder)
     bot.defaultMove = new Movements(bot, mcData)
     bot.defaultMove.canDig = false
-    bot.defaultMove.allowParkour = false
+    bot.defaultMove.allowParkour = bot.config.slayer === "enderman"
     bot.defaultMove.scafoldingBlocks = []
     bot.defaultMove.allowFreeMotion = true
     bot.defaultMove.blocksToAvoid.add(171)
