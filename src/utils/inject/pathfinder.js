@@ -37,7 +37,6 @@ function inject(bot) {
     bot.loadPlugin(pathfinder)
     bot.defaultMove = new Movements(bot, mcData)
     bot.defaultMove.canDig = false
-    bot.defaultMove.parkour = false
     bot.defaultMove.allowParkour = false
     bot.defaultMove.scafoldingBlocks = []
     bot.defaultMove.allowFreeMotion = true
