@@ -83,7 +83,7 @@ function inject(bot) {
     let aotving = false
 
     bot.on("physicsTick", async () => {
-        if (aotving) return
+        if (aotving) return bot.lookAt(bot.slayer.beacon_position, true)
         if (bot.slayer.lobby_state === "beacon" && bot.slayer.beacon_position && aotv_attempts < 10) {
             if (bot.config.slayer_config.aotv_slot) {
                 if (bot.canSeeBlock(bot.blockAt(bot.slayer.beacon_position))) {
