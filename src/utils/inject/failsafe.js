@@ -1,16 +1,12 @@
-let deadInterval
-
 function inject(bot) {
     let bossBugTicks = 0
-    deadInterval = setInterval(() => {
+    bot.deadInterval = setInterval(() => {
         if (((Date.now() - bot.slayer.last_slayer_complete) / 1000 > 360)) {
             console.log(`Bot seems to be idle. Restarting...`)
             bot.webhook.send(`Bot Idle`, `The bot seems to be idle. Restarting...`, "", "#e8ca1d")
             bot.slayer.last_slayer_complete = Date.now()
             bot.slayer.slayer_state = "await_further_action"
             bot.emit("restart")
-            clearInterval(deadInterval)
-            deadInterval = null
         }
     }, 1000)
     bot.on('physicsTick', async () => {
