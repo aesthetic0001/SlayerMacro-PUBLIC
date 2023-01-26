@@ -16,7 +16,7 @@ function inject(bot) {
                 bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
-                await sleep(5000)
+                await sleep(1000)
                 bot.silentUse(bot.config.maddox_slot - 1)
             }
         }
