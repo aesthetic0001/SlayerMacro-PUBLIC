@@ -65,6 +65,8 @@ x8YIykDT/X5IMYffIwIDAQAB
         profilesFolder: "./cache"
     })
 
+    bot.webhook = initHook(config.webhook_url, bot._client.uuid)
+
     process.on("uncaughtException", async (exception) => {
         if (exception.toString().includes("GoalChanged")) return
         if (exception.toString().includes("profile")) {
@@ -173,7 +175,6 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.once('login', async () => {
-        bot.webhook = initHook(config.webhook_url, bot._client.uuid)
         await injector(bot)
         bot.webhook.send(`Logged in as ${bot._client.username}`)
     })
