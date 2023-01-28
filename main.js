@@ -83,7 +83,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         let queuedTicks = 0
         bot.on('physicTick', () => {
             queuedTicks++
-            if (queuedTicks < 10) return
+            if (queuedTicks < 3) return
             queuedTicks = 0
             if (bot.target) {
                 bot.viewer.drawLine('target', [bot.target.position, bot.target.position.offset(0, 5, 0)], 0xff0000)
