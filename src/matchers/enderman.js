@@ -80,7 +80,6 @@ function Matcher(bot) {
                     const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
                     const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
                     const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
-                    console.log(`cost for position ${position} is ${cost}, initial cost is ${initialCost}, yAxisAddition is ${yAxisAddition}, viewMultiplier is ${viewMultiplier}, minibossPriority is ${minibossPriority}`)
                     if (cost < target.cost) {
                         target.cost = cost
                         target.entity = entity
@@ -88,6 +87,7 @@ function Matcher(bot) {
                 }
             }
         )
+        console.log(`closest ${slayer} has a cost of ${target.cost}`)
         return target.entity
     }
 }
