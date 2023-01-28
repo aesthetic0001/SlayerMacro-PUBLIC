@@ -24,7 +24,7 @@
     "colorfulLog": true,
     "logDate": true,
     "logChat": true,
-    "logConsole": false,
+    "logConsole": true,
     "prefix": "%USERNAME% >"
   },
   "debug": {
