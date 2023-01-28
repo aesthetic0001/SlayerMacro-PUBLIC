@@ -1,12 +1,12 @@
 const axios = require('axios')
 const version = require("../../version.json").version
 
-function initHook(url, uuid) {
+function initHook(url) {
     let hook = {
         send: () => {return}
     }
     if (url) {
-        hook.send = async (title, description, img = `https://mc-heads.net/head/${uuid.replace(/-/g, '').trim()}.png`, color = `#53b2ff`) => {
+        hook.send = async (title, description, img = ``, color = `#53b2ff`) => {
             axios.post(url, {
                 username: `BinMaster`,
                 avatar_url: `https://cataas.com/cat?dc=${Math.floor(Date.now() / 300000)}`,

@@ -11,10 +11,13 @@ const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {GoalNear, GoalNearXZ} = require('mineflayer-pathfinder').goals
-const {speed_multiplier, slayer, antikb} = config
+const {speed_multiplier, slayer, antikb, logger} = config
 const axios = require('axios')
 const crypto = require('crypto')
 const {initHook} = require("./src/utils/webhook");
+const {Worker} = require("worker_threads");
+const path = require("path");
+const {configureLogger} = require("./src/utils/log");
 let funnyInterval = null
 
 if (!process.pkg?.entrypoint) {
@@ -24,6 +27,8 @@ if (!process.pkg?.entrypoint) {
     config.webhook_url = WEBHOOK
     config.nicked_ign = NICKED_IGN
 }
+
+const utilityWorker = new Worker(path.join(__dirname, 'src/threads/utilityThread.js'))
 
 async function main() {
     initRPC()
@@ -176,6 +181,9 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.once('login', async () => {
         await injector(bot)
+        logger.prefix = `\x1b[36m${logger.prefix.replaceAll("%USERNAME%", bot._client.username)}\x1b[0m`
+        logger.thread = utilityWorker
+        configureLogger(logger)
         bot.webhook.send(`Logged in as ${bot._client.username}`)
     })
 
@@ -272,10 +280,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         console.log(`In server ${server}`)
         switch (server) {
             case "limbo": {
-                bot.slayer.lobby_state = `limbo`
-                console.log(`Going out of limbo`)
-                await sleep(5000)
-                bot.chat('/lobby')
+                bot.emit(`restart`)
                 break;
             }
             // where we aren't in skyblock
