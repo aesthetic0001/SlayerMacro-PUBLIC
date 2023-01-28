@@ -1,5 +1,6 @@
 const {sleep} = require("../time");
 let inactiveTicks = 0
+let dragonTicks = 0
 
 function inject(bot) {
     bot.handlingMaddox = false
@@ -38,9 +39,15 @@ function inject(bot) {
         }
 
         if (scoreboard.includes("Your Damage:")) {
-            bot.chat(`/l`)
+            if (dragonTicks >= 20) {
+                dragonTicks = 0
+                bot.chat('/l')
+                return true
+            }
+            dragonTicks++
             return true
         }
+        dragonTicks = 0
         if (scoreboard.includes("Boss slain!") && !bot.config.assume_autoslayer) {
             bot.slayer.slayer_state = "await_further_action"
             return false
