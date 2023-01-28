@@ -58,7 +58,7 @@ function Matcher(bot) {
         }
         if (bot.slayer.slayer_state === "boss") {
             startPos = this.locate_boss_nametag()
-            if (!startPos) startPos = new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)
+            if (!startPos) return
         }
         Object.values(bot.entities).forEach((entity) => {
             if (!this.match(entity)) return
