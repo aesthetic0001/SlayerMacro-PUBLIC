@@ -11,13 +11,14 @@ const {locraw} = require("./src/constants/regex");
 const {injector} = require("./src/utils/inject/loader");
 const {Matcher} = require(`./src/matchers/${config.slayer}`)
 const {GoalNear, GoalNearXZ} = require('mineflayer-pathfinder').goals
-const {speed_multiplier, slayer, antikb, logger} = config
+const {speed_multiplier, slayer, antikb, logger, p_viewer} = config
 const axios = require('axios')
 const crypto = require('crypto')
 const {initHook} = require("./src/utils/webhook");
 const {Worker} = require("worker_threads");
 const path = require("path");
 const {configureLogger} = require("./src/utils/log");
+const mineflayerViewer = require('prismarine-viewer').mineflayer
 let funnyInterval = null
 
 if (!process.pkg?.entrypoint) {
@@ -70,6 +71,32 @@ x8YIykDT/X5IMYffIwIDAQAB
         profilesFolder: "./cache"
     })
 
+    if (p_viewer.enabled) {
+        mineflayerViewer(bot, { port: p_viewer.port, firstPerson: p_viewer.firstPerson, viewDistance: p_viewer.viewDistance })
+        bot.on('path_update', (r) => {
+            const path = [bot.entity.position.offset(0, 0.5, 0)]
+            for (const node of r.path) {
+                path.push({ x: node.x, y: node.y + 0.5, z: node.z })
+            }
+            bot.viewer.drawLine('path', path, 0xff00ff)
+        })
+        let queuedTicks = 0
+        bot.on('physicTick', () => {
+            queuedTicks++
+            if (queuedTicks < 10) return
+            queuedTicks = 0
+            if (bot.target) {
+                bot.viewer.drawLine('target', [bot.target.position, bot.target.position.offset(0, 5, 0)], 0xff0000)
+            } else {
+                bot.viewer.erase('target')
+            }
+        })
+    } else {
+        bot.viewer.drawLine = () => {}
+        bot.viewer.erase = () => {}
+        bot.viewer.close = () => {}
+    }
+
     bot.webhook = initHook(config.webhook_url, bot._client.uuid)
 
     process.on("uncaughtException", async (exception) => {
@@ -110,15 +137,6 @@ x8YIykDT/X5IMYffIwIDAQAB
         await sleep(2500)
         bot.chat('/locraw')
     })
-
-    // bot.on('heldItemChanged', (changed) => {
-    //     if (bot.slayer.lobby_state === "await_start")
-    //     if (!changed) return;
-    //     if (changed.slot !== mainWeaponSlot + 35) return
-    //     // crypto.createHash('sha1').update(x).digest('hex');
-    //     console.log(changed)
-    //     // const hashedNBT = crypto.createHash('sha1').update().digest('hex');
-    // })
 
     bot.once('login', async () => {
         console.log(`Logged in!`)
@@ -321,6 +339,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.once('restart', async () => {
+        bot.viewer.close()
         bot.end()
         bot.removeAllListeners()
         bot._client.removeAllListeners()

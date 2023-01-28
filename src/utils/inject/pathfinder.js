@@ -140,6 +140,7 @@ function inject(bot) {
                 await sleep(50)
                 return bot.awaitBeacon(beacon)
             } else {
+                bot.viewer.erase('beacon')
                 console.log("Hit beacon!")
                 return bot.slayer.lobby_state = "await_start"
             }
@@ -148,7 +149,11 @@ function inject(bot) {
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
             if (newBlock?.type === 138) {
-                if (newBlock.position.distanceTo(new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)) > 20) return
+                if (newBlock.position.distanceTo(new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)) >= 15) return
+                bot.viewer.drawLine('beacon', [newBlock.position, newBlock.position.offset(0, 5, 0)], 'aqua')
+                setTimeout(() => {
+                    bot.viewer.erase('beacon')
+                }, 10000)
                 bot.slayer.lobby_state = "beacon"
                 aotv_attempts = 0
                 bot.slayer.beacon_position = newBlock.position
