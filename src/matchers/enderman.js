@@ -67,12 +67,12 @@ function Matcher(bot) {
                     if (startPos.equals(new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z))) {
                         if (position.distanceTo(startPos) > 20) return
                     }
-                }
-                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
-                const cost = startPos.distanceTo(position)
-                if (cost < target.cost) {
-                    target.cost = cost
-                    target.entity = entity
+                    entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
+                    const cost = startPos.distanceTo(position)
+                    if (cost < target.cost) {
+                        target.cost = cost
+                        target.entity = entity
+                    }
                 } else {
                     entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
                     const initialCost = startPos.distanceTo(position)
