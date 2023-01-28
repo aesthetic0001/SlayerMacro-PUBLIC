@@ -80,6 +80,7 @@ function Matcher(bot) {
                     const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
                     const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
                     const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
+                    console.log(cost)
                     if (cost < target.cost) {
                         target.cost = cost
                         target.entity = entity
