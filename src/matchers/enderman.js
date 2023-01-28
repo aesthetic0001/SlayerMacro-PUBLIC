@@ -87,6 +87,10 @@ function Matcher(bot) {
                 }
             }
         )
+        if (target.cost >= 500) {
+            console.log(`cost for closest is too great!`)
+            return null
+        }
         console.log(`closest ${slayer} has a cost of ${target.cost}`)
         return target.entity
     }
