@@ -17,7 +17,7 @@ const crypto = require('crypto')
 const {initHook} = require("./src/utils/webhook");
 const {Worker} = require("worker_threads");
 const path = require("path");
-const {configureLogger} = require("./src/utils/log");
+const {configureLogger, LogData} = require("./src/utils/log");
 const mineflayerViewer = require('prismarine-viewer').mineflayer
 let funnyInterval = null
 
@@ -212,7 +212,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             console.log(`Detected Maddox callback: ${msg.extra[msg.extra.length - 1].clickEvent.value}`)
             bot.chat(msg.extra[msg.extra.length - 1].clickEvent.value)
         }
-        console.log(msg.toAnsi())
+        console.log(new LogData(msg.toAnsi(), "info", 'chat'))
     })
 
     bot.on('messagestr', async (message) => {
