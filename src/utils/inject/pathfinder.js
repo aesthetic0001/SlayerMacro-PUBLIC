@@ -192,34 +192,42 @@ function inject(bot) {
             return
         }
         bot.target = bot.matcher.nearest()
-        if (!bot.target && bot.slayer.slayer_state === "boss") {
-            if (bot.config.carrier_mode.enabled) {
-                const toBeCarried = bot.nearestEntity((entity) => {
-                    if (entity.username.toLowerCase() === bot.config.carrier_mode.carry_ign) {
-                        return true
+        if (!bot.target) {
+            switch (bot.slayer.slayer_state) {
+                case "boss": {
+                    if (bot.config.carrier_mode.enabled) {
+                        const toBeCarried = bot.nearestEntity((entity) => {
+                            if (entity.username.toLowerCase() === bot.config.carrier_mode.carry_ign) {
+                                return true
+                            }
+                            return true
+                        })
+                        if (!toBeCarried) return
+                        return bot.pathfinding.setGoal(new GoalFollow(toBeCarried, 1))
                     }
-                    return true
-                })
-                if (!toBeCarried) return
-                return bot.pathfinding.setGoal(new GoalFollow(toBeCarried, 1))
-            }
-            bot.clearControlStates()
-            if (mode === "mf-p") bot.pathfinder.setGoal(null)
-            return bot.pathfinding.pathing = false
-        }
-        if (!bot.target && bot.slayer.slayer_state === "kill") {
-            const closestResort = bot.pathfinding.getClosestResort()
-            switch (mode) {
-                case "mf-p": {
-                    if (!closestResort) {
-                        return
-                    }
-                    const {x, y, z} = closestResort
-                    console.log(`Going to resort ${x} ${y} ${z}`)
-                    return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
+                    bot.clearControlStates()
+                    if (mode === "mf-p") bot.pathfinder.setGoal(null)
+                    bot.pathfinding.pathing = false
+                    return
                 }
-                case "mf-m": {
-                    return bot.movement.steer(closestResort, 16, false)
+                case "kill": {
+                    const closestResort = bot.pathfinding.getClosestResort()
+                    console.log(closestResort)
+                    switch (mode) {
+                        case "mf-p": {
+                            if (!closestResort) return
+                            const {x, y, z} = closestResort
+                            console.log(`Going to resort ${x} ${y} ${z}`)
+                            return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
+                        }
+                        case "mf-m": {
+                            return bot.movement.steer(closestResort, 16, false)
+                        }
+                    }
+                    return
+                }
+                default: {
+                    return
                 }
             }
         }
