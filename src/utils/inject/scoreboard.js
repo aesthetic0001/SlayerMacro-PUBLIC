@@ -12,11 +12,14 @@ function inject(bot) {
             } else {
                 inactiveTicks = 0
             }
-            if (inactiveTicks >= 20) {
+            if (inactiveTicks >= 20 && bot.slayer.lobby_state === "await_start") {
                 inactiveTicks = 0
                 bot.slayer.slayer_state = "await_further_action"
                 bot.handlingMaddox = true
                 console.log(`No active slayer quest detected. Using maddox...`)
+                setTimeout(() => {
+                    bot.handlingMaddox = false
+                }, 15000)
                 bot.silentUse(bot.config.maddox_slot - 1)
             }
         }
