@@ -92,6 +92,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             }
         })
     } else {
+        bot.viewer = {}
         bot.viewer.drawLine = () => {}
         bot.viewer.erase = () => {}
         bot.viewer.close = () => {}
