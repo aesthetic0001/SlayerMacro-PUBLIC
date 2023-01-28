@@ -264,6 +264,7 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on('end', async () => {
         console.log(`Bot disconnected`)
         bot.webhook.send(`Bot Died`, `The bot process has terminated`, "", "#e8ca1d")
+        bot.viewer.close()
         bot.end()
         bot.removeAllListeners()
         bot._client.removeAllListeners()
