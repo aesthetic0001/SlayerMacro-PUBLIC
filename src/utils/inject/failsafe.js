@@ -20,7 +20,7 @@ function inject(bot) {
     })
     bot.on('physicsTick', async () => {
         if (bot.slayer.lobby_state === "await_start") {
-            if (bot.blockAt(bot.position.offset(0, -1, 0))?.type === 160) {
+            if (bot.blockAt(bot.entity.position.offset(0, -1, 0))?.type === 160) {
                 stuckTicks++
             } else {
                 stuckTicks = 0
