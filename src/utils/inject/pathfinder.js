@@ -314,6 +314,7 @@ function inject(bot) {
                 case "hits": {
                     if (bot.config.slayer_config.soul_slot) {
                         bot.aura(false)
+                        bot.setControlState('sneak', false)
                         if (summonedSouls || (bot.mana.cur / bot.mana.max) <= 0.3) {
                             setTimeout(() => {
                                 bot.setControlState(nextDirection, true)
