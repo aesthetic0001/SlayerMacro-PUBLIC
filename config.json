@@ -15,9 +15,9 @@
     "carry_ign": "ForrealLava"
   },
   "p_viewer": {
-    "enabled": false,
+    "enabled": true,
     "port": 3000,
-    "viewDistance": 1,
+    "viewDistance": 2,
     "firstPerson": true
   },
   "logger": {
