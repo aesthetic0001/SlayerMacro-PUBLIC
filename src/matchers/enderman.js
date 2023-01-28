@@ -88,7 +88,6 @@ function Matcher(bot) {
             }
         )
         if (target.cost >= 500) {
-            console.log(`cost for closest is too great!`)
             return null
         }
         return target.entity

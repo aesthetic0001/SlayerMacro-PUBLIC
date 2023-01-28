@@ -212,12 +212,10 @@ function inject(bot) {
                 }
                 case "kill": {
                     const closestResort = bot.pathfinding.getClosestResort()
-                    console.log(closestResort)
                     switch (mode) {
                         case "mf-p": {
                             if (!closestResort) return
                             const {x, y, z} = closestResort
-                            console.log(`Going to resort ${x} ${y} ${z}`)
                             return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
                         }
                         case "mf-m": {
