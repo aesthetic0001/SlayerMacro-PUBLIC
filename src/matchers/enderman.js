@@ -58,31 +58,35 @@ function Matcher(bot) {
         }
         if (bot.slayer.slayer_state === "boss") {
             startPos = this.locate_boss_nametag()
-            if (!startPos) return
+            if (!startPos) startPos = new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)
         }
         Object.values(bot.entities).forEach((entity) => {
-            if (!this.match(entity)) return
-            const {position} = entity
-            if (bot.slayer.slayer_state === "boss") {
+                if (!this.match(entity)) return
+                const {position} = entity
+                if (bot.slayer.slayer_state === "boss") {
+                    if (startPos.equals(new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z))) {
+                        if (position.distanceTo(startPos) > 20) return
+                    }
+                }
                 entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
                 const cost = startPos.distanceTo(position)
                 if (cost < target.cost) {
                     target.cost = cost
                     target.entity = entity
-                }
-            } else {
-                entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
-                const initialCost = startPos.distanceTo(position)
-                const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
-                const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
-                const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
-                const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
-                if (cost < target.cost) {
-                    target.cost = cost
-                    target.entity = entity
+                } else {
+                    entity.isVisible = bot.canSeeBlock(bot.blockAt(position.offset(0, 1, 0))) || bot.canSeeBlock(bot.blockAt(position.offset(0, 2, 0)))
+                    const initialCost = startPos.distanceTo(position)
+                    const yAxisAddition = Math.abs(bot.lastGroundY - position.y) > yAxisDelta ? Math.abs(startPos.y - position.y) * yAxisMultiplier : 1
+                    const minibossPriority = miniboss[tier - 1].includes(entity.attributes[`generic.maxHealth`]) ? minibossMultiplier : 1
+                    const viewMultiplier = entity.isVisible ? 1 : targetNotInViewMultiplier
+                    const cost = initialCost * yAxisAddition * viewMultiplier / minibossPriority
+                    if (cost < target.cost) {
+                        target.cost = cost
+                        target.entity = entity
+                    }
                 }
             }
-        })
+        )
         return target.entity
     }
 }
