@@ -299,6 +299,7 @@ x8YIykDT/X5IMYffIwIDAQAB
         console.log(`In server ${server}`)
         switch (server) {
             case "limbo": {
+                bot.webhook.send(`Bot Limboed`, `The bot process was limboed`, "", "#e8ca1d")
                 bot.emit(`restart`)
                 break;
             }
