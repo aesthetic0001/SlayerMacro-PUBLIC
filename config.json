@@ -17,8 +17,8 @@
   "p_viewer": {
     "enabled": true,
     "port": 3000,
-    "viewDistance": 2,
-    "firstPerson": false
+    "viewDistance": 1,
+    "firstPerson": true
   },
   "logger": {
     "colorfulLog": true,
