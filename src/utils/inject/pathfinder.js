@@ -207,8 +207,7 @@ function inject(bot) {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
             return bot.pathfinding.pathing = false
         }
-
-        if (!bot.target) {
+        if (!bot.target && bot.slayer.slayer_state === "kill") {
             const closestResort = bot.pathfinding.getClosestResort()
             switch (mode) {
                 case "mf-p": {
@@ -216,6 +215,7 @@ function inject(bot) {
                         return
                     }
                     const {x, y, z} = closestResort
+                    console.log(`Going to resort ${x} ${y} ${z}`)
                     return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
                 }
                 case "mf-m": {
