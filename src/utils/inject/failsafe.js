@@ -3,7 +3,7 @@ const {Vec3} = require("vec3");
 
 function inject(bot) {
     let bossBugTicks = 0
-    let stuckTicks = 0
+    let lagbackTicks = 0
     bot.deadInterval = setInterval(() => {
         if (((Date.now() - bot.slayer.last_slayer_complete) / 1000 > 360)) {
             console.log(`Bot seems to be idle. Restarting...`)
@@ -15,22 +15,16 @@ function inject(bot) {
     }, 1000)
     let lastPos = new Vec3(0, 0, 0)
     bot.on(`forcedMove`, () => {
-        console.log(`Force move detected. ${bot.entity.position}. Dist from last lagback pos: ${bot.entity.position.distanceTo(lastPos)}`)
+        if (bot.entity.position.distanceTo(lastPos) === 0) lagbackTicks++
+        else lagbackTicks = 0
+        if (lagbackTicks >= 5) {
+            console.log(`Lots of lagbacks detected. Restarting...`)
+            lagbackTicks = 0
+            bot.chat(commands[bot.config.slayer])
+        }
         lastPos = bot.entity.position.clone()
     })
     bot.on('physicsTick', async () => {
-        if (bot.slayer.lobby_state === "await_start") {
-            if (bot.blockAt(bot.entity.position.offset(0, -1, 0))?.type === 160) {
-                stuckTicks++
-            } else {
-                stuckTicks = 0
-            }
-            if (stuckTicks >= 5) {
-                console.log(`Bot seems to be stuck in a glass pane`)
-                stuckTicks = 0
-                bot.chat(commands[bot.config.slayer])
-            }
-        }
         if (bot.slayer.slayer_state === "boss" && !bot.target && !bot.config.carrier_mode.enabled) {
             bossBugTicks++
         } else {
