@@ -232,7 +232,7 @@ function inject(bot) {
             switch (mode) {
                 case "mf-p": {
                     const {x, y, z} = bot.target.position
-                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
+                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 1))
                     break;
                 }
                 case "mf-m": {
