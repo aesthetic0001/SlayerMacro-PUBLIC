@@ -68,7 +68,7 @@ function inject(bot) {
                     setTimeout(() => {
                         on_cooldown.delete(user)
                     }, 60000 + Math.floor(Math.random() * 10000))
-                    bot.webhook.send(`Macro Accusation`, `**${user}** accused you of using a macro.`, "", "#f8809f")
+                    bot.webhook.send(`Macro Accusation`, `**${user}** accused you of using a macro. Message: \`${match[0][1]}\``, "", "#f8809f")
                     bot.slayer.lobby_state = "responding_to_macro"
                     const chosenMsg = pool[Math.floor(Math.random() * (pool.length))].replaceAll("%PLAYER", user)
                     await sleep(calculateDelay(chosenMsg, word_response_base + (Math.random() * word_response_random)))
