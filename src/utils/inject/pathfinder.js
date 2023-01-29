@@ -83,7 +83,7 @@ function inject(bot) {
 
     bot.on("physicsTick", async () => {
         if (aotving) return bot.lookAt(bot.slayer.beacon_position, true)
-        if (bot.slayer.lobby_state === "beacon" && bot.slayer.beacon_position && aotv_attempts < 10) {
+        if (bot.slayer.lobby_state === "beacon" && bot.slayer.beacon_position && (aotv_attempts < 8 || bot.entity.position.distanceTo(bot.slayer.beacon_position) <= 5)) {
             if (bot.config.slayer_config.aotv_slot) {
                 if (bot.canSeeBlock(bot.blockAt(bot.slayer.beacon_position))) {
                     aotving = true
@@ -129,9 +129,8 @@ function inject(bot) {
     if (bot.config.slayer === "enderman") {
         bot.awaitBeacon = async (beacon) => {
             console.log(`Pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
-            await bot.pathfinder.goto(new GoalBlock(beacon.x, beacon.y + 1, beacon.z)).catch(async (e) => {
+            await bot.pathfinder.goto(new GoalNear(beacon.x, beacon.y, beacon.z, 1)).catch(async (e) => {
                 console.log(e.toString())
-                console.log("Pathing failed, trying again...")
             })
             await sleep(50)
             const blockat = bot.blockAt(beacon)
