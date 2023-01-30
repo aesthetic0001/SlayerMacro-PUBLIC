@@ -17,6 +17,7 @@ function inject(bot) {
     }, 1000)
     let lastPos = new Vec3(0, 0, 0)
     bot.on(`forcedMove`, () => {
+        if (bot.slayer.lobby_state !== "await_start") return
         if (bot.entity.position.distanceTo(lastPos) === 0) lagbackTicks++
         else lagbackTicks = 0
         if (lagbackTicks >= 5) {
