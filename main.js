@@ -264,13 +264,14 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on('end', async () => {
         console.log(`Bot disconnected`)
         bot.webhook.send(`Bot Died`, `The bot process has terminated`, "", "#e8ca1d")
-        bot.viewer.close()
-        bot.end()
-        bot.removeAllListeners()
-        bot._client.removeAllListeners()
-        clearInterval(bot.deadInterval)
-        await sleep(5000)
-        main()
+        process.exit(0)
+        // bot.viewer.close()
+        // bot.end()
+        // bot.removeAllListeners()
+        // bot._client.removeAllListeners()
+        // clearInterval(bot.deadInterval)
+        // await sleep(5000)
+        // main()
     })
 
     bot.on('physicsTick', async () => {
@@ -342,13 +343,15 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.once('restart', async () => {
-        bot.viewer.close()
-        bot.end()
-        bot.removeAllListeners()
-        bot._client.removeAllListeners()
-        clearInterval(bot.deadInterval)
-        await sleep(5000)
-        main()
+        console.log(`bot restarting`)
+        process.exit(0)
+        // bot.viewer.close()
+        // bot.end()
+        // bot.removeAllListeners()
+        // bot._client.removeAllListeners()
+        // clearInterval(bot.deadInterval)
+        // await sleep(5000)
+        // main()
     })
 }
 
