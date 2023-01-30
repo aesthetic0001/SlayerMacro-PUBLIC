@@ -32,8 +32,8 @@
     "rigorous_debug": false
   },
   "aura": {
-    "min_range": 4,
-    "max_range": 4.2,
+    "min_range": 3.8,
+    "max_range": 4,
     "through_block": true
   },
   "chat_monitor": {
