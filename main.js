@@ -71,7 +71,7 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     console.log(`Logging into minecraft...`)
 
-    const bot = mineflayer.createBot({
+    let bot = mineflayer.createBot({
         username: "aesthetic0001",
         auth: 'microsoft',
         version: "1.8.9",
@@ -344,14 +344,14 @@ x8YIykDT/X5IMYffIwIDAQAB
 
     bot.once('restart', async () => {
         // console.log(`bot restarting`)
-        // process.exit(0)
-        bot.viewer.close()
-        bot.end()
-        bot.removeAllListeners()
-        bot._client.removeAllListeners()
-        clearInterval(bot.deadInterval)
-        await sleep(5000)
-        main()
+        if (process.pkg?.entrypoint) {
+            bot.viewer.close()
+            bot.end()
+            bot = null
+            main()
+        } else {
+            process.exit(0)
+        }
     })
 }
 

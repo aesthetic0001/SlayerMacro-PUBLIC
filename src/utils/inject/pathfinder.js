@@ -8,7 +8,7 @@ const {sleep} = require("../time");
 const {Vec3} = require("vec3");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
-const {GoalBlock, GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
+const {GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
 let nextDirection = "left"
 let summonedSouls = false
 const {
@@ -90,19 +90,11 @@ function inject(bot) {
                     console.log("Beacon in sight - aotving")
                     bot.pathfinder.setGoal(null)
                     bot.setControlState("sneak", true)
-                    await bot.lookAt(bot.slayer.beacon_position, true)
+                    await bot.lookAt(bot.slayer.beacon_position.offset(0, 0.3, 0), true)
                     await sleep(50)
                     bot.silentUse(bot.config.slayer_config.aotv_slot - 1)
-                    const blockat = bot.blockAt(bot.slayer.beacon_position)
-                    await sleep(100)
                     aotv_attempts++
                     aotving = false
-                    if (blockat?.type === 138) {
-                        console.log("Beacon did not get hit by etherwarp")
-                    } else {
-                        console.log("Hit beacon!")
-                        return bot.slayer.lobby_state = "await_start"
-                    }
                 }
             }
         }
@@ -128,25 +120,24 @@ function inject(bot) {
 
     if (bot.config.slayer === "enderman") {
         bot.awaitBeacon = async (beacon) => {
+            if (bot.slayer.lobby_state !== "beacon") return
             console.log(`Pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
-            await bot.pathfinder.goto(new GoalNear(beacon.x, beacon.y, beacon.z, 1)).catch(async (e) => {
+            await bot.pathfinder.goto(new GoalNear(beacon.x, beacon.y + 1, beacon.z, 1)).catch(async (e) => {
                 console.log(e.toString())
             })
-            await sleep(50)
-            const blockat = bot.blockAt(beacon)
-            if (blockat?.type === 138) {
-                console.log("Beacon did not get hit. Retrying")
-                await sleep(50)
-                return bot.awaitBeacon(beacon)
-            } else {
-                bot.viewer.erase('beacon')
-                console.log("Hit beacon!")
-                return bot.slayer.lobby_state = "await_start"
-            }
+            return bot.awaitBeacon(beacon)
         }
 
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
+            if (oldBlock?.type === 138 && newBlock?.type === 0) {
+                if (oldBlock.position.equals(bot.slayer.beacon_position)) {
+                    console.log("Beacon got hit!")
+                    bot.pathfinder.setGoal(null)
+                    bot.slayer.lobby_state = "await_start"
+                    bot.viewer.erase('beacon')
+                }
+            }
             if (newBlock?.type === 138) {
                 if (newBlock.position.distanceTo(new Vec3(bot.entity.position.x, bot.lastGroundY, bot.entity.position.z)) >= 15) return
                 bot.viewer.drawLine('beacon', [newBlock.position, newBlock.position.offset(0, 5, 0)], 'aqua')

@@ -1,9 +1,9 @@
 const {sleep} = require("../time");
 const regex = /^(?:\[.*?] )?([^:]{1,16}): (.*)/
 const rng_drop_message = /(VERY RARE|CRAZY RARE|INSANE) DROP!  \(([a-zA-Z ]*)\)/
-const on_cooldown = new Set()
 
 function inject(bot) {
+    const on_cooldown = new Set()
     const {chat_monitor} = bot.detectionMessages
     const pool = chat_monitor
     const {
