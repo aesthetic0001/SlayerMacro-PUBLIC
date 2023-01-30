@@ -31,6 +31,15 @@ if (!process.pkg?.entrypoint) {
 
 const utilityWorker = new Worker(path.join(__dirname, 'src/threads/utilityThread.js'))
 
+process.on("uncaughtException", async (exception) => {
+    if (exception.toString().includes("GoalChanged")) return
+    if (exception.toString().includes("profile")) {
+        console.log(`XBOX Login Error. Restarting process`)
+        return main()
+    }
+    console.log(exception.stack)
+})
+
 async function main() {
     initRPC()
     const key = config.auth_key
@@ -99,15 +108,6 @@ x8YIykDT/X5IMYffIwIDAQAB
     }
 
     bot.webhook = initHook(config.webhook_url, bot._client.uuid)
-
-    process.on("uncaughtException", async (exception) => {
-        if (exception.toString().includes("GoalChanged")) return
-        if (exception.toString().includes("profile")) {
-            console.log(`XBOX Login Error. Restarting process`)
-            return main()
-        }
-        console.log(exception.stack)
-    })
 
     bot.detectionMessages = detectionMessages
 
@@ -264,14 +264,14 @@ x8YIykDT/X5IMYffIwIDAQAB
     bot.on('end', async () => {
         console.log(`Bot disconnected`)
         bot.webhook.send(`Bot Died`, `The bot process has terminated`, "", "#e8ca1d")
-        process.exit(0)
-        // bot.viewer.close()
-        // bot.end()
-        // bot.removeAllListeners()
-        // bot._client.removeAllListeners()
-        // clearInterval(bot.deadInterval)
-        // await sleep(5000)
-        // main()
+        // process.exit(0)
+        bot.viewer.close()
+        bot.end()
+        bot.removeAllListeners()
+        bot._client.removeAllListeners()
+        clearInterval(bot.deadInterval)
+        await sleep(5000)
+        main()
     })
 
     bot.on('physicsTick', async () => {
@@ -343,15 +343,15 @@ x8YIykDT/X5IMYffIwIDAQAB
     })
 
     bot.once('restart', async () => {
-        console.log(`bot restarting`)
-        process.exit(0)
-        // bot.viewer.close()
-        // bot.end()
-        // bot.removeAllListeners()
-        // bot._client.removeAllListeners()
-        // clearInterval(bot.deadInterval)
-        // await sleep(5000)
-        // main()
+        // console.log(`bot restarting`)
+        // process.exit(0)
+        bot.viewer.close()
+        bot.end()
+        bot.removeAllListeners()
+        bot._client.removeAllListeners()
+        clearInterval(bot.deadInterval)
+        await sleep(5000)
+        main()
     })
 }
 
