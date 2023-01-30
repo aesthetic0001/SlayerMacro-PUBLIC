@@ -130,7 +130,8 @@ function inject(bot) {
 
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (bot.slayer.lobby_state !== "await_start" || bot.slayer.slayer_state !== "boss") return
-            if (oldBlock?.type === 138 && newBlock?.type === 0) {
+            if (oldBlock?.type === 138 && newBlock?.type !== 138 && bot.slayer.beacon_position) {
+                console.log(oldBlock.position, bot.slayer.beacon_position)
                 if (oldBlock.position.equals(bot.slayer.beacon_position)) {
                     console.log("Beacon got hit!")
                     bot.pathfinder.setGoal(null)
