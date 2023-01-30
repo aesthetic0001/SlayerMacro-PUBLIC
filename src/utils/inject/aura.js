@@ -2,10 +2,11 @@ const {heights} = require("../../constants/lookHeights");
 const Item = require('prismarine-item')("1.8.9")
 const {RaycastIterator} = require('prismarine-world').iterators
 const {Vec3} = require("vec3");
-let toggled = false
-let fotAvailable = true
 
 function inject(bot) {
+    let toggled = false
+    let fotAvailable = true
+
     function trueDistance(bot, startPos = bot.entity.position, targetPos, height, width = 0.3) {
         const {x, y, z} = startPos.offset(0, 1.62, 0)
         const aabb = bot.getEntityAABB({
