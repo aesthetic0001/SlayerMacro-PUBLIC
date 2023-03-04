@@ -50,7 +50,7 @@ function inject(bot) {
 
     bot.on('windowClose', async (window) => {
         if (!window) return
-        const windowTitle = JSON.parse(window.title).translate
+        const windowTitle = JSON.parse(window.title).extra[0].text
         if (windowTitle === "Confirm") {
             console.log(`Maddox handled`)
             await sleep(1000)
@@ -60,7 +60,7 @@ function inject(bot) {
 
     bot.on('windowOpen', async (window) => {
         if (!window) return
-        const windowTitle = JSON.parse(window.title).translate
+        const windowTitle = JSON.parse(window.title).extra[0].text
         console.log(`> Window opened: ${windowTitle}`)
         bot.actionId = 0
         if (windowTitle.startsWith("Bazaar")) {
