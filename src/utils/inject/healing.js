@@ -19,7 +19,9 @@ function inject(bot) {
         const currentSlot = bot.quickBarSlot
         bot.setQuickBarSlot(slot)
         bot.rightClick()
-        bot.setQuickBarSlot(currentSlot)
+        if (bot.config.silentUse) {
+            bot.setQuickBarSlot(currentSlot)
+        }
     }
 
     bot.on('messagestr', (msg, position) => {
