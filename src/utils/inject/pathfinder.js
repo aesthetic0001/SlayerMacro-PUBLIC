@@ -243,7 +243,10 @@ function inject(bot) {
         }
         if (bot.entity.isCollidedHorizontally) stuckTicks++
         else stuckTicks = 0
-        if (stuckTicks >= 10) bot.setControlState("jump", bot.entity.isCollidedHorizontally)
+        if (stuckTicks >= 10) {
+            bot.setControlState("jump", true)
+            stuckTicks = 0
+        } else bot.setControlState("jump", false)
         if (bot.entity.isCollidedVertically) {
             collisionTicks++
         } else {
