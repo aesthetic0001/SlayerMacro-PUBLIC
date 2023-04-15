@@ -1,5 +1,5 @@
 const modes = {
-    "zombie": "mf-p",
+    "zombie": "mf-m",
     "wolf": "mf-m",
     "spider": "mf-p",
     "enderman": "mf-p"
