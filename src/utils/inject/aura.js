@@ -26,7 +26,7 @@ function inject(bot) {
             fotAvailable = false
             setTimeout(() => {
                 fotAvailable = true
-            }, bot.config.slayer_config.fot_delay)
+            }, bot.config.slayer_config.fot_equivalent_delay)
             bot.silentUse(bot.config.slayer_config.fot_equivalent_slot - 1)
         } else {
             bot.attackAtCursor("left")
