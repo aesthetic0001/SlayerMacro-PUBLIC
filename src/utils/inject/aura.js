@@ -100,9 +100,10 @@ function inject(bot) {
         if (bot.target) {
             switch (bot.slayer.slayer_state) {
                 case "kill": {
-                    bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 20 && bot.entityAtCursor(20)) {
                         bot.fotAttack()
+                    } else {
+                        bot.setQuickBarSlot(bot.config.slayer_config.main_weapon - 1)
                     }
                     break;
                 }
