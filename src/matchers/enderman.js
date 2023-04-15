@@ -10,7 +10,7 @@ function Matcher(bot) {
     const {minibossMultiplier} = weights.global
     const slayerMobtype = slayer.charAt(0).toUpperCase() + slayer.slice(1)
     if (!bot.config.only_kill_own_boss) miniboss[tier - 1].push(boss[tier - 1])
-    const killState = [...miniboss[tier - 1], ...spawn]
+    const killState = new Set([...miniboss[tier - 1], ...spawn])
     this.locate_boss_nametag = () => {
         for (const entity of Object.values(bot.entities)) {
             if (entity.name === "ArmorStand") {
@@ -43,7 +43,7 @@ function Matcher(bot) {
         switch (bot.slayer.slayer_state) {
             case "kill": {
                 if (entity.position.distanceTo(new Vec3(-587, 12, -309)) <= 25 && Math.abs(entity.position.y - 12) <= 5) return false;
-                return killState.includes(entity.attributes[`generic.maxHealth`].value)
+                return killState.has(entity.attributes[`generic.maxHealth`].value)
             }
             case "boss": {
                 return boss[tier - 1] === entity.attributes[`generic.maxHealth`].value
