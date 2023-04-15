@@ -9,15 +9,11 @@ const {Vec3} = require("vec3");
 const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
 const {GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
+const {loader} = require("@nxg-org/mineflayer-smooth-look");
+const TWEEN = require("@tweenjs/tween.js");
+
 let nextDirection = "left"
 let summonedSouls = false
-const {
-    ProximityHeuristic,
-    ConformityHeuristic,
-    DistanceHeuristic,
-    DangerHeuristic
-} = movement.heuristics
-
 let stuckTicks = 0
 let collisionTicks = 0
 let placedOrb = false
@@ -25,6 +21,9 @@ let placedOrb = false
 function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
     const {yAxisDelta, yAxisMultiplier} = weights[bot.config.slayer]
+
+    bot.loadPlugin(loader);
+    bot.smoothLook.setEasing(TWEEN.Easing.Quartic.Out)
 
     const mode = modes[bot.config.slayer]
 
@@ -47,14 +46,9 @@ function inject(bot) {
 
     switch (mode) {
         case "mf-m": {
-            const plugin = movement.getPlugin(
-                new ProximityHeuristic(1),
-                new ConformityHeuristic(0.5),
-                new DistanceHeuristic(3, 3, 5),
-                new DangerHeuristic(1, 3, 10, 0.3)
-            )
-
-            bot.loadPlugin(plugin)
+            bot.loadPlugin(movement.plugin)
+            const { Default } = bot.movement.goals
+            bot.movement.setGoal(Default)
             break;
         }
     }
@@ -210,7 +204,11 @@ function inject(bot) {
                             return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
                         }
                         case "mf-m": {
-                            return bot.movement.steer(closestResort, 16, false)
+                            bot.movement.heuristic.get('proximity')
+                                .target(closestResort)
+                            // move towards the nearest entity
+                            const yaw = bot.movement.getYaw(240, 15, 1)
+                            return bot.smoothLook.look(yaw, bot.entity.pitch, 500 + Math.random() * 500)
                         }
                     }
                     return
@@ -228,13 +226,17 @@ function inject(bot) {
                     break;
                 }
                 case "mf-m": {
-                    bot.movement.steer(bot.target.position, 16, false)
+                    bot.movement.heuristic.get('proximity')
+                        .target(bot.target.position)
+                    // move towards the nearest entity
+                    const yaw = bot.movement.getYaw(240, 15, 1)
+                    bot.smoothLook.look(yaw, bot.entity.pitch, 100 + Math.random() * 350)
                     break;
                 }
             }
         } else {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
-            bot.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), true)
+            bot.smoothLook.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), 350 + Math.random() * 350)
         }
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5 && Math.abs(bot.entity.position.y - bot.target.position.y) <= 5)
