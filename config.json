@@ -12,7 +12,7 @@
   "nicked_ign": "",
   "carrier_mode": {
     "enabled": false,
-    "carry_ign": "ForrealLava"
+    "carry_ign": ""
   },
   "p_viewer": {
     "enabled": false,
@@ -28,7 +28,7 @@
     "prefix": "%USERNAME% >"
   },
   "debug": {
-    "party_ign": "ForrealLava",
+    "party_ign": "",
     "rigorous_debug": false
   },
   "aura": {
