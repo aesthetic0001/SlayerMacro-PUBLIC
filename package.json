@@ -4,6 +4,8 @@
   "license": "Proprietary",
   "version": "1.0.0",
   "dependencies": {
+    "@nxg-org/mineflayer-smooth-look": "^0.2.1",
+    "@tweenjs/tween.js": "^19.0.0",
     "archiver": "^5.3.1",
     "axios": "^0.27.2",
     "discord-rpc": "^4.0.1",
@@ -13,7 +15,7 @@
     "javascript-obfuscator": "^4.0.0",
     "minecraft-data": "^2.115.2",
     "mineflayer": "github:aesthetic0001/mineflayer#master",
-    "mineflayer-movement": "^0.2.1",
+    "mineflayer-movement": "^0.4.2",
     "mineflayer-pathfinder": "^1.9.1",
     "prismarine-chat": "^1.8.0",
     "prismarine-item": "^1.11.2",
