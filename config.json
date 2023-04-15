@@ -3,10 +3,10 @@
   "tier": 4,
   "only_kill_own_boss": true,
   "assume_autoslayer": true,
-  "antikb": true,
-  "maddox_slot": 6,
-  "wither_blade_slot": 1,
-  "wand_slot": 4,
+  "antikb": false,
+  "maddox_slot": 4,
+  "wither_blade_slot": 0,
+  "wand_slot": 3,
   "silentUse": false,
   "speed_multiplier": 11,
   "webhook_url": "",
@@ -15,21 +15,8 @@
     "enabled": false,
     "carry_ign": ""
   },
-  "p_viewer": {
-    "enabled": false,
-    "port": 3000,
-    "viewDistance": 2,
-    "firstPerson": false
-  },
-  "logger": {
-    "colorfulLog": true,
-    "logDate": true,
-    "logChat": true,
-    "logConsole": true,
-    "prefix": "%USERNAME% >"
-  },
   "debug": {
-    "party_ign": "",
+    "party_ign": "T3rn",
     "rigorous_debug": false
   },
   "aura": {
@@ -70,6 +57,13 @@
       "aotv_slot": 5,
       "soul_slot": 0
     }
+  },
+  "logger": {
+    "colorfulLog": true,
+    "logDate": true,
+    "logChat": true,
+    "logConsole": true,
+    "prefix": "%USERNAME% >"
   },
   "auth_key": ""
 }
