@@ -25,24 +25,16 @@ const health = {...initialHealth}
 
 Object.keys(health).forEach((mob) => {
     const newHealth = new Set(health[mob].spawn)
-    const newMiniboss = new Set(health[mob].miniboss)
-    const newBoss = new Set(health[mob].boss)
     health[mob].spawn.forEach((originalHealth) => {
         // offset by 2x and 3x for derpy
         newHealth.add(originalHealth * 2)
         newHealth.add(originalHealth * 3)
     })
-    health[mob].miniboss.forEach((originalHealth) => {
-        // offset by 2x and 3x for derpy
-        newMiniboss.add(originalHealth * 2)
+    health[mob].miniboss.forEach((tier, index) => {
+        health[mob].miniboss[index].forEach((originalHealth) => {
+            health[mob].miniboss[index].push(originalHealth * 2)
+        })
     })
-    health[mob].boss.forEach((originalHealth) => {
-        // offset by 2x and 3x for derpy
-        newBoss.add(originalHealth * 2)
-    })
-    health[mob].spawn = [...newHealth]
-    health[mob].miniboss = [...newMiniboss]
-    health[mob].boss = [...newBoss]
 })
 
 module.exports = {
