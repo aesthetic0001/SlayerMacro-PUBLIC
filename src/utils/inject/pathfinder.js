@@ -40,7 +40,7 @@ function inject(bot) {
     bot.defaultMove.scafoldingBlocks = []
     bot.defaultMove.allowFreeMotion = true
     bot.defaultMove.blocksToAvoid.add(171)
-    bot.pathfinder.thinkTimeout = 2500
+    bot.pathfinder.thinkTimeout = 10000
     bot.pathfinder.tickTimeout = 40
     bot.pathfinder.setMovements(bot.defaultMove)
 
