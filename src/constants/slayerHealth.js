@@ -24,11 +24,10 @@ const initialHealth = {
 const health = {...initialHealth}
 
 Object.keys(health).forEach((mob) => {
-    const newHealth = new Set(health[mob].spawn)
     health[mob].spawn.forEach((originalHealth) => {
         // offset by 2x and 3x for derpy
-        newHealth.add(originalHealth * 2)
-        newHealth.add(originalHealth * 3)
+        health[mob].spawn.push(originalHealth * 2)
+        health[mob].spawn.push(originalHealth * 3)
     })
     health[mob].miniboss.forEach((tier, index) => {
         health[mob].miniboss[index].forEach((originalHealth) => {
