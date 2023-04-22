@@ -40,7 +40,7 @@ function inject(bot) {
     bot.defaultMove.scafoldingBlocks = []
     bot.defaultMove.allowFreeMotion = true
     bot.defaultMove.blocksToAvoid.add(171)
-    bot.pathfinder.thinkTimeout = 10000
+    bot.pathfinder.thinkTimeout = 30000
     bot.pathfinder.tickTimeout = 40
     bot.pathfinder.setMovements(bot.defaultMove)
 
@@ -241,9 +241,9 @@ function inject(bot) {
         if (bot.config.slayer === "enderman") {
             bot.setControlState("sneak", bot.entity.position.xzDistanceTo(bot.target.position) <= 5 && Math.abs(bot.entity.position.y - bot.target.position.y) <= 5)
         }
-        if (bot.entity.isCollidedHorizontally) stuckTicks++
+        if (bot.entity.isCollidedHorizontally || bot.blockAt(bot.entity.position)?.name.includes("water")) stuckTicks++
         else stuckTicks = 0
-        if (stuckTicks >= 10) {
+        if (stuckTicks >= 5) {
             bot.setControlState("jump", true)
             stuckTicks = 0
         } else bot.setControlState("jump", false)
