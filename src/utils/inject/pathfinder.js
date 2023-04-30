@@ -275,18 +275,20 @@ function inject(bot) {
                     bot.setControlState(nextDirection === "left" ? "right" : "left", false)
                     bot.setControlState(nextDirection, true)
                     if (bot.entity.position.distanceTo(bot.target.position) <= 1) {
-                        bot.setControlState("sneak", false)
+                        bot.setControlState("sneak", true)
                         bot.setControlState("back", true)
-                    } else if (bot.entity.position.distanceTo(bot.target.position) <= 3) {
-                        bot.setControlState('back', true)
+                    } else if (bot.entity.position.distanceTo(bot.target.position) <= 2) {
+                        bot.setControlState("sneak", true)
                     } else if (bot.entity.position.distanceTo(bot.target.position) >= 3.5) {
                         bot.setControlState(nextDirection, true)
                         bot.setControlState('forward', true)
                         bot.setControlState('sprint', true)
+                        bot.setControlState("sneak", true)
                     } else {
                         bot.setControlState("back", false)
                         bot.setControlState('forward', false)
                         bot.setControlState('sprint', false)
+                        bot.setControlState("sneak", false)
                     }
                     break;
                 }
