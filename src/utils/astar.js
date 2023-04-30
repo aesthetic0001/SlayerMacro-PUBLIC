@@ -4,6 +4,7 @@ const debug = false
 const STRAIGHT_COST = 1
 const DIAGONAL_COST = parseInt(Math.sqrt(2).toFixed(5))
 const maxTimePerTick = 30
+const maxDropDown = 10
 
 class Node {
     constructor(parent, pos, g = 0, h = 0) {
@@ -27,6 +28,7 @@ function reversePath(end) {
     return path
 }
 
+
 function stringified() {
     return `${this.x}-${this.y}-${this.z}`
 }
@@ -40,6 +42,16 @@ function inject(bot) {
     bot.on('physicsTick', () => {
         timeRemaining = maxTimePerTick
     })
+
+    function findLowestBlock(position) {
+        let y = position.y
+        while (y > 0 && position.y - y <= maxDropDown) {
+            const block = bot.blockAt(new Vec3(position.z, y, position.x))
+            if (block?.type !== 0) return new Vec3(position.z, y, position.x)
+            y--
+        }
+        return false
+    }
 
     // todo: allow dropping down
     astar.pathfind = function (target, source, radius, timeout) {
@@ -92,11 +104,13 @@ function inject(bot) {
 
                         // moving to a blocked node is not allowed
                         if (bot.blockAt(neighbor.pos)?.type !== 0) continue
-                        // cant stand on nothing
-                        if (bot.blockAt(neighbor.pos.offset(0, -1, 0)).type === 0) continue
+                        // cant stand on nothing UNLESS you are trying to drop down
+                        if (bot.blockAt(neighbor.pos.offset(0, -1, 0)).type === 0 && dy !== -1) continue
                         // must have two blocks above you at all times
                         if (bot.blockAt(neighbor.pos.offset(0, 1, 0)).type !== 0 || bot.blockAt(neighbor.pos.offset(0, 2, 0)).type !== 0) continue
                         // cannot move diagonally if there are blocks in the way
+                        let dropdownTo = null
+                        if (dy === -1 && bot.blockAt(neighbor.pos.offset(0, -1, 0)).type === 0) dropdownTo = findLowestBlock(neighbor.pos)
                         if (dx !== 0 && dz !== 0 && ((
                                 bot.blockAt(neighbor.pos.offset(-dx, 2 + -dy, 0)).type !== 0
                                 && bot.blockAt(neighbor.pos.offset(0, 2 + -dy, -dz)).type !== 0))
@@ -107,7 +121,8 @@ function inject(bot) {
                             || (bot.blockAt(neighbor.pos.offset(-dx, 2 + -dy, 0)).type !== 0
                                 && bot.blockAt(neighbor.pos.offset(0, 1 + -dy, -dz)).type !== 0)) continue
                         // todo: think about dy and if it should be diagonal or not
-                        neighbor.g = current.g + ((dx !== 0 && dz !== 0) ? STRAIGHT_COST : DIAGONAL_COST)
+                        if (dropdownTo) neighbor.pos = dropdownTo
+                        neighbor.g = dropdownTo ? neighbor.pos.distanceTo(source) : (current.g + ((dx !== 0 && dz !== 0) ? STRAIGHT_COST : DIAGONAL_COST))
                         neighbor.h = neighbor.pos.distanceTo(target)
                         neighbor.f = neighbor.g + neighbor.h
                         if (debug) console.log(`neighbor: ${neighbor.pos.stringified()}, f: ${neighbor.f}, g: ${neighbor.g}, h: ${neighbor.h}`)

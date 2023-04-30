@@ -22,6 +22,7 @@ function inject(bot) {
     }
 
     pathfind.goto = function (pos, radius = 3, timeout = 1000) {
+        console.log(pos)
         if (bot.entity.position.distanceTo(pos) < radius) return bot.clearControlStates()
         let result
         if (physics.canStraightLine([pos.floored()])) {
@@ -38,6 +39,7 @@ function inject(bot) {
         }
         if (!pathfind.currentGoal?.equals(pos.floored())) {
             ticksSinceNewNode = 0
+            retries = 0
             pathfind.currentRadius = radius
             pathfind.currentGoal = pos.floored()
             return pathfind.followPath(result.path)
@@ -50,20 +52,18 @@ function inject(bot) {
         pathfind.currentGoal = null
         ticksSinceNewNode = 0
         bot.clearControlStates()
+        retries = 0
     }
 
     let lastOnGroundY = 0
     let ticksSinceNewNode = 0
+    let retries = 0
 
     bot.on(`physicsTick`, () => {
         if (bot.entity.onGround) lastOnGroundY = bot.entity.position.y
         if (!pathfind.currentPath || !pathfind.currentPath[0]) return
         if (bot.entity.position.distanceTo(pathfind.currentGoal) < pathfind.currentRadius && bot.entity.onGround) {
-            bot.emit('pathfind:done')
-            pathfind.currentPath = null
-            pathfind.currentGoal = null
-            ticksSinceNewNode = 0
-            bot.clearControlStates()
+            pathfind.stop()
             return;
         }
         const lastOnGround = new Vec3(bot.entity.position.x, lastOnGroundY, bot.entity.position.z)
@@ -78,13 +78,19 @@ function inject(bot) {
             console.log(`Path to ${pathfind.currentGoal} failed. Recalculating...`)
             pathfind.goto(pathfind.currentGoal, pathfind.currentRadius)
             ticksSinceNewNode = 0
+            retries++
+            return
+        }
+        if (retries >= 5) {
+            console.log(`Path to ${pathfind.currentGoal} failed 5 times. Stopping...`)
+            pathfind.stop()
             return
         }
         // find the yaw needed to look at pathfind.currentPath[0].offset(0.5, 1.62, 0.5)
         const delta = currentNode.minus(bot.entity.position.offset(0, bot.entity.height, 0))
         const deltaY = currentNode.y - bot.entity.position.y
         const yaw = Math.atan2(-delta.x, -delta.z)
-        bot.smoothLook.look(yaw, 0, 50 + Math.random() * 100)
+        bot.smoothLook.look(yaw, (Math.random() > 0.5 ? -Math.random() * 0.2 : Math.random() * 0.2), 100 + Math.random() * 100)
         bot.setControlState('jump', deltaY !== 0 && bot.entity.isCollidedHorizontally)
         bot.setControlState('forward', true)
         bot.setControlState('sprint', bot.entity.onGround || bot.entity.isCollidedHorizontally)

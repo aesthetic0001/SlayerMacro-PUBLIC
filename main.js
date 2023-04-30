@@ -227,7 +227,7 @@ x8YIykDT/X5IMYffIwIDAQAB
             bot.pickingUp = true
             if (!bot.lastTargetPosition) return console.log("No last target position... weird!")
             console.log(`Going to ${bot.lastTargetPosition}`)
-            await bot.pathfinder.goto(new GoalNearXZ(bot.lastTargetPosition.x, bot.lastTargetPosition.z, 1))
+            await bot.pathfinder.goto(bot.lastTargetPosition)
             await sleep(1000)
             console.log(`Pickup complete`)
             bot.slayer.lobby_state = "await_start"
@@ -343,6 +343,8 @@ x8YIykDT/X5IMYffIwIDAQAB
             }
         }
     })
+
+    bot.setMaxListeners(25)
 
     bot.once('restart', async () => {
         // console.log(`bot restarting`)
