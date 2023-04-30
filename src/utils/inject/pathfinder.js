@@ -227,11 +227,16 @@ function inject(bot) {
                     break;
                 }
                 case "mf-m": {
-                    bot.movement.heuristic.get('proximity')
-                        .target(bot.target.position)
-                    // move towards the nearest entity
-                    const yaw = bot.movement.getYaw(240, 15, 1)
-                    bot.smoothLook.look(yaw, bot.entity.pitch, 100 + Math.random() * 350)
+                    if (bot.target.position.distanceTo(bot.entity.position) > 15) {
+                        const {x, y, z} = bot.target.position
+                        bot.pathfinder.setGoal(new GoalNear(x, y, z, 1))
+                    } else {
+                        bot.pathfinder.setGoal(null)
+                        bot.movement.heuristic.get('proximity')
+                            .target(bot.target.position)
+                        const yaw = bot.movement.getYaw(240, 15, 1)
+                        bot.smoothLook.look(yaw, (Math.random() > 0.5 ? -Math.random() * 0.2 : Math.random() * 0.2), 150 + Math.random() * 350)
+                    }
                     break;
                 }
             }
