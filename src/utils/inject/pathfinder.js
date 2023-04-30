@@ -6,9 +6,10 @@ const {once} = require('events')
 const movement = require("mineflayer-movement")
 const {sleep} = require("../time");
 const {Vec3} = require("vec3");
-const pathfinder = require('mineflayer-pathfinder').pathfinder
+// const pathfinder = require('mineflayer-pathfinder').pathfinder
 const Movements = require('mineflayer-pathfinder').Movements
-const {GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
+// const {GoalNear, GoalFollow} = require('mineflayer-pathfinder').goals
+const pathfinder = require("../pathfind.js");
 const {loader} = require("@nxg-org/mineflayer-smooth-look");
 const TWEEN = require("@tweenjs/tween.js");
 
@@ -22,6 +23,7 @@ function inject(bot) {
     const resortLocations = locations[bot.config.slayer]
     const {yAxisDelta, yAxisMultiplier} = weights[bot.config.slayer]
 
+    pathfinder(bot)
     bot.loadPlugin(loader);
     bot.smoothLook.setEasing(TWEEN.Easing.Quartic.Out)
 
@@ -31,18 +33,6 @@ function inject(bot) {
 
     bot.pathfinding = {}
     bot.pathfinding.pathing = false
-
-    const mcData = require('minecraft-data')("1.8.9")
-    bot.loadPlugin(pathfinder)
-    bot.defaultMove = new Movements(bot, mcData)
-    bot.defaultMove.canDig = false
-    bot.defaultMove.allowParkour = false
-    bot.defaultMove.scafoldingBlocks = []
-    bot.defaultMove.allowFreeMotion = true
-    bot.defaultMove.blocksToAvoid.add(171)
-    bot.pathfinder.thinkTimeout = 30000
-    bot.pathfinder.tickTimeout = 40
-    bot.pathfinder.setMovements(bot.defaultMove)
 
     switch (mode) {
         case "mf-m": {
@@ -82,7 +72,7 @@ function inject(bot) {
                 if (bot.canSeeBlock(bot.blockAt(bot.slayer.beacon_position))) {
                     aotving = true
                     console.log("Beacon in sight - aotving")
-                    bot.pathfinder.setGoal(null)
+                    bot.pathfinder.stop()
                     bot.setControlState("sneak", true)
                     await bot.lookAt(bot.slayer.beacon_position.offset(0, 0.2, 0), true)
                     await sleep(50)
@@ -116,18 +106,15 @@ function inject(bot) {
         bot.awaitBeacon = async (beacon) => {
             if (bot.slayer.lobby_state !== "beacon") return
             console.log(`Pathing to ${beacon.x} ${beacon.y} ${beacon.z}`)
-            await bot.pathfinder.goto(new GoalNear(beacon.x, beacon.y + 1, beacon.z, 1)).catch(async (e) => {
-                console.log(e.toString())
-            })
+            bot.pathfinder.goto(new Vec3(beacon.x, beacon.y + 1, beacon.z), 0.5)
             return bot.awaitBeacon(beacon)
         }
 
         bot.world.on('blockUpdate', async (oldBlock, newBlock) => {
             if (oldBlock?.type === 138 && newBlock?.type !== 138 && bot.slayer.beacon_position) {
-                console.log(oldBlock.position, bot.slayer.beacon_position)
                 if (oldBlock.position.equals(bot.slayer.beacon_position)) {
                     console.log("Beacon got hit!")
-                    bot.pathfinder.setGoal(null)
+                    bot.pathfinder.stop()
                     bot.slayer.lobby_state = "await_start"
                     bot.viewer.erase('beacon')
                 }
@@ -144,7 +131,7 @@ function inject(bot) {
                 bot.slayer.beacon_position = newBlock.position
                 bot.aura(false)
                 bot.clearControlStates()
-                bot.pathfinder.setGoal(null)
+                bot.pathfinder.stop()
                 await bot.awaitBeacon(newBlock.position)
             }
         })
@@ -191,7 +178,7 @@ function inject(bot) {
                         return bot.pathfinding.setGoal(new GoalFollow(toBeCarried, 1))
                     }
                     bot.clearControlStates()
-                    if (mode === "mf-p") bot.pathfinder.setGoal(null)
+                    if (mode === "mf-p") bot.pathfinder.stop()
                     bot.pathfinding.pathing = false
                     return
                 }
@@ -200,8 +187,7 @@ function inject(bot) {
                     switch (mode) {
                         case "mf-p": {
                             if (!closestResort) return
-                            const {x, y, z} = closestResort
-                            return bot.pathfinder.setGoal(new GoalNear(x, y, z, 3))
+                            return bot.pathfinder.goto(closestResort, 3)
                         }
                         case "mf-m": {
                             bot.movement.heuristic.get('proximity')
@@ -222,7 +208,7 @@ function inject(bot) {
             switch (mode) {
                 case "mf-p": {
                     const {x, y, z} = bot.target.position
-                    bot.pathfinder.setGoal(new GoalNear(x, y, z, 1))
+                    bot.pathfinder.goto(x, y, z, 3)
                     break;
                 }
                 case "mf-m": {
@@ -235,7 +221,7 @@ function inject(bot) {
                 }
             }
         } else {
-            if (mode === "mf-p") bot.pathfinder.setGoal(null)
+            if (mode === "mf-p") bot.pathfinder.stop()
             bot.smoothLook.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), 350 + Math.random() * 350)
         }
         if (bot.config.slayer === "enderman") {
