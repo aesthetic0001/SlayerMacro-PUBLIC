@@ -52,6 +52,10 @@ function inject(bot) {
             bot.movement.setGoal(Default)
             break;
         }
+        case "mf-sp": {
+            require('../simplepathfind/pathfind')(bot)
+            break;
+        }
     }
 
     bot.pathfinding.getClosestResort = (blacklistPos = []) => {
@@ -168,6 +172,8 @@ function inject(bot) {
             if (nametag) {
                 bot.lastTargetPosition = nametag
             }
+        } else {
+            bot.setControlState('back', false)
         }
         if (bot.slayer.lobby_state !== "await_start" || bot.handlingMaddox) {
             if (bot.slayer.lobby_state !== "beacon") {
@@ -227,7 +233,8 @@ function inject(bot) {
                     break;
                 }
                 case "mf-m": {
-                    if (bot.target.position.distanceTo(bot.entity.position) > 15) {
+                    // todo: add aliveticks. if its too high use pathfinder instead of movement. distance check not always good
+                    if (bot.target.position.distanceTo(bot.entity.position) > 20) {
                         const {x, y, z} = bot.target.position
                         bot.pathfinder.setGoal(new GoalNear(x, y, z, 1))
                     } else {
@@ -239,9 +246,14 @@ function inject(bot) {
                     }
                     break;
                 }
+                case "mf-sp": {
+                    bot.simplepf.goto(bot.target.position, 2)
+                    break
+                }
             }
         } else {
             if (mode === "mf-p") bot.pathfinder.setGoal(null)
+            if (mode === "mf-sp") bot.simplepf.stop()
             bot.smoothLook.lookAt(bot.target.position.offset(0, heights[bot.config.slayer] * 0.5, 0), 350 + Math.random() * 350)
         }
         if (bot.config.slayer === "enderman") {
