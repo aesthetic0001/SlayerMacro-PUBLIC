@@ -22,7 +22,7 @@ function inject(bot) {
         })
     }
 
-    pathfind.goto = async function (pos, radius = 3, timeout = 3000) {
+    pathfind.goto = async function (pos, radius = 3, timeout = 500) {
         if (!pos) return
         if (bot.entity.position.distanceTo(pos) < radius) return bot.clearControlStates()
         let result
