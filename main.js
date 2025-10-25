@@ -20,14 +20,6 @@ const path = require("path");
 const {configureLogger, LogData} = require("./src/utils/log");
 let funnyInterval = null
 
-if (!process.pkg?.entrypoint) {
-    require('dotenv').config()
-    const {AUTH_KEY, WEBHOOK, NICKED_IGN} = process.env
-    config.auth_key = AUTH_KEY
-    config.webhook_url = WEBHOOK
-    config.nicked_ign = NICKED_IGN
-}
-
 const utilityWorker = new Worker(path.join(__dirname, 'src/threads/utilityThread.js'))
 
 process.on("uncaughtException", async (exception) => {
@@ -41,33 +33,6 @@ process.on("uncaughtException", async (exception) => {
 
 async function main() {
     initRPC()
-    const key = config.auth_key
-    const public_key = `-----BEGIN PUBLIC KEY-----
-MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCzf9AtTOSQmXq9Tj4L2wAYBKAr
-Wr7JhM0CZzqaV5sAv0TpInWQIwkXMf4xyz3oXT0wnogpRrWzODsEToaAYNOmkm+r
-8GfwR+N2noCZhv7fmL4cT6cM6jY8oN0jLuK0RGH434X4QYyZB6gccIEFlNxc/Txg
-x8YIykDT/X5IMYffIwIDAQAB
------END PUBLIC KEY-----`
-
-    console.log(`Checking if you have an ign set...`)
-
-    const hwidReq = await axios.post('https://aesthetic-apis.herokuapp.com/hwid/', {
-        key,
-        service: `slayer`
-    }).catch((e) => {
-        console.log(`request failed`)
-        console.log(e.response.data)
-        process.exit(0)
-    })
-    if (!hwidReq.data.data) {
-        const ign = readline.question("no ign detected, please type yours!\n");
-        await axios.post('https://aesthetic-apis.herokuapp.com/setign/', {key, hwid: ign}).catch((e) => {
-            console.log(`request failed`)
-            console.log(e.response.data)
-            process.exit(0)
-        })
-    }
-
     console.log(`Logging into minecraft...`)
 
     let bot = mineflayer.createBot({
@@ -139,65 +104,6 @@ x8YIykDT/X5IMYffIwIDAQAB
         bot.slayer.lobby_state = `await_locraw`
         await sleep(2500)
         bot.chat('/locraw')
-    })
-
-    bot.once('login', async () => {
-        console.log(`Logged in!`)
-        const {accessToken} = bot._client.session
-        const selectedProfile = bot._client.session.selectedProfile.id
-
-        const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {
-            key,
-            service: `slayer`,
-            accessToken,
-            selectedProfile,
-            username: bot._client.username.toLowerCase()
-        }).catch((e) => {
-            console.log(`auth failed`)
-            console.log(e.response.data)
-            process.exit(0)
-        })
-        const {success, assertion} = authReq.data
-        if (!success) return console.log(`failed to auth - servers off or ratelimit`)
-        const verifier = crypto.createVerify('sha256');
-        verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
-        verifier.end();
-        const verified = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
-        bot.authSuccessful = verified
-        if (!verified) {
-            console.log(`Auth unsuccessful`)
-            return process.exit(0)
-        }
-        if (!funnyInterval) {
-            funnyInterval = setInterval(async () => {
-                const authReq = await axios.post('https://aesthetic-apis.herokuapp.com/auth/v2', {
-                    key,
-                    service: `slayer`,
-                    accessToken,
-                    selectedProfile,
-                    username: bot._client.username.toLowerCase()
-                }).catch((e) => {
-                    console.log(`auth failed`)
-                    console.log(e.response.data)
-                    process.exit(0)
-                })
-                const {success, assertion} = authReq.data
-                if (!success) return console.log(`failed to auth - servers off or ratelimit`)
-                const verifier = crypto.createVerify('sha256');
-                verifier.update(`success-${bot._client.username.toLowerCase()}-slayer-${key}-${Math.floor(Date.now() / 30000)}`);
-                verifier.end();
-                const verified = verifier.verify(public_key, Buffer.from(assertion, 'hex'))
-                bot.authSuccessful = verified
-                if (!verified) {
-                    return process.exit(0)
-                }
-            }, 600000)
-        }
-        bot.on("physicsTick", () => {
-            if (!bot.authSuccessful) {
-                return process.exit(0)
-            }
-        })
     })
 
     bot.once('login', async () => {
